@@ -38,7 +38,7 @@
 	.grein {
 		fill: none;
 		stroke: var(--color-on-cta);
-		stroke-width: 1.6;
+		stroke-width: 1.2;
 		stroke-linecap: round;
 		stroke-linejoin: round;
 	}
