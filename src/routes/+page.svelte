@@ -535,7 +535,7 @@
 		justify-content: space-between;
 		gap: var(--space-m);
 		padding: var(--space-s) var(--space-m);
-		background: var(--color-surface);
+		background: var(--color-sidebar); /* samme flate som menyen, så rammen rundt arbeidet er lik i begge temaer */
 		border-bottom: var(--border-width-thin) solid var(--color-border);
 	}
 

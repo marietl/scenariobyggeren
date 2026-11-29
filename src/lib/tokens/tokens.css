@@ -1,4 +1,4 @@
-/* Scenariobyggeren designsystem 1.9.0
+/* Scenariobyggeren designsystem 1.9.1
    LAGET AUTOMATISK fra tokens.json. Ikke rediger denne filen:
    endre tokens.json og kjør «npm run tokens». */
 
@@ -237,7 +237,7 @@
 	--color-warning-surface: var(--color-yellow-900);
 	--color-shadow: var(--color-overlay-50); /* Myk skygge under forhåndsvisningen, så den ser ut som en skjerm */
 	--color-sidebar: var(--color-navy-850); /* Menyen med samtaler til venstre */
-	--color-preview-panel: var(--color-navy-950); /* Panelet bak forhåndsvisningen */
+	--color-preview-panel: var(--color-navy-900); /* Panelet bak forhåndsvisningen: samme som bakgrunnen, som i lyst tema */
 	--color-figur: var(--color-navy-500); /* Kunden i forhåndsvisningen: lys nok til å synes mot den mørke scenen (minst 3 : 1) */
 }
 
