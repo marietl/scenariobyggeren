@@ -553,6 +553,8 @@
 			var(--color-surface-sunken);
 		border: var(--border-width-thin) solid var(--color-border);
 		border-radius: var(--radius-l);
+		/* Myk skygge under: scenen løfter seg fra panelet og ser ut som en skjerm */
+		box-shadow: 0 var(--dimension-8) var(--dimension-24) var(--color-shadow);
 		transition: max-width 250ms ease;
 	}
 	/* Skjerm: bredt bilde. Mobil: smalt og høyt. Begge har fast størrelse. */

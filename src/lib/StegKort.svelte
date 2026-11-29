@@ -395,7 +395,8 @@
 		height: var(--button-height-s);
 		margin-left: calc(var(--space-xs) * -1);
 		padding: 0;
-		color: var(--color-text-muted);
+		/* Dempet til du holder over eller går til det med tastatur, men alltid synlig (minst 3 : 1) */
+		color: var(--color-text-subtle);
 		background: transparent;
 		border: 0;
 		border-radius: var(--radius-control);
@@ -403,7 +404,8 @@
 		touch-action: none; /* fingeren drar boksen, ikke hele siden */
 		transition: color 120ms ease, background-color 120ms ease;
 	}
-	.handtak:hover {
+	.handtak:hover,
+	.handtak:focus-visible {
 		color: var(--color-text);
 		background: var(--color-hover-wash);
 	}

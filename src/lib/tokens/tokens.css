@@ -1,4 +1,4 @@
-/* Scenariobyggeren designsystem 1.7.0
+/* Scenariobyggeren designsystem 1.8.0
    LAGET AUTOMATISK fra tokens.json. Ikke rediger denne filen:
    endre tokens.json og kjør «npm run tokens». */
 
@@ -234,6 +234,7 @@
 	--color-text-subtle: var(--color-navy-400);
 	--color-valg-flate: color-mix(in srgb, var(--color-navy-950) 70%, transparent); /* NYTT: svarvalgene i spillet. Nesten svart, 70 % dekkende, så kunden skinner litt gjennom. */
 	--color-warning-surface: var(--color-yellow-900);
+	--color-shadow: var(--color-overlay-50); /* Myk skygge under forhåndsvisningen, så den ser ut som en skjerm */
 }
 
 /* Lyst tema: <html data-theme="light"> */
@@ -299,4 +300,5 @@
 	--color-text-subtle: var(--color-navy-600);
 	--color-valg-flate: color-mix(in srgb, var(--color-white) 70%, transparent); /* NYTT: svarvalgene i spillet. Nesten svart, 70 % dekkende, så kunden skinner litt gjennom. */
 	--color-warning-surface: var(--color-yellow-100);
+	--color-shadow: color-mix(in srgb, var(--color-navy-900) 14%, transparent); /* Myk skygge under forhåndsvisningen, så den ser ut som en skjerm */
 }
