@@ -1,4 +1,4 @@
-/* Scenariobyggeren designsystem 1.5.0
+/* Scenariobyggeren designsystem 1.6.1
    LAGET AUTOMATISK fra tokens.json. Ikke rediger denne filen:
    endre tokens.json og kjør «npm run tokens». */
 
@@ -8,6 +8,8 @@
 	--color-blue-50: #e0ecff;
 	--color-blue-300: #93c5fd;
 	--color-blue-400: #60a5fa;
+	--color-blue-500: #3b82f6; /* Knappefarge i mørkt tema. Mørk tekst på: 5,0 : 1 */
+	--color-blue-600: #2563eb; /* Knappefarge i lyst tema. Hvit tekst på: 5,2 : 1 */
 	--color-blue-700: #1d4ed8;
 	--color-blue-950: #0f1d3a;
 	--color-green-100: #e3f4ea;
@@ -174,8 +176,8 @@
 	--color-background: var(--color-navy-900);
 	--color-border: var(--color-navy-700); /* Kanter */
 	--color-border-strong: var(--color-navy-600);
-	--color-cta: var(--color-blue-400); /* Blå er hovedfargen: det man kan trykke på */
-	--color-cta-hover: var(--color-blue-300);
+	--color-cta: var(--color-blue-500); /* Blå er hovedfargen: det man kan trykke på */
+	--color-cta-hover: var(--color-blue-400); /* Sterkere blå ved hover, ikke blekere */
 	--color-danger: var(--color-red-400);
 	--color-danger-hover: var(--color-red-300);
 	--color-danger-surface: var(--color-red-900);
@@ -239,8 +241,8 @@
 	--color-background: var(--color-navy-50);
 	--color-border: var(--color-navy-300); /* Kanter: synlig på alle tre flatene (hvit, navy-50 og navy-100) */
 	--color-border-strong: var(--color-navy-400);
-	--color-cta: var(--color-blue-700); /* Blå er hovedfargen: det man kan trykke på */
-	--color-cta-hover: var(--color-navy-800);
+	--color-cta: var(--color-blue-600); /* Blå er hovedfargen: det man kan trykke på */
+	--color-cta-hover: var(--color-blue-700); /* Dypere blå ved hover, ikke grå */
 	--color-danger: var(--color-red-600);
 	--color-danger-hover: var(--color-red-700);
 	--color-danger-surface: var(--color-red-100);
