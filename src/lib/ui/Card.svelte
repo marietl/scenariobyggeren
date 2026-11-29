@@ -23,8 +23,9 @@
 	.card {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-s);
-		padding: var(--space-s) var(--space-m);
+		/* Romslig: innholdet skal ikke stå trangt mot kanten */
+		gap: var(--space-m);
+		padding: var(--space-l);
 		background: var(--color-surface);
 		color: var(--color-text);
 		border: var(--border-width-thin) solid var(--color-border);

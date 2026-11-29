@@ -634,7 +634,7 @@
 	.kort-stabel {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-m);
+		gap: var(--space-l); /* mer luft mellom stegene, så hvert kort står for seg */
 	}
 
 	/* Telefonen står stille mens du ruller i arbeidsområdet */
@@ -642,7 +642,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-s);
-		padding: var(--space-l) var(--space-m);
+		padding: var(--space-l);
 		background: var(--color-surface-sunken);
 		overflow-y: auto;
 	}
