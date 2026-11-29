@@ -41,7 +41,7 @@
 				})
 			: status === 'endret'
 				? t('harEndringer')
-				: '' // utkast: ingen tekst. Knappen «Publiser» sier nok.
+				: t('ikkePublisert') // utkast: en kort tekst, så knappen ikke står alene
 	);
 
 	let redigerer = $state(untrack(() => !scenario.tittel.trim()));

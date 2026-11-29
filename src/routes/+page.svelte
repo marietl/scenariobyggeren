@@ -518,7 +518,7 @@
 
 	.samtale-liste {
 		min-height: 0;
-		background: var(--color-surface);
+		background: var(--color-sidebar);
 		border-right: var(--border-width-thin) solid var(--color-border);
 	}
 
@@ -643,7 +643,7 @@
 		flex-direction: column;
 		gap: var(--space-s);
 		padding: var(--space-l);
-		background: var(--color-surface-sunken);
+		background: var(--color-preview-panel);
 		overflow-y: auto;
 	}
 

@@ -850,7 +850,7 @@
 		position: absolute;
 		inset: 0;
 		/* Hel farge her. Uttoningen nederst ligger på .person, rundt alle lagene samlet. */
-		background: var(--color-border-strong);
+		background: var(--color-figur);
 		mask: var(--bilde) center bottom / contain no-repeat;
 	}
 

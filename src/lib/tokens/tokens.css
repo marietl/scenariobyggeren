@@ -1,4 +1,4 @@
-/* Scenariobyggeren designsystem 1.8.0
+/* Scenariobyggeren designsystem 1.9.0
    LAGET AUTOMATISK fra tokens.json. Ikke rediger denne filen:
    endre tokens.json og kjør «npm run tokens». */
 
@@ -18,6 +18,7 @@
 	--color-green-900: #173a28;
 	--color-navy-50: #eef2f7;
 	--color-navy-100: #dde4ee;
+	--color-navy-150: #d3dbe6; /* Mellom 100 og 300: bakgrunnen i lyst tema */
 	--color-navy-300: #a7b5c8;
 	--color-navy-400: #7d8fa8;
 	--color-navy-500: #66788f;
@@ -235,6 +236,9 @@
 	--color-valg-flate: color-mix(in srgb, var(--color-navy-950) 70%, transparent); /* NYTT: svarvalgene i spillet. Nesten svart, 70 % dekkende, så kunden skinner litt gjennom. */
 	--color-warning-surface: var(--color-yellow-900);
 	--color-shadow: var(--color-overlay-50); /* Myk skygge under forhåndsvisningen, så den ser ut som en skjerm */
+	--color-sidebar: var(--color-navy-850); /* Menyen med samtaler til venstre */
+	--color-preview-panel: var(--color-navy-950); /* Panelet bak forhåndsvisningen */
+	--color-figur: var(--color-navy-500); /* Kunden i forhåndsvisningen: lys nok til å synes mot den mørke scenen (minst 3 : 1) */
 }
 
 /* Lyst tema: <html data-theme="light"> */
@@ -244,7 +248,7 @@
 	--color-accent: var(--color-blue-700);
 	--color-accent-surface: var(--color-blue-50);
 	--color-backdrop: var(--color-overlay-50);
-	--color-background: var(--color-navy-50);
+	--color-background: var(--color-navy-150); /* Lyst tema er ikke kritthvitt: grå bakgrunn, lys grå kort, hvite felt */
 	--color-border: var(--color-navy-300); /* Kanter: synlig på alle tre flatene (hvit, navy-50 og navy-100) */
 	--color-border-strong: var(--color-navy-400);
 	--color-cta: var(--color-blue-600); /* Blå er hovedfargen: det man kan trykke på */
@@ -288,12 +292,12 @@
 	--color-rolig: var(--color-teal-600); /* prikk, kant og bølger for rolig */
 	--color-segmented-thumb: var(--color-white);
 	--color-segmented-track: var(--color-navy-50);
-	--color-selected-surface: var(--color-navy-100); /* Flaten bak det som er valgt i en liste (åpen samtale). Skiller seg fra listen og fra hover i begge temaene. */
+	--color-selected-surface: var(--color-navy-50); /* Den åpne samtalen i menyen: lysere enn menyen */
 	--color-status-progress: var(--color-blue-700);
 	--color-success: var(--color-green-600); /* Status */
 	--color-success-surface: var(--color-green-100);
-	--color-surface: var(--color-white);
-	--color-surface-muted: var(--color-navy-50);
+	--color-surface: var(--color-navy-50);
+	--color-surface-muted: var(--color-navy-100);
 	--color-surface-sunken: var(--color-navy-100); /* Flater: tre nivåer, fra dypest til høyest */
 	--color-text: var(--color-navy-950); /* Tekst */
 	--color-text-muted: var(--color-navy-700);
@@ -301,4 +305,7 @@
 	--color-valg-flate: color-mix(in srgb, var(--color-white) 70%, transparent); /* NYTT: svarvalgene i spillet. Nesten svart, 70 % dekkende, så kunden skinner litt gjennom. */
 	--color-warning-surface: var(--color-yellow-100);
 	--color-shadow: color-mix(in srgb, var(--color-navy-900) 14%, transparent); /* Myk skygge under forhåndsvisningen, så den ser ut som en skjerm */
+	--color-sidebar: var(--color-navy-100); /* Menyen med samtaler til venstre: ikke det lyseste i bildet */
+	--color-preview-panel: var(--color-navy-150); /* Panelet bak forhåndsvisningen */
+	--color-figur: var(--color-navy-500); /* Kunden i forhåndsvisningen: mørk nok til å synes godt mot den lyse scenen */
 }

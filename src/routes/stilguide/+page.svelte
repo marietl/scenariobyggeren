@@ -56,7 +56,11 @@
 				{ token: '--color-background', bruk: 'Bakgrunnen i hele verktøyet', tekst: '--color-text', krav: 4.5 },
 				{ token: '--color-surface', bruk: 'Kort og paneler', tekst: '--color-text', krav: 4.5 },
 				{ token: '--color-surface-muted', bruk: 'Hover og rolige flater', tekst: '--color-text', krav: 4.5 },
-				{ token: '--color-surface-sunken', bruk: 'Forhåndsvisningen og felt', tekst: '--color-text', krav: 4.5 },
+				{ token: '--color-surface-sunken', bruk: 'Scenen i forhåndsvisningen', tekst: '--color-text', krav: 4.5 },
+				{ token: '--color-sidebar', bruk: 'Menyen med samtaler til venstre', tekst: '--color-text-muted', krav: 4.5 },
+				{ token: '--color-preview-panel', bruk: 'Panelet bak forhåndsvisningen', tekst: '--color-text-muted', krav: 4.5 },
+				{ token: '--color-figur', bruk: 'Kunden i forhåndsvisningen (mot scenen)', tekst: '--color-surface-sunken', krav: 3 },
+				{ token: '--color-shadow', bruk: 'Skyggen under forhåndsvisningen' },
 				{ token: '--color-field-surface', bruk: 'Tekstfelt', tekst: '--color-placeholder', krav: 4.5 }
 			]
 		},
