@@ -23,6 +23,30 @@
 	let poeng = $state(0);
 	let visning = $state<'skjerm' | 'mobil'>('skjerm');
 
+	// ─── Telefonen: fast størrelse, skalert ned som et bilde ───
+	// Telefonen bygges alltid i ekte mobilbredde (360 × 779, samme form som en iPhone på 390 × 844).
+	// Er det ikke plass i høyden, krymper hele telefonen (tekst og alt), aldri under 75 %.
+	// Da ser den ut akkurat som på en telefon, bare mindre. Resten av høyden kan panelet rulle.
+	const TELEFON_HOYDE = 779;
+	let sceneEl = $state<HTMLElement>();
+	let mobilSkala = $state(1);
+
+	function malTelefon() {
+		if (!sceneEl || visning !== 'mobil') return;
+		const panel = sceneEl.closest('aside');
+		const bunn = panel ? panel.getBoundingClientRect().bottom : innerHeight;
+		// Hvor scenen starter, som om panelet ikke var rullet. 48 px til teksten under.
+		const topp = sceneEl.getBoundingClientRect().top + (panel?.scrollTop ?? 0);
+		const plass = bunn - topp - 48;
+		mobilSkala = Math.min(1, Math.max(0.75, plass / TELEFON_HOYDE));
+	}
+	$effect(() => {
+		void visning;
+		malTelefon();
+		addEventListener('resize', malTelefon);
+		return () => removeEventListener('resize', malTelefon);
+	});
+
 	const aktivtSteg = $derived(scenario.steg.find((s) => s.id === aktivId));
 	const navn = $derived(scenario.kundeNavn.trim() || t('kunden'));
 	const humor = $derived(aktivtSteg?.humor ?? 'rolig');
@@ -314,7 +338,8 @@
 	<!-- --lys: fargen på lyset i scenen, etter hvordan kunden har det -->
 	<div
 		class="scene scene--{visning}"
-		style="--lys: var(--color-humor-{sceneHumor})"
+		bind:this={sceneEl}
+		style="--lys: var(--color-humor-{sceneHumor}); --mobil-skala: {mobilSkala}"
 		aria-label={t('forhandsvisningAria')}
 	>
 		<!-- Kunden står i bakgrunnen. Bildet er bare en form; fargen kommer fra tokens.
@@ -524,12 +549,17 @@
 	.scene--skjerm {
 		aspect-ratio: 4 / 3;
 	}
-	/* Mobil: like høy som en telefon (9:16), men vokser når innholdet trenger det.
-	   min-height i stedet for aspect-ratio, fordi kundens felt ikke teller med når
-	   nettleseren regner ut hvor mye plass innholdet trenger med aspect-ratio. */
+	/* Mobil: fast iPhone-form (390 × 844), som en ramme i Figma. Høyden endrer seg ikke fra steg til steg.
+	   Bygges i 360 px bredde og krymper som et bilde når det er lite plass (se malTelefon).
+	   Blir innholdet for langt, ruller det inni telefonen, som på en ekte telefon. */
 	.scene--mobil {
-		max-width: var(--dimension-360);
-		min-height: calc(var(--dimension-360) * 16 / 9);
+		width: var(--dimension-360);
+		aspect-ratio: 390 / 844;
+		/* zoom krymper hele telefonen, også teksten, som et skjermbilde. Regnes ut i malTelefon(). */
+		zoom: var(--mobil-skala, 1);
+		overflow-y: auto;
+		overscroll-behavior: contain; /* ruller du til bunnen av telefonen, ruller ikke siden bak med */
+		scrollbar-width: thin;
 	}
 
 	/* Personen: silhuetten brukes som maske, og fargen kommer fra temaet.
@@ -582,8 +612,9 @@
 		/* Strekker seg ned bak det første svarvalget, så kunden blir større.
 		   Det nederste av henne toner ut bak valget, mens hodet står fritt under boblen. */
 		margin-bottom: calc(var(--dimension-120) * -1);
+		/* Fyller plassen som er igjen i telefonen, men aldri lavere enn 280 px. 120 px av dette ligger bak svarvalgene. */
 		flex: 1 0 auto;
-		min-height: var(--dimension-360); /* teller med i høyden på scenen, i motsetning til flex-basis. 120 px av dette ligger bak svarvalgene. */
+		min-height: var(--dimension-280);
 		/* Ut til kanten av scenen, forbi luften på sidene */
 		margin-inline: calc(var(--space-m) * -1);
 		border-radius: 0;
