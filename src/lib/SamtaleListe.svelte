@@ -9,7 +9,6 @@
 	import Menu, { type MenyValg } from '#lib/ui/Menu.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
-	import Badge from '#lib/ui/Badge.svelte';
 	import { statusFor, ukeFor } from '#lib/scenario.ts';
 
 	type Props = {
@@ -191,14 +190,13 @@
 				<button class="velg" aria-current={s.id === aktivId ? 'true' : undefined} onclick={() => onVelg(s.id)}>
 					<span class="navn" class:uten-navn={!s.tittel.trim()}>{tittel(s)}</span>
 					<span class="meta">
-						<!-- Publisert, endret etter publisering, eller utkast -->
-						{#if statusFor(s) === 'publisert'}
-							<Badge variant="success" linje>{t('statusPublisert')}</Badge>
-						{:else if statusFor(s) === 'endret'}
-							<Badge variant="info" linje>{t('statusEndretKort')}</Badge>
-						{:else}
-							<Badge linje>{t('statusUtkast')}</Badge>
-						{/if}
+						<!-- Publisert, endret etter publisering, eller utkast.
+						     Liten prikk og ord, ikke en hel merkelapp: listen blir roligere å skumlese.
+						     Ordet står alltid med, så fargen ikke er det eneste som forteller statusen. -->
+						<span class="status status-{statusFor(s)}">
+							{statusFor(s) === 'publisert' ? t('statusPublisert') : statusFor(s) === 'endret' ? t('statusEndretKort') : t('statusUtkast')}
+						</span>
+						<span aria-hidden="true">·</span>
 						<!-- Laget av noen andre? Da står navnet deres. Ellers kunden. -->
 						<span class="meta-tekst">
 							{#if sortering === 'bruk'}
@@ -317,7 +315,7 @@
 	.stjerne-liten {
 		display: inline-flex;
 		margin-right: var(--space-xs);
-		color: var(--color-kvalitet-ok);
+		color: color-mix(in srgb, var(--color-kvalitet-ok) 70%, var(--color-text-muted)); /* samme dempede gul som stjernene */
 	}
 
 	.prikk {
@@ -412,6 +410,25 @@
 		min-width: 0;
 		font-size: var(--font-size-caption);
 		color: var(--color-text-muted);
+	}
+	.status {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-xs);
+		flex-shrink: 0;
+	}
+	.status::before {
+		content: '';
+		width: var(--dimension-6);
+		height: var(--dimension-6);
+		border-radius: var(--radius-full);
+		background: var(--color-text-subtle); /* utkast: grå */
+	}
+	.status-publisert::before { background: var(--color-kvalitet-bra); }
+	.status-endret::before { background: var(--color-kvalitet-ok); }
+	/* Høy kontrast: prikken får fargen til teksten, så den ikke forsvinner */
+	@media (forced-colors: active) {
+		.status::before { background: CanvasText; }
 	}
 	.meta-tekst {
 		white-space: nowrap;
