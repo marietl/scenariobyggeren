@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+/* Scenariobyggeren designsystem: fontene og tokens.
+   tokens.css lages fra tokens.json med «npm run tokens». */
+@import '../lib/tokens/fonts.css';
+@import '../lib/tokens/tokens.css';
+
+html,
+body {
+	height: 100%;
+	margin: 0;
+	background: var(--color-background);
+	color: var(--color-text);
+	font-family: var(--font-body);
+	font-size: var(--font-size-body);
+	line-height: var(--line-height-body);
+}
+
+/* Synlig fokus på alt man kan trykke på, i temaets fokusfarge */
+:focus-visible {
+	outline: var(--border-width-focus) solid var(--color-focus);
+	outline-offset: var(--focus-offset);
+}
+
+/* Tekst som bare skjermlesere skal høre, for eksempel skjulte etiketter */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
+}

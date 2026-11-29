@@ -1,0 +1,290 @@
+/* Scenariobyggeren designsystem 1.1.0
+   LAGET AUTOMATISK fra tokens.json. Ikke rediger denne filen:
+   endre tokens.json og kjør «npm run tokens». */
+
+/* Råverdier og det som er likt i begge temaene */
+:root {
+	/* color */
+	--color-green-100: #e3f4ea;
+	--color-green-400: #5fcf8f;
+	--color-green-600: #1f7a4a;
+	--color-green-900: #173a28;
+	--color-navy-50: #eef2f7;
+	--color-navy-100: #dde4ee;
+	--color-navy-300: #a7b5c8;
+	--color-navy-400: #7d8fa8;
+	--color-navy-500: #66788f;
+	--color-navy-600: #3d5270;
+	--color-navy-700: #2e4057;
+	--color-navy-800: #223144;
+	--color-navy-850: #1a2636;
+	--color-navy-900: #131d2a;
+	--color-navy-950: #0d1520;
+	--color-overlay-50: #16151b80;
+	--color-overlay-70: #000000b3;
+	--color-red-100: #fbe5e3;
+	--color-red-300: #f6a39d;
+	--color-red-400: #f2827a;
+	--color-red-600: #c0362c;
+	--color-red-700: #9e2a22;
+	--color-red-900: #4a1f1c;
+	--color-teal-300: #6fdbe6;
+	--color-teal-400: #2ec4d4;
+	--color-teal-700: #0e6f7c;
+	--color-teal-950: #0a2a31;
+	--color-white: #ffffff;
+	--color-yellow-100: #fdf1c7;
+	--color-yellow-400: #f2c94c;
+	--color-yellow-900: #4a3d12;
+	/* dimension */
+	--dimension-0: 0px;
+	--dimension-1: 1px;
+	--dimension-2: 2px;
+	--dimension-3: 3px;
+	--dimension-4: 4px;
+	--dimension-6: 6px;
+	--dimension-8: 8px;
+	--dimension-10: 10px;
+	--dimension-12: 12px;
+	--dimension-14: 14px;
+	--dimension-16: 16px;
+	--dimension-20: 20px;
+	--dimension-24: 24px;
+	--dimension-25: 25px;
+	--dimension-30: 30px;
+	--dimension-32: 32px;
+	--dimension-40: 40px;
+	--dimension-44: 44px;
+	--dimension-48: 48px;
+	--dimension-56: 56px;
+	--dimension-64: 64px;
+	--dimension-120: 120px;
+	--dimension-160: 160px;
+	--dimension-240: 240px;
+	--dimension-280: 280px;
+	--dimension-360: 360px;
+	--dimension-420: 420px;
+	--dimension-480: 480px;
+	--dimension-520: 520px;
+	--dimension-680: 680px;
+	--dimension-1120: 1120px;
+	--dimension-9999: 9999px;
+	/* font-family */
+	--font-family-inter: Inter, system-ui, sans-serif;
+	--font-family-mono: ui-monospace, "SF Mono", Menlo, monospace;
+	/* font-size */
+	--font-size-100: 1rem;
+	--font-size-112: 1.125rem;
+	--font-size-125: 1.25rem;
+	--font-size-156: 1.5625rem;
+	--font-size-195: 1.953rem;
+	--font-size-069: 0.6875rem;
+	--font-size-075: 0.75rem;
+	--font-size-087: 0.875rem;
+
+	/* border-width */
+	--border-width-accent: var(--dimension-6);
+	--border-width-focus: var(--dimension-3);
+	--border-width-thin: var(--dimension-1);
+	/* button */
+	--button-gap: var(--dimension-6);
+	--button-height: var(--dimension-40);
+	--button-height-s: var(--dimension-30);
+	--button-height-xs: var(--dimension-25);
+	--button-padding-x: var(--dimension-16);
+	--button-padding-x-s: var(--dimension-12);
+	--button-padding-x-xs: var(--dimension-8);
+	--button-padding-y: var(--dimension-10);
+	--button-padding-y-s: var(--dimension-8);
+	/* color */
+	--color-field-border: var(--color-navy-400);
+	--color-hover-wash: color-mix(in srgb, var(--color-text) 8%, transparent);
+	/* field */
+	--field-height: var(--dimension-40);
+	--field-padding-x: var(--dimension-10);
+	--field-padding-y: var(--dimension-8);
+	/* focus */
+	--focus-offset: var(--dimension-2);
+	/* font */
+	--font-body: var(--font-family-inter);
+	--font-code: var(--font-family-mono);
+	--font-heading: var(--font-family-inter);
+	/* font-size */
+	--font-size-body: var(--font-size-100);
+	--font-size-caption: var(--font-size-075);
+	--font-size-h1: var(--font-size-195);
+	--font-size-h2: var(--font-size-156);
+	--font-size-h3: var(--font-size-125);
+	--font-size-h4: var(--font-size-112);
+	--font-size-lead: var(--font-size-125);
+	--font-size-micro: var(--font-size-069);
+	--font-size-small: var(--font-size-087);
+	/* font-weight */
+	--font-weight-button: var(--font-weight-semibold);
+	--font-weight-medium: 500;
+	--font-weight-regular: 400;
+	--font-weight-semibold: 600;
+	/* icon */
+	--icon-stroke: 1.75;
+	/* icon-size */
+	--icon-size-m: var(--dimension-20);
+	--icon-size-s: var(--dimension-16);
+	/* layout */
+	--layout-max-width: var(--dimension-1120);
+	--layout-menu-min: var(--dimension-240);
+	--layout-prose: var(--dimension-680);
+	/* letter-spacing */
+	--letter-spacing-eyebrow: var(--letter-spacing-wide);
+	--letter-spacing-wide: 0.08em;
+	/* line-height */
+	--line-height-body: var(--line-height-normal);
+	--line-height-heading: var(--line-height-tight);
+	--line-height-normal: 1.5;
+	--line-height-snug: 1.35;
+	--line-height-tight: 1.2;
+	/* radius */
+	--radius-control: var(--dimension-8);
+	--radius-field: var(--dimension-6);
+	--radius-full: var(--dimension-9999);
+	--radius-l: var(--dimension-12);
+	--radius-m: var(--dimension-8);
+	--radius-s: var(--dimension-4);
+	/* size */
+	--size-progress: var(--dimension-8);
+	--size-target: var(--dimension-44);
+	--size-target-s: var(--dimension-32);
+	/* space */
+	--space-2xl: var(--dimension-48);
+	--space-3xl: var(--dimension-64);
+	--space-l: var(--dimension-24);
+	--space-m: var(--dimension-20);
+	--space-s: var(--dimension-10);
+	--space-xl: var(--dimension-32);
+	--space-xs: var(--dimension-4);
+}
+
+/* Mørkt tema er standard, fordi verktøyet er mørkt */
+:root {
+	color-scheme: dark;
+	/* color */
+	--color-accent: var(--color-teal-400);
+	--color-accent-surface: var(--color-teal-950);
+	--color-backdrop: var(--color-overlay-70);
+	--color-background: var(--color-navy-900);
+	--color-border: var(--color-navy-700); /* Kanter */
+	--color-border-strong: var(--color-navy-600);
+	--color-cta: var(--color-teal-400); /* Turkis er hovedfargen, som i Creator */
+	--color-cta-hover: var(--color-teal-300);
+	--color-danger: var(--color-red-400);
+	--color-danger-hover: var(--color-red-300);
+	--color-danger-surface: var(--color-red-900);
+	--color-disabled-surface: var(--color-navy-800); /* Annet */
+	--color-field-border-hover: var(--color-navy-300);
+	--color-field-surface: var(--color-navy-950); /* Skjemafelt: mørkere enn kortet, så feltet ser «nedsenket» ut */
+	--color-focus: var(--color-navy-300); /* Fokusring: lys grå i stedet for turkis, som det valgte i bryterne. Over 7:1 mot flatene, godt over kravet på 3:1. */
+	--color-humor-boble-fornoyd: color-mix(in srgb, var(--color-green-600) 60%, var(--color-navy-950));
+	--color-humor-boble-irritert: color-mix(in srgb, var(--color-yellow-400) 35%, var(--color-navy-950));
+	--color-humor-boble-rolig: color-mix(in srgb, var(--color-navy-600) 60%, var(--color-navy-950));
+	--color-humor-boble-sint: color-mix(in srgb, var(--color-red-600) 50%, var(--color-navy-950));
+	--color-humor-fornoyd: var(--color-green-900);
+	--color-humor-irritert: var(--color-yellow-900);
+	--color-humor-rolig: var(--color-navy-800); /* Rolig er grå: ingen spesiell følelse. Blågrønn er fargen til knapper og valg, så den passet ikke. */
+	--color-humor-sint: var(--color-red-900);
+	--color-info-surface: var(--color-navy-800);
+	--color-kvalitet-bra: var(--color-green-400); /* NYTT: kvaliteten på et svar. Alltid vist med ord OG farge, aldri bare farge. */
+	--color-kvalitet-bra-surface: var(--color-green-900);
+	--color-kvalitet-darlig: var(--color-red-400);
+	--color-kvalitet-darlig-surface: var(--color-red-900);
+	--color-kvalitet-ok: var(--color-yellow-400);
+	--color-kvalitet-ok-surface: var(--color-yellow-900);
+	--color-link: var(--color-teal-300);
+	--color-on-accent-surface: var(--color-teal-300);
+	--color-on-cta: var(--color-navy-950);
+	--color-on-danger: var(--color-navy-950);
+	--color-on-danger-surface: var(--color-red-100); /* Tekst på den tonede flaten (merker og valgte tagger). Minst 9 : 1 i kontrast. */
+	--color-on-disabled: var(--color-navy-400);
+	--color-on-kvalitet-bra-surface: var(--color-green-100); /* Tekst på den tonede flaten (merker og valgte tagger). Minst 9 : 1 i kontrast. */
+	--color-on-kvalitet-darlig-surface: var(--color-red-100); /* Tekst på den tonede flaten (merker og valgte tagger). Minst 9 : 1 i kontrast. */
+	--color-on-kvalitet-ok-surface: var(--color-yellow-100); /* Tekst på den tonede flaten (merker og valgte tagger). Minst 9 : 1 i kontrast. */
+	--color-on-primary: var(--color-navy-950);
+	--color-on-segmented-thumb: var(--color-navy-50);
+	--color-on-segmented-track: var(--color-navy-300);
+	--color-placeholder: var(--color-navy-400); /* NYTT: plassholdertekst i felt. Lysere enn vanlig tekst, men minst 4,5:1 i kontrast. */
+	--color-rolig: var(--color-navy-400); /* prikk, kant og bølger for rolig */
+	--color-segmented-thumb: var(--color-navy-700);
+	--color-segmented-track: var(--color-navy-950);
+	--color-status-progress: var(--color-teal-300);
+	--color-success: var(--color-green-400); /* Status */
+	--color-success-surface: var(--color-green-900);
+	--color-surface: var(--color-navy-850);
+	--color-surface-muted: var(--color-navy-800);
+	--color-surface-sunken: var(--color-navy-950); /* Flater: tre nivåer, fra dypest til høyest */
+	--color-text: var(--color-navy-50); /* Tekst */
+	--color-text-muted: var(--color-navy-300);
+	--color-text-subtle: var(--color-navy-400);
+	--color-valg-flate: color-mix(in srgb, var(--color-navy-950) 70%, transparent); /* NYTT: svarvalgene i spillet. Nesten svart, 70 % dekkende, så kunden skinner litt gjennom. */
+	--color-warning-surface: var(--color-yellow-900);
+}
+
+/* Lyst tema: <html data-theme="light"> */
+:root[data-theme='light'] {
+	color-scheme: light;
+	/* color */
+	--color-accent: var(--color-teal-700);
+	--color-accent-surface: #e1f6f8;
+	--color-backdrop: var(--color-overlay-50);
+	--color-background: var(--color-navy-50);
+	--color-border: var(--color-navy-100); /* Kanter */
+	--color-border-strong: var(--color-navy-400);
+	--color-cta: var(--color-teal-700); /* Turkis er hovedfargen, som i Creator */
+	--color-cta-hover: var(--color-navy-800);
+	--color-danger: var(--color-red-600);
+	--color-danger-hover: var(--color-red-700);
+	--color-danger-surface: var(--color-red-100);
+	--color-disabled-surface: var(--color-navy-50); /* Annet */
+	--color-field-border-hover: var(--color-navy-700);
+	--color-field-surface: var(--color-white); /* Skjemafelt: mørkere enn kortet, så feltet ser «nedsenket» ut */
+	--color-focus: var(--color-navy-700); /* Fokusring: lys grå i stedet for turkis, som det valgte i bryterne. Over 7:1 mot flatene, godt over kravet på 3:1. */
+	--color-humor-boble-fornoyd: color-mix(in srgb, var(--color-green-400) 45%, var(--color-white));
+	--color-humor-boble-irritert: color-mix(in srgb, var(--color-yellow-400) 45%, var(--color-white));
+	--color-humor-boble-rolig: color-mix(in srgb, var(--color-navy-300) 40%, var(--color-white));
+	--color-humor-boble-sint: color-mix(in srgb, var(--color-red-300) 55%, var(--color-white));
+	--color-humor-fornoyd: var(--color-green-100);
+	--color-humor-irritert: var(--color-yellow-100);
+	--color-humor-rolig: var(--color-navy-100); /* Rolig er grå: ingen spesiell følelse. Blågrønn er fargen til knapper og valg, så den passet ikke. */
+	--color-humor-sint: var(--color-red-100);
+	--color-info-surface: var(--color-navy-50);
+	--color-kvalitet-bra: var(--color-green-600); /* NYTT: kvaliteten på et svar. Alltid vist med ord OG farge, aldri bare farge. */
+	--color-kvalitet-bra-surface: var(--color-green-100);
+	--color-kvalitet-darlig: var(--color-red-700);
+	--color-kvalitet-darlig-surface: var(--color-red-100);
+	--color-kvalitet-ok: var(--color-yellow-900);
+	--color-kvalitet-ok-surface: var(--color-yellow-100);
+	--color-link: var(--color-teal-700);
+	--color-on-accent-surface: var(--color-teal-700);
+	--color-on-cta: var(--color-white);
+	--color-on-danger: var(--color-white);
+	--color-on-danger-surface: var(--color-red-900); /* Tekst på den tonede flaten (merker og valgte tagger). Minst 9 : 1 i kontrast. */
+	--color-on-disabled: var(--color-navy-600);
+	--color-on-kvalitet-bra-surface: var(--color-green-900); /* Tekst på den tonede flaten (merker og valgte tagger). Minst 9 : 1 i kontrast. */
+	--color-on-kvalitet-darlig-surface: var(--color-red-900); /* Tekst på den tonede flaten (merker og valgte tagger). Minst 9 : 1 i kontrast. */
+	--color-on-kvalitet-ok-surface: var(--color-yellow-900); /* Tekst på den tonede flaten (merker og valgte tagger). Minst 9 : 1 i kontrast. */
+	--color-on-primary: var(--color-white);
+	--color-on-segmented-thumb: var(--color-navy-950);
+	--color-on-segmented-track: var(--color-navy-700);
+	--color-placeholder: var(--color-navy-500); /* NYTT: plassholdertekst i felt. Lysere enn vanlig tekst, men minst 4,5:1 i kontrast. */
+	--color-rolig: var(--color-navy-500); /* prikk, kant og bølger for rolig */
+	--color-segmented-thumb: var(--color-white);
+	--color-segmented-track: var(--color-navy-50);
+	--color-status-progress: var(--color-teal-700);
+	--color-success: var(--color-green-600); /* Status */
+	--color-success-surface: var(--color-green-100);
+	--color-surface: var(--color-white);
+	--color-surface-muted: var(--color-navy-50);
+	--color-surface-sunken: var(--color-navy-100); /* Flater: tre nivåer, fra dypest til høyest */
+	--color-text: var(--color-navy-950); /* Tekst */
+	--color-text-muted: var(--color-navy-700);
+	--color-text-subtle: var(--color-navy-600);
+	--color-valg-flate: color-mix(in srgb, var(--color-white) 70%, transparent); /* NYTT: svarvalgene i spillet. Nesten svart, 70 % dekkende, så kunden skinner litt gjennom. */
+	--color-warning-surface: var(--color-yellow-100);
+}
