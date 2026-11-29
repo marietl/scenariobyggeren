@@ -6,7 +6,7 @@
 	Bruk: <Logo />  <Logo storrelse="var(--dimension-64)" />
 -->
 <script lang="ts">
-	let { storrelse = 'var(--dimension-20)' }: { storrelse?: string } = $props();
+	let { storrelse = 'var(--dimension-24)' }: { storrelse?: string } = $props();
 </script>
 
 <svg class="logo" viewBox="0 0 24 24" style="width: {storrelse}; height: {storrelse}" aria-hidden="true">
