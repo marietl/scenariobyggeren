@@ -427,10 +427,13 @@
 			<!-- Nederst: valgene, tilbakemeldingen eller resultatet. Som i et opplæringsspill. -->
 			<div class="lag-bunn">
 				{#if valgtSvar}
-					<div class="boble ansatt" class:stillhet={forSent} in:fly={{ y: 12, duration: 250 }}>
+					<!-- Gikk tiden ut, står det i tilbakemeldingen. Da trengs ingen egen boble for stillheten. -->
+					{#if !forSent}
+					<div class="boble ansatt" in:fly={{ y: 12, duration: 250 }}>
 						<span class="hvem">{t('du')}</span>
 						<p>{valgtSvar.tekst}</p>
 					</div>
+					{/if}
 					<!-- Tilbakemeldingen er en del av spillet, ikke av samtalen: egen overskrift,
 					     farge etter kvalitet, og den glir inn nedenfra som et panel -->
 					<section
@@ -1211,10 +1214,6 @@
 		/* Bare trekanten utenfor boblen vises. Ellers ligger to halvgjennomsiktige flater oppå hverandre og blir mørkere. */
 		clip-path: polygon(100% 0, 100% 100%, 0 100%);
 	}
-	.ansatt.stillhet::after {
-		background: transparent;
-		border-style: dashed;
-	}
 
 	/* ─── Kanten rundt boblene ───
 	   Boblene er halvgjennomsiktige. Da kan ikke hakket dekke kanten der det sitter fast,
@@ -1255,9 +1254,6 @@
 			calc(100% - var(--space-l) - 18.5px) calc(100% - 2px), calc(100% - var(--space-l) - 18.5px) 100%,
 			0 100%
 		);
-	}
-	.ansatt.stillhet::before {
-		border-style: dashed;
 	}
 
 	.hvem {
@@ -1319,13 +1315,6 @@
 		border-top: var(--dimension-6) solid var(--color-danger);
 	}
 
-	/* «Du sa ingenting»: stiplet og kursiv, så det er tydelig at det er stillhet, ikke noe du sa */
-	.ansatt.stillhet {
-		background: transparent;
-		border-style: dashed;
-		font-style: italic;
-		color: var(--color-text-muted);
-	}
 
 	/* ─── Dine svar: til høyre, i hovedfargen, som meldinger du sender selv ─── */
 	/* «HVA SVARER DU?» er en systemetikett: monospace, store bokstaver */
