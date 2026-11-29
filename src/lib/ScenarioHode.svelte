@@ -161,7 +161,8 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-s);
-		padding: var(--space-l) var(--space-xl);
+		/* Like mye luft på alle sider, så innholdet ikke står trangt mot kanten */
+		padding: var(--space-xl);
 		background:
 			radial-gradient(80% 140% at 0% 0%, var(--lys, var(--color-accent-surface)), transparent 70%),
 			var(--color-surface);
@@ -175,7 +176,9 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--space-s);
-		padding-top: var(--space-s);
+		/* Tydelig skille fra innholdet over: mer luft over streken enn mellom linjene i teksten */
+		margin-top: var(--space-s);
+		padding-top: var(--space-m);
 		border-top: var(--border-width-thin) solid var(--color-border);
 	}
 	.publiser-status {
@@ -218,8 +221,10 @@
 		stroke-linejoin: round;
 	}
 
+	/* Luften viser hva som hører sammen, som grupper i auto layout:
+	   etiketten står for seg, tittel og kunde hører sammen, teksten under har litt mer luft. */
 	.tittel {
-		margin: 0;
+		margin: var(--space-s) 0 0;
 		font-family: var(--font-heading);
 		font-size: var(--font-size-h1);
 		font-weight: var(--font-weight-button);
@@ -227,6 +232,7 @@
 	}
 
 	.kunde {
+		margin-top: calc(var(--space-xs) * -1); /* nærmere tittelen: de hører sammen */
 		display: flex;
 		align-items: center;
 		gap: var(--space-s);
@@ -251,10 +257,10 @@
 	}
 
 	.situasjon {
-		margin: 0;
+		margin: var(--space-s) 0 0;
 		max-width: var(--layout-prose);
 		font-size: var(--font-size-lead);
-		line-height: var(--line-height-snug);
+		line-height: var(--line-height-normal); /* mer luft mellom linjene, lettere å lese */
 		color: var(--color-text-muted);
 	}
 	.situasjon.tom {
