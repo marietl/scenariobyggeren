@@ -518,11 +518,6 @@
 		border-radius: var(--radius-l);
 		transition: max-width 250ms ease;
 	}
-	/* Lyst tema: vanlig kant har samme farge som flaten bak (begge navy-100) og forsvinner.
-	   Den sterkere kanten gir vinduet samme ramme som i mørkt tema. */
-	:global(:root[data-theme='light']) .scene {
-		border-color: var(--color-border-strong);
-	}
 	/* Skjerm: bredt bilde. Mobil: smalt og høyt. */
 	/* Bare aspect-ratio, ingen fast min-height. Med min-height slutter nettleseren å la scenen
 	   vokse med innholdet, og lange svar stikker ut over teksten under. */
@@ -1036,7 +1031,7 @@
 		padding: 0 var(--space-s);
 		color: var(--color-text);
 		background: var(--color-surface-sunken);
-		border: var(--border-width-thin) solid color-mix(in srgb, var(--color-text) 16%, transparent);
+		border: var(--border-width-thin) solid var(--color-border);
 		border-radius: var(--radius-s);
 		backdrop-filter: none;
 	}
@@ -1092,7 +1087,7 @@
 		color: var(--color-text);
 		background: color-mix(in srgb, var(--color-surface-sunken) 78%, transparent);
 		backdrop-filter: blur(var(--dimension-8));
-		border: var(--border-width-thin) solid color-mix(in srgb, var(--color-text) 16%, transparent);
+		border: var(--border-width-thin) solid var(--color-border);
 		border-radius: var(--radius-s);
 	}
 	.hud-etikett,

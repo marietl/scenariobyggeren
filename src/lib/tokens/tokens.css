@@ -1,4 +1,4 @@
-/* Scenariobyggeren designsystem 1.2.0
+/* Scenariobyggeren designsystem 1.3.0
    LAGET AUTOMATISK fra tokens.json. Ikke rediger denne filen:
    endre tokens.json og kjør «npm run tokens». */
 
@@ -98,7 +98,6 @@
 	--button-padding-y: var(--dimension-10);
 	--button-padding-y-s: var(--dimension-8);
 	/* color */
-	--color-field-border: var(--color-navy-400);
 	--color-hover-wash: color-mix(in srgb, var(--color-text) 8%, transparent);
 	/* field */
 	--field-height: var(--dimension-40);
@@ -180,6 +179,7 @@
 	--color-danger-hover: var(--color-red-300);
 	--color-danger-surface: var(--color-red-900);
 	--color-disabled-surface: var(--color-navy-800); /* Annet */
+	--color-field-border: var(--color-navy-400); /* Valgt og skjemafelt: tydeligere enn vanlig og sterk kant */
 	--color-field-border-hover: var(--color-navy-300);
 	--color-field-surface: var(--color-navy-950); /* Skjemafelt: mørkere enn kortet, så feltet ser «nedsenket» ut */
 	--color-focus: var(--color-navy-300); /* Fokusring: lys grå i stedet for hovedfargen, som det valgte i bryterne. Over 7:1 mot flatene, godt over kravet på 3:1. */
@@ -235,7 +235,7 @@
 	--color-accent-surface: var(--color-blue-50);
 	--color-backdrop: var(--color-overlay-50);
 	--color-background: var(--color-navy-50);
-	--color-border: var(--color-navy-100); /* Kanter */
+	--color-border: var(--color-navy-300); /* Kanter: synlig på alle tre flatene (hvit, navy-50 og navy-100) */
 	--color-border-strong: var(--color-navy-400);
 	--color-cta: var(--color-blue-700); /* Blå er hovedfargen: det man kan trykke på */
 	--color-cta-hover: var(--color-navy-800);
@@ -243,6 +243,7 @@
 	--color-danger-hover: var(--color-red-700);
 	--color-danger-surface: var(--color-red-100);
 	--color-disabled-surface: var(--color-navy-50); /* Annet */
+	--color-field-border: var(--color-navy-500); /* Valgt og skjemafelt: tydeligere enn vanlig og sterk kant. 4,5 : 1 mot hvit. */
 	--color-field-border-hover: var(--color-navy-700);
 	--color-field-surface: var(--color-white); /* Skjemafelt: mørkere enn kortet, så feltet ser «nedsenket» ut */
 	--color-focus: var(--color-navy-700); /* Fokusring: lys grå i stedet for hovedfargen, som det valgte i bryterne. Over 7:1 mot flatene, godt over kravet på 3:1. */
