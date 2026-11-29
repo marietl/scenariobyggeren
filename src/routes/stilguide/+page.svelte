@@ -789,7 +789,7 @@
 		<h2 id="kort-tittel">Kort</h2>
 		<div class="proveflate kort-rad">
 			<Card><p class="kort-tekst">Vanlig kort</p></Card>
-			<Card selected><p class="kort-tekst">Valgt: lysere grå kant og svak ring</p></Card>
+			<Card selected><p class="kort-tekst">Valgt: grå kant, svak ring og blå strek til venstre</p></Card>
 		</div>
 		{@render a11y([
 			['Valgt', 'Kanten og ringen viser valget, i tillegg til at kortet har fokus.'],

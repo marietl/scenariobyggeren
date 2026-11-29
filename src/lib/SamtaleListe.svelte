@@ -309,10 +309,10 @@
 		color: var(--color-text);
 		background: var(--color-hover-wash);
 	}
-	/* Valgt stjerne er gul, også når du holder over */
+	/* Valgt stjerne er gul, men dempet, så den ikke tar oppmerksomheten fra titlene */
 	.stjerne.pa,
 	.stjerne.pa:hover {
-		color: var(--color-kvalitet-ok);
+		color: color-mix(in srgb, var(--color-kvalitet-ok) 70%, var(--color-text-muted));
 	}
 	.stjerne-liten {
 		display: inline-flex;
@@ -371,6 +371,8 @@
 			radial-gradient(120% 160% at 0% 0%, var(--lys, var(--color-surface-muted)), transparent 75%),
 			var(--color-selected-surface);
 		border-color: var(--color-field-border);
+		/* Blå strek til venstre: «her er du», som det valgte punktet i en meny */
+		box-shadow: inset var(--dimension-3) 0 0 var(--color-accent);
 	}
 
 	.velg {

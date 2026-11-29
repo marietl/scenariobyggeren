@@ -41,10 +41,12 @@
 	/* Valgt: grå kant og en svak glød, så du ser hvor du er */
 	.card--selected,
 	.card--selected:hover {
-		/* Valgt: samme uttrykk som det valgte i Skjema/Kart-bryteren. Grått, ikke blått.
-		   Blått brukes bare på knapper og ting du kan trykke på. */
+		/* Valgt: grå kant, svak ring og en blå strek til venstre: «her jobber du».
+		   Unntak fra «blått er bare det man trykker på»: «her er du» kan være blått. */
 		border-color: var(--color-field-border);
-		box-shadow: 0 0 0 var(--dimension-3) var(--color-surface-muted);
+		box-shadow:
+			inset var(--dimension-3) 0 0 var(--color-accent),
+			0 0 0 var(--dimension-3) var(--color-surface-muted);
 	}
 
 	/* Høy kontrast: gløden forsvinner, så valgt kort får tykkere kant */
