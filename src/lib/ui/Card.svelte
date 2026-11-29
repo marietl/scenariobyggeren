@@ -37,11 +37,11 @@
 		border-color: var(--color-border-strong);
 	}
 
-	/* Valgt: turkis kant og en svak glød, så du ser hvor du er */
+	/* Valgt: grå kant og en svak glød, så du ser hvor du er */
 	.card--selected,
 	.card--selected:hover {
-		/* Valgt: samme uttrykk som det valgte i Skjema/Kart-bryteren. Grått, ikke turkis.
-		   Turkis brukes bare på knapper og ting du kan trykke på. */
+		/* Valgt: samme uttrykk som det valgte i Skjema/Kart-bryteren. Grått, ikke blått.
+		   Blått brukes bare på knapper og ting du kan trykke på. */
 		border-color: var(--color-field-border);
 		box-shadow: 0 0 0 var(--dimension-3) var(--color-surface-muted);
 	}

@@ -156,7 +156,7 @@
 </section>
 
 <style>
-	/* Egen flate med turkis glød, så den skiller seg fra kortene med samtalen */
+	/* Egen flate med blå glød, så den skiller seg fra kortene med samtalen */
 	.hode {
 		display: flex;
 		flex-direction: column;

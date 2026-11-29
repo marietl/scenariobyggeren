@@ -75,7 +75,7 @@
 			navn: 'Handling',
 			farger: [
 				{ token: '--color-accent', bruk: 'Det man kan trykke på: «Publiser», logoen', tekst: '--color-on-primary', krav: 4.5 },
-				{ token: '--color-accent-surface', bruk: 'Rolig turkis flate', tekst: '--color-on-accent-surface', krav: 4.5 },
+				{ token: '--color-accent-surface', bruk: 'Rolig blå flate', tekst: '--color-on-accent-surface', krav: 4.5 },
 				{ token: '--color-segmented-thumb', bruk: 'Det valgte i en bryter', tekst: '--color-on-segmented-thumb', krav: 4.5 },
 				{ token: '--color-danger', bruk: 'Feil og sletting', tekst: '--color-on-danger', krav: 4.5 },
 				{ token: '--color-valg-flate', bruk: 'Svarvalgene i spillet (70 %)', tekst: '--color-text', krav: 4.5 }
@@ -486,7 +486,7 @@
 		<h2 id="regler-tittel">Regler</h2>
 		<ul class="regler">
 			<li><strong>Bare tokens.</strong> Alle farger, avstander og skrifter kommer fra tokens. <em>Da følger alt med når designet endres.</em></li>
-			<li><strong>Turkis betyr «trykk her».</strong> Valgt og fokus er grått. <em>Da forstår man med en gang hva som er en knapp.</em></li>
+			<li><strong>Blått betyr «trykk her».</strong> Valgt og fokus er grått. <em>Da forstår man med en gang hva som er en knapp.</em></li>
 			<li><strong>Samtale og system ser ulike ut.</strong> Snakkebobler er runde, systemfelt er firkantede med etiketter i store bokstaver. <em>Da blandes ikke det kunden sier med info fra spillet.</em></li>
 			<li><strong>Aldri bare farge.</strong> Humør og kvalitet har alltid ord og prikk. <em>Farge alene ser ikke alle.</em></li>
 			<li><strong>Feil vises når du prøver å publisere,</strong> ved feltet, med NB-ikon og hvordan det rettes. <em>Da blir du ikke rettet på før du er ferdig.</em></li>

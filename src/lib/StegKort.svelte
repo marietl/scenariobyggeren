@@ -413,7 +413,7 @@
 	.svar.dras {
 		position: relative;
 		z-index: 1;
-		border-color: var(--color-field-border); /* grå som alt annet som er valgt, ikke turkis */
+		border-color: var(--color-field-border); /* grå som alt annet som er valgt, ikke blått */
 		box-shadow: 0 var(--dimension-8) var(--dimension-24) var(--color-backdrop);
 	}
 

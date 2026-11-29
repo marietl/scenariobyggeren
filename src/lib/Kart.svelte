@@ -543,8 +543,8 @@
 
 	.valgt,
 	.valgt:has(.node-hoved:hover) {
-		/* Valgt: samme uttrykk som det valgte i Skjema/Kart-bryteren. Grått, ikke turkis.
-		   Turkis brukes bare på knapper og ting du kan trykke på. */
+		/* Valgt: samme uttrykk som det valgte i Skjema/Kart-bryteren. Grått, ikke blått.
+		   Blått brukes bare på knapper og ting du kan trykke på. */
 		border-color: var(--color-field-border);
 		box-shadow: 0 0 0 var(--dimension-3) var(--color-surface-muted);
 	}

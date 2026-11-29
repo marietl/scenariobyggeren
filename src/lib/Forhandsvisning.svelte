@@ -696,7 +696,7 @@
 		100% { scale: 1.15; opacity: 0; }
 	}
 
-	/* Rolig: som fornøyd, men turkis og litt saktere */
+	/* Rolig: som fornøyd, men grå og litt saktere */
 	.aura-rolig {
 		--aura-farge: var(--color-rolig);
 		--aura-tid: 7s;
@@ -1324,7 +1324,7 @@
 		color: var(--color-text-muted);
 	}
 
-	/* ─── Dine svar: til høyre, i turkis, som meldinger du sender selv ─── */
+	/* ─── Dine svar: til høyre, i hovedfargen, som meldinger du sender selv ─── */
 	/* «HVA SVARER DU?» er en systemetikett: monospace, store bokstaver */
 	.sporsmal {
 		margin: 0;
