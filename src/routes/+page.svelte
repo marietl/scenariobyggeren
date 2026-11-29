@@ -597,8 +597,9 @@
 		justify-content: space-between;
 		gap: var(--space-s);
 		padding: var(--space-s) var(--space-m);
-		background: var(--color-accent-surface);
-		border: var(--border-width-thin) dashed var(--color-accent);
+		/* Boksen kan ikke trykkes, bare knappen inni: grå, ikke blå */
+		background: var(--color-surface-muted);
+		border: var(--border-width-thin) dashed var(--color-border-strong);
 		border-radius: var(--radius-m);
 	}
 	.generer p {

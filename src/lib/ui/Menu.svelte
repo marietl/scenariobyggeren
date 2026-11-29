@@ -259,10 +259,10 @@
 		justify-content: space-between;
 		gap: var(--space-s);
 	}
-	/* Valgt: hake og halvfet, ikke bare farge */
+	/* Valgt: hake og halvfet, i vanlig tekstfarge. Valgt er grått, blått betyr «trykk her». */
 	.radio-linje[aria-checked='true'] {
 		font-weight: var(--font-weight-button);
-		color: var(--color-on-accent-surface);
+		color: var(--color-text);
 	}
 
 	.radio-rad {

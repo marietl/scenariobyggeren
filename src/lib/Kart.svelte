@@ -492,7 +492,7 @@
 		font-weight: var(--font-weight-button);
 		letter-spacing: var(--letter-spacing-eyebrow);
 		text-transform: uppercase;
-		color: var(--color-on-accent-surface);
+		color: var(--color-text-muted); /* Etikett: grå, ikke blå */
 	}
 	.start-tittel {
 		margin: 0;
@@ -518,8 +518,8 @@
 		width: var(--dimension-24);
 		height: var(--dimension-24);
 		border-radius: var(--radius-full);
-		background: var(--color-accent-surface);
-		color: var(--color-on-accent-surface);
+		background: var(--color-surface-sunken); /* Stegnummer er pynt: grå, ikke blå */
+		color: var(--color-text);
 		font-size: var(--font-size-caption);
 		font-weight: var(--font-weight-button);
 	}

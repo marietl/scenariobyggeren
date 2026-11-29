@@ -93,7 +93,7 @@
 			{#if redigerer}
 				<!-- Alt lagres mens du skriver. Knappen lukker bare feltene, derfor «Ferdig» og ikke «Lagre». -->
 				<span class="auto">{t('lagresAutomatisk')}</span>
-				<Button size="s" onclick={ferdig}>{t('ferdig')}</Button>
+				<Button variant="secondary" size="s" onclick={ferdig}>{t('ferdig')}</Button>
 			{:else}
 				<Button variant="ghost" size="s" onclick={startRedigering}>
 					<!-- Blyant-ikon (Tabler «pencil», samme ikonsett som mitt-designsystem) -->
@@ -205,7 +205,7 @@
 		font-weight: var(--font-weight-button);
 		letter-spacing: var(--letter-spacing-eyebrow);
 		text-transform: uppercase;
-		color: var(--color-on-accent-surface);
+		color: var(--color-text-muted); /* Etikett, ikke noe å trykke på: grå, ikke blå */
 	}
 
 	.ikon {
@@ -245,8 +245,8 @@
 		width: var(--dimension-32);
 		height: var(--dimension-32);
 		border-radius: var(--radius-full);
-		background: var(--color-accent-surface);
-		color: var(--color-on-accent-surface);
+		background: var(--color-surface-sunken); /* Pynt: grå, ikke blå. Den mørkeste flaten, så den synes mot kortet */
+		color: var(--color-text);
 		font-weight: var(--font-weight-button);
 	}
 

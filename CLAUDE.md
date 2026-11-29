@@ -91,6 +91,8 @@ Skriv grunnen i _kursiv_ til slutt i hver regel.
 ### Gjør og ikke gjør
 - **Gjør:** Vis kvaliteten på et svar med ord og farge sammen: Badge med `bra`, `ok` eller `darlig`. _Farge alene ser ikke alle. I den gamle Creator-editoren var det bare farge._
 - **Gjør:** Gi alle felt en etikett. Bruk `hideLabel` når feltet forklarer seg selv. _Skjermlesere må vite hva feltet er._
+- **Gjør:** Blått bare på det man kan trykke på: knapper, lenker og logoen. Etiketter, pynt, status, valgt og fokus er grå. _Da forstår man med en gang hva som er en knapp._
+- **Gjør:** Én viktig (blå, fylt) knapp per skjerm. Unntak: forhåndsvisningen er spillerens egen skjerm, så «Fortsett» kan være viktig der. _Da ser man med en gang hva som er viktigst._
 - **Gjør:** Vanlige ord i grensesnittet: «Lagret», «Start på nytt». _Ikke «Orphaned containers» eller fargekoder._
 - **Gjør:** Vis feil først når man prøver å gå videre (publisere), under feltet som mangler. _Man skal ikke få feil mens man fortsatt skriver._
 - **Gjør:** Feilbeskjeder står bare i nærheten av det som mangler, rett under feltet eller i steget det gjelder. Ikke merker, lister eller meldinger andre steder som gjentar den samme feilen. _Da ser man med en gang hvor feilen er, og hver feil står ett sted._

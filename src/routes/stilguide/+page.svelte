@@ -508,7 +508,7 @@
 		<h2 id="regler-tittel">Regler</h2>
 		<ul class="regler">
 			<li><strong>Bare tokens.</strong> Alle farger, avstander og skrifter kommer fra tokens. <em>Da følger alt med når designet endres.</em></li>
-			<li><strong>Blått betyr «trykk her».</strong> Valgt og fokus er grått. <em>Da forstår man med en gang hva som er en knapp.</em></li>
+			<li><strong>Blått betyr «trykk her».</strong> Etiketter, pynt og status er grå. Valgt og fokus er grått. <em>Da forstår man med en gang hva som er en knapp.</em></li>
 			<li><strong>Samtale og system ser ulike ut.</strong> Snakkebobler er runde, systemfelt er firkantede med etiketter i store bokstaver. <em>Da blandes ikke det kunden sier med info fra spillet.</em></li>
 			<li><strong>Aldri bare farge.</strong> Humør og kvalitet har alltid ord og prikk. <em>Farge alene ser ikke alle.</em></li>
 			<li><strong>Feil vises når du prøver å publisere,</strong> ved feltet, med NB-ikon og hvordan det rettes. <em>Da blir du ikke rettet på før du er ferdig.</em></li>
@@ -635,7 +635,7 @@
 
 	<section id="knapp" aria-labelledby="knapp-tittel">
 		<h2 id="knapp-tittel">Knapp</h2>
-		<p class="forklaring">Én viktig knapp per skjerm. Teksten sier hva som skjer.</p>
+		<p class="forklaring">Én viktig knapp per skjerm. Teksten sier hva som skjer. Unntak: forhåndsvisningen er spillerens egen skjerm, så «Fortsett» kan være viktig der.</p>
 		<div class="proveflate">
 			<Button>Publiser</Button>
 			<Button variant="secondary">Start på nytt</Button>

@@ -1046,8 +1046,8 @@
 		animation: poeng-opp 600ms ease-out;
 	}
 	@keyframes poeng-opp {
-		0% { scale: 1; box-shadow: 0 0 0 0 var(--color-accent); }
-		30% { scale: 1.2; box-shadow: 0 0 0 var(--dimension-4) var(--color-accent-surface); }
+		0% { scale: 1; box-shadow: 0 0 0 0 var(--color-field-border); }
+		30% { scale: 1.2; box-shadow: 0 0 0 var(--dimension-4) var(--color-surface-muted); }
 		100% { scale: 1; box-shadow: 0 0 0 0 transparent; }
 	}
 	@media (prefers-reduced-motion: reduce) {
@@ -1294,7 +1294,7 @@
 	}
 	.tid-fyll {
 		height: 100%;
-		background: var(--color-accent);
+		background: var(--color-text-muted); /* Viser status, kan ikke trykkes: grå, ikke blå */
 		border-radius: var(--radius-full);
 		transition: width 1s linear;
 	}
@@ -1425,7 +1425,7 @@
 	.sum {
 		font-size: var(--font-size-h2);
 		font-weight: var(--font-weight-button);
-		color: var(--color-on-accent-surface);
+		color: var(--color-text);
 	}
 
 	.merknad {
