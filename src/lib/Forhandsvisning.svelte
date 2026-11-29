@@ -23,28 +23,40 @@
 	let poeng = $state(0);
 	let visning = $state<'skjerm' | 'mobil'>('skjerm');
 
-	// ─── Telefonen: fast størrelse, skalert ned som et bilde ───
-	// Telefonen bygges alltid i ekte mobilbredde (360 × 779, samme form som en iPhone på 390 × 844).
-	// Er det ikke plass i høyden, krymper hele telefonen (tekst og alt), aldri under 75 %.
-	// Da ser den ut akkurat som på en telefon, bare mindre. Resten av høyden kan panelet rulle.
+	// ─── Fast størrelse, skalert ned som et bilde ───
+	// Begge visningene bygges i en fast størrelse, som en ramme i Figma, og krymper som et skjermbilde
+	// når det ikke er plass. Da ser innholdet likt ut uansett hvor stort panelet er.
+	//   Skjerm: 800 × 500 (laptop, 16 : 10). Krymper til bredden av panelet.
+	//   Mobil: 360 × 779 (samme form som en iPhone, 390 × 844). Krymper til høyden, aldri under 75 %.
+	const SKJERM_BREDDE = 800;
 	const TELEFON_HOYDE = 779;
 	let sceneEl = $state<HTMLElement>();
-	let mobilSkala = $state(1);
+	let skala = $state(1);
 
-	function malTelefon() {
-		if (!sceneEl || visning !== 'mobil') return;
+	function malSkala() {
+		if (!sceneEl?.parentElement) return;
+		if (visning === 'skjerm') {
+			skala = Math.min(1, sceneEl.parentElement.clientWidth / SKJERM_BREDDE);
+			return;
+		}
 		const panel = sceneEl.closest('aside');
 		const bunn = panel ? panel.getBoundingClientRect().bottom : innerHeight;
 		// Hvor scenen starter, som om panelet ikke var rullet. 48 px til teksten under.
 		const topp = sceneEl.getBoundingClientRect().top + (panel?.scrollTop ?? 0);
-		const plass = bunn - topp - 48;
-		mobilSkala = Math.min(1, Math.max(0.75, plass / TELEFON_HOYDE));
+		skala = Math.min(1, Math.max(0.75, (bunn - topp - 48) / TELEFON_HOYDE));
 	}
+	// Mål på nytt når visningen byttes, og når panelet eller vinduet endrer størrelse
 	$effect(() => {
 		void visning;
-		malTelefon();
-		addEventListener('resize', malTelefon);
-		return () => removeEventListener('resize', malTelefon);
+		if (!sceneEl?.parentElement) return;
+		malSkala();
+		const observer = new ResizeObserver(malSkala);
+		observer.observe(sceneEl.parentElement);
+		addEventListener('resize', malSkala);
+		return () => {
+			observer.disconnect();
+			removeEventListener('resize', malSkala);
+		};
 	});
 
 	const aktivtSteg = $derived(scenario.steg.find((s) => s.id === aktivId));
@@ -339,7 +351,7 @@
 	<div
 		class="scene scene--{visning}"
 		bind:this={sceneEl}
-		style="--lys: var(--color-humor-{sceneHumor}); --mobil-skala: {mobilSkala}"
+		style="--lys: var(--color-humor-{sceneHumor}); --skala-visning: {skala}"
 		aria-label={t('forhandsvisningAria')}
 	>
 		<!-- Kunden står i bakgrunnen. Bildet er bare en form; fargen kommer fra tokens.
@@ -543,20 +555,25 @@
 		border-radius: var(--radius-l);
 		transition: max-width 250ms ease;
 	}
-	/* Skjerm: bredt bilde. Mobil: smalt og høyt. */
-	/* Bare aspect-ratio, ingen fast min-height. Med min-height slutter nettleseren å la scenen
-	   vokse med innholdet, og lange svar stikker ut over teksten under. */
+	/* Skjerm: bredt bilde. Mobil: smalt og høyt. Begge har fast størrelse. */
+	/* Skjerm: fast laptop-form (800 × 500, 16 : 10). Krymper til bredden av panelet (se malSkala).
+	   Blir innholdet for langt, ruller det inni skjermen. */
 	.scene--skjerm {
-		aspect-ratio: 4 / 3;
+		width: var(--dimension-800);
+		aspect-ratio: 16 / 10;
+		zoom: var(--skala-visning, 1);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		scrollbar-width: thin;
 	}
 	/* Mobil: fast iPhone-form (390 × 844), som en ramme i Figma. Høyden endrer seg ikke fra steg til steg.
-	   Bygges i 360 px bredde og krymper som et bilde når det er lite plass (se malTelefon).
+	   Bygges i 360 px bredde og krymper som et bilde når det er lite plass (se malSkala).
 	   Blir innholdet for langt, ruller det inni telefonen, som på en ekte telefon. */
 	.scene--mobil {
 		width: var(--dimension-360);
 		aspect-ratio: 390 / 844;
-		/* zoom krymper hele telefonen, også teksten, som et skjermbilde. Regnes ut i malTelefon(). */
-		zoom: var(--mobil-skala, 1);
+		/* zoom krymper hele telefonen, også teksten, som et skjermbilde. Regnes ut i malSkala(). */
+		zoom: var(--skala-visning, 1);
 		overflow-y: auto;
 		overscroll-behavior: contain; /* ruller du til bunnen av telefonen, ruller ikke siden bak med */
 		scrollbar-width: thin;

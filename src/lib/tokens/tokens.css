@@ -1,4 +1,4 @@
-/* Scenariobyggeren designsystem 1.4.0
+/* Scenariobyggeren designsystem 1.5.0
    LAGET AUTOMATISK fra tokens.json. Ikke rediger denne filen:
    endre tokens.json og kjør «npm run tokens». */
 
@@ -68,6 +68,7 @@
 	--dimension-480: 480px;
 	--dimension-520: 520px;
 	--dimension-680: 680px;
+	--dimension-800: 800px; /* Bredden skjermvisningen bygges i (laptop, 16 : 10) */
 	--dimension-1120: 1120px;
 	--dimension-9999: 9999px;
 	/* font-family */
