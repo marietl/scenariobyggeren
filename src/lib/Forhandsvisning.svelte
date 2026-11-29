@@ -518,6 +518,11 @@
 		border-radius: var(--radius-l);
 		transition: max-width 250ms ease;
 	}
+	/* Lyst tema: vanlig kant har samme farge som flaten bak (begge navy-100) og forsvinner.
+	   Den sterkere kanten gir vinduet samme ramme som i mørkt tema. */
+	:global(:root[data-theme='light']) .scene {
+		border-color: var(--color-border-strong);
+	}
 	/* Skjerm: bredt bilde. Mobil: smalt og høyt. */
 	/* Bare aspect-ratio, ingen fast min-height. Med min-height slutter nettleseren å la scenen
 	   vokse med innholdet, og lange svar stikker ut over teksten under. */
