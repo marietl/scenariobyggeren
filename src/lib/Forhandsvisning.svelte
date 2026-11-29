@@ -366,7 +366,7 @@
 			<div class="pose" in:overgang={{ inn: true }} out:overgang={{ inn: false }}>
 			<div
 				class="person-ramme reaksjon-{sceneHumor}"
-				style="aspect-ratio: {positur.forhold}; --skala: {positur.skala ?? 1}; --bredest: {bredest}; translate: -{positur.hode} var(--ned, 0)"
+				style="aspect-ratio: {positur.forhold}; --skala: {positur.skala ?? 1}; --bredest: {bredest}; --forhold: {tall(positur.forhold)}; translate: -{positur.hode} var(--ned, 0)"
 				aria-hidden="true"
 			>
 				<!-- Bølger som stråler ut fra kunden, bak silhuetten. Én stil per humør. -->
@@ -605,10 +605,11 @@
 		position: absolute;
 		left: 50%;
 		bottom: calc(var(--dimension-16) * -1);
-		/* 72 % av høyden, men aldri så stor at hendene går ut av scenen.
+		/* 68 % av høyden, så hodet står under scenario-boksen også i det største humøret.
+		   Aldri så stor at hendene går ut av scenen.
 		   Bredden blir høyden × forholdet, så høyden kan være høyst tillatt bredde ÷ forholdet.
 		   Skjerm: står på 62 %, så det er plass til 70 % av bredden. Mobil: 92 %. */
-		height: calc(min(72cqh, 70cqw / var(--bredest)) * var(--skala));
+		height: calc(min(68cqh, 70cqw / var(--bredest)) * var(--skala));
 		translate: -50% 0;
 		transform-origin: bottom center;
 	}
@@ -648,7 +649,11 @@
 		bottom: auto;
 		/* 110 % (av feltet) i stedet for 110cqh: på mobil står feltet i flexbox, og der regner
 		   nettleseren cqh som 0. Prosent virker, fordi .pose har fast størrelse. */
-		height: calc(min(78%, 94cqw / var(--bredest)) * var(--skala)); /* 94 %: hendene holder seg innenfor rammen */
+		/* Alle kundene får samme størrelse (85 % av bredden), uansett hvor bred den bredeste posituren er.
+		   Før krympet en kunde med brede armer (Lise) i alle humør.
+		   Unntak: en positur med armene langt ut krymper akkurat nok til at hendene får plass
+		   (bredden = høyden × forholdet, høyst 86 % av telefonen, så armene har plass til å bevege seg). Da kuttes aldri fingrene. */
+		height: min(calc(min(78%, 85cqw) * var(--skala)), calc(86cqw / var(--forhold)));
 	}
 	/* Toner mykt ut under hendene og er helt borte nederst, bak det første svarvalget */
 	.scene--mobil .person {
