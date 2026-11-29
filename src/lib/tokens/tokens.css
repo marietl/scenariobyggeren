@@ -1,4 +1,4 @@
-/* Scenariobyggeren designsystem 1.6.1
+/* Scenariobyggeren designsystem 1.7.0
    LAGET AUTOMATISK fra tokens.json. Ikke rediger denne filen:
    endre tokens.json og kjør «npm run tokens». */
 
@@ -35,6 +35,11 @@
 	--color-red-600: #c0362c;
 	--color-red-700: #9e2a22;
 	--color-red-900: #4a1f1c;
+	--color-teal-100: #dcf1f0;
+	--color-teal-300: #7ccdc8;
+	--color-teal-400: #4fb5af;
+	--color-teal-600: #1c7a75;
+	--color-teal-900: #143837;
 	--color-white: #ffffff;
 	--color-yellow-100: #fdf1c7;
 	--color-yellow-400: #f2c94c;
@@ -188,11 +193,11 @@
 	--color-focus: var(--color-navy-300); /* Fokusring: lys grå i stedet for hovedfargen, som det valgte i bryterne. Over 7:1 mot flatene, godt over kravet på 3:1. */
 	--color-humor-boble-fornoyd: color-mix(in srgb, var(--color-green-600) 60%, var(--color-navy-950));
 	--color-humor-boble-irritert: color-mix(in srgb, var(--color-yellow-400) 35%, var(--color-navy-950));
-	--color-humor-boble-rolig: color-mix(in srgb, var(--color-navy-600) 60%, var(--color-navy-950));
+	--color-humor-boble-rolig: color-mix(in srgb, var(--color-teal-600) 55%, var(--color-navy-950));
 	--color-humor-boble-sint: color-mix(in srgb, var(--color-red-600) 50%, var(--color-navy-950));
 	--color-humor-fornoyd: var(--color-green-900);
 	--color-humor-irritert: var(--color-yellow-900);
-	--color-humor-rolig: var(--color-navy-800); /* Rolig er grå: ingen spesiell følelse. Blågrønn er fargen til knapper og valg, så den passet ikke. */
+	--color-humor-rolig: var(--color-teal-900); /* Rolig er blågrønn: rolig og trygg. Ikke blå, for blått betyr «trykk her». */
 	--color-humor-sint: var(--color-red-900);
 	--color-info-surface: var(--color-navy-800);
 	--color-kvalitet-bra: var(--color-green-400); /* NYTT: kvaliteten på et svar. Alltid vist med ord OG farge, aldri bare farge. */
@@ -214,7 +219,7 @@
 	--color-on-segmented-thumb: var(--color-navy-50);
 	--color-on-segmented-track: var(--color-navy-300);
 	--color-placeholder: var(--color-navy-400); /* NYTT: plassholdertekst i felt. Lysere enn vanlig tekst, men minst 4,5:1 i kontrast. */
-	--color-rolig: var(--color-navy-400); /* prikk, kant og bølger for rolig */
+	--color-rolig: var(--color-teal-400); /* prikk, kant og bølger for rolig */
 	--color-segmented-thumb: var(--color-navy-700);
 	--color-segmented-track: var(--color-navy-950);
 	--color-selected-surface: var(--color-navy-700); /* Flaten bak det som er valgt i en liste (åpen samtale). Skiller seg fra listen og fra hover i begge temaene. */
@@ -253,11 +258,11 @@
 	--color-focus: var(--color-navy-700); /* Fokusring: lys grå i stedet for hovedfargen, som det valgte i bryterne. Over 7:1 mot flatene, godt over kravet på 3:1. */
 	--color-humor-boble-fornoyd: color-mix(in srgb, var(--color-green-400) 45%, var(--color-white));
 	--color-humor-boble-irritert: color-mix(in srgb, var(--color-yellow-400) 45%, var(--color-white));
-	--color-humor-boble-rolig: color-mix(in srgb, var(--color-navy-300) 40%, var(--color-white));
+	--color-humor-boble-rolig: color-mix(in srgb, var(--color-teal-300) 45%, var(--color-white));
 	--color-humor-boble-sint: color-mix(in srgb, var(--color-red-300) 55%, var(--color-white));
 	--color-humor-fornoyd: var(--color-green-100);
 	--color-humor-irritert: var(--color-yellow-100);
-	--color-humor-rolig: var(--color-navy-100); /* Rolig er grå: ingen spesiell følelse. Blågrønn er fargen til knapper og valg, så den passet ikke. */
+	--color-humor-rolig: var(--color-teal-100); /* Rolig er blågrønn: rolig og trygg. Ikke blå, for blått betyr «trykk her». */
 	--color-humor-sint: var(--color-red-100);
 	--color-info-surface: var(--color-navy-50);
 	--color-kvalitet-bra: var(--color-green-600); /* NYTT: kvaliteten på et svar. Alltid vist med ord OG farge, aldri bare farge. */
@@ -279,7 +284,7 @@
 	--color-on-segmented-thumb: var(--color-navy-950);
 	--color-on-segmented-track: var(--color-navy-700);
 	--color-placeholder: var(--color-navy-500); /* NYTT: plassholdertekst i felt. Lysere enn vanlig tekst, men minst 4,5:1 i kontrast. */
-	--color-rolig: var(--color-navy-500); /* prikk, kant og bølger for rolig */
+	--color-rolig: var(--color-teal-600); /* prikk, kant og bølger for rolig */
 	--color-segmented-thumb: var(--color-white);
 	--color-segmented-track: var(--color-navy-50);
 	--color-selected-surface: var(--color-navy-100); /* Flaten bak det som er valgt i en liste (åpen samtale). Skiller seg fra listen og fra hover i begge temaene. */

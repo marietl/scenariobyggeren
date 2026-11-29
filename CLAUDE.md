@@ -87,6 +87,7 @@ Skriv grunnen i _kursiv_ til slutt i hver regel.
 - **Innholdet får plassen.** Dialogen står i sentrum, og verktøyet rundt er rolig. _Det er dialogen forfatteren jobber med._
 - **Rask respons.** Alt som kan trykkes på, svarer med en gang: hover, trykk og fokus. Korte animasjoner med en grunn. _Det er dette som gir god «tool feel»._
 - **Scenen kan leke, editoren er rolig.** Forhåndsvisningen kan ha mer spillfølelse enn editoren. _Den viser elevens verden._
+- **Hvert humør har sin farge:** rolig blågrønn, irritert gul, sint rød, fornøyd grønn. Fargen står alltid sammen med ordet. Rolig er ikke blå, fordi blått betyr «trykk her». _Da ser man humøret med en gang, uten å lese._
 
 ### Gjør og ikke gjør
 - **Gjør:** Vis kvaliteten på et svar med ord og farge sammen: Badge med `bra`, `ok` eller `darlig`. _Farge alene ser ikke alle. I den gamle Creator-editoren var det bare farge._

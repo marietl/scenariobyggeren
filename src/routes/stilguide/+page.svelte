@@ -96,7 +96,7 @@
 		{
 			navn: 'Kundens humør',
 			farger: [
-				{ token: '--color-rolig', bruk: 'Rolig: grå prikk og kant (ingen spesiell følelse)' },
+				{ token: '--color-rolig', bruk: 'Rolig: blågrønn prikk og kant' },
 				{ token: '--color-humor-rolig', bruk: 'Rolig: lyset i scenen' },
 				{ token: '--color-humor-boble-rolig', bruk: 'Rolig: kundens boble', tekst: '--color-text', krav: 4.5 },
 				{ token: '--color-humor-irritert', bruk: 'Irritert: lyset i scenen' },
@@ -426,7 +426,7 @@
 
 	// Hva hvert humør gjør med scenen. Farge er aldri alene: ordet står i scenen, og bevegelsen er ulik.
 	const humorer: { humor: Humor; navn: string; bolger: string; kropp: string; hender: string; reaksjon: string }[] = [
-		{ humor: 'rolig', navn: 'Rolig', bolger: 'To myke, grå bølger, 7 s', kropp: 'Rolig pust, 6 s', hender: 'Står stille', reaksjon: 'Nikker' },
+		{ humor: 'rolig', navn: 'Rolig', bolger: 'To myke, blågrønne bølger, 7 s', kropp: 'Rolig pust, 6 s', hender: 'Står stille', reaksjon: 'Nikker' },
 		{ humor: 'irritert', navn: 'Irritert', bolger: 'Stiplede bølger i ujevn takt', kropp: 'Litt raskere pust', hender: 'Peker med små stikk', reaksjon: 'Sukker' },
 		{ humor: 'sint', navn: 'Sint', bolger: 'Taggete røde bølger, raske', kropp: 'Rask pust og et lite skjelv, sinne-tegn ved hodet', hender: 'Knyttes, fingrene krølles og dirrer', reaksjon: 'Rister' },
 		{ humor: 'fornoyd', navn: 'Fornøyd', bolger: 'Myke grønne bølger, som en glød', kropp: 'Rolig pust', hender: 'Åpne bevegelser, som når man forklarer', reaksjon: 'Et lite hopp' }
