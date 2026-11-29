@@ -1,5 +1,5 @@
 <!--
-	Kartet: hele samtalen som et tre, ovenfra og ned, som dialogtreet i Creator.
+	Kartet: hele samtalen som et tre, ovenfra og ned, slik forfatteren tenker om forgreiningen.
 	Forskjellen: kvaliteten står med ord, humøret vises, og teksten kan leses.
 	- Klikk på et kort for å åpne det i skjemaet.
 	- ⋯ på hvert kort: endre, betenkningstid, flytt, slett.

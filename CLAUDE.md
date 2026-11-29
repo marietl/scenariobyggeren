@@ -83,7 +83,7 @@ Skriv grunnen i _kursiv_ til slutt i hver regel.
 - Ny komponent, nytt token, ny karakter eller nytt humør: vis det i stilguiden, med alle tilstander og tilgjengelighet. _Ellers blir stilguiden gammel og ingen stoler på den._
 
 ### Designprinsipper
-- **Tydelig før smart.** En forfatter uten teknisk bakgrunn skal forstå med en gang hva ting er. _Creator er for folk som ikke koder._
+- **Tydelig før smart.** En forfatter uten teknisk bakgrunn skal forstå med en gang hva ting er. _Forfatterne er fagfolk, ikke utviklere._
 - **Innholdet får plassen.** Dialogen står i sentrum, og verktøyet rundt er rolig. _Det er dialogen forfatteren jobber med._
 - **Rask respons.** Alt som kan trykkes på, svarer med en gang: hover, trykk og fokus. Korte animasjoner med en grunn. _Det er dette som gir god «tool feel»._
 - **Scenen kan leke, editoren er rolig.** Forhåndsvisningen kan ha mer spillfølelse enn editoren. _Den viser elevens verden._

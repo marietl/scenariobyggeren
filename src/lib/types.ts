@@ -1,5 +1,5 @@
 // Datamodellen for Scenariobyggeren, versjon 2.
-// Bygd som dialogene i Attensi Creator: kunden sier noe → den ansatte velger et svar → kunden reagerer.
+// Bygd som en opplæringssamtale: kunden sier noe → den ansatte velger et svar → kunden reagerer.
 // Tenk på typene som komponent-egenskaper i Figma: de bestemmer hvilke felt som finnes.
 
 export type Kvalitet = 'bra' | 'ok' | 'darlig';
@@ -44,7 +44,7 @@ export type Scenario = {
 	// Mangler feltet helt, er samtalen lagret før publisering fantes.
 	publisert?: Publisering | null;
 	favoritt?: boolean; // Stjernemerket av deg. Ligger øverst i listen.
-	brukt?: number; // Hvor mange ganger de ansatte har spilt samtalen. EKSEMPELDATA: i Creator ville det komme fra Analyzer.
+	brukt?: number; // Hvor mange ganger de ansatte har spilt samtalen. EKSEMPELDATA: i et ekte verktøy ville det komme fra statistikk over spillene.
 	forsteSteg: string;
 	steg: Steg[];
 };

@@ -134,7 +134,7 @@ const eksempelAlder: Record<string, number> = {
 };
 
 // EKSEMPELDATA: hvor mange ganger de ansatte har brukt eksemplene.
-// Oppdiktet, for å vise sorteringen. I Creator ville tallene komme fra Analyzer.
+// Oppdiktet, for å vise sorteringen. I et ekte verktøy ville tallene komme fra statistikk over spillene.
 const eksempelBruk: Record<string, number> = {
 	'Retur uten kvittering': 124,
 	'Lang kø i kassa': 86,

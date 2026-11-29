@@ -320,7 +320,7 @@
 		untrack(() => oversettEksempler(samtaler, kode));
 	});
 
-	// Tema: mørkt er standard (som Creator). Valget huskes til neste gang.
+	// Tema: mørkt er standard, så scenen og karakterene står fram. Valget huskes til neste gang.
 	const TEMA_NOKKEL = 'scenariobyggeren-tema';
 	let tema = $state<'mork' | 'lys'>('mork');
 

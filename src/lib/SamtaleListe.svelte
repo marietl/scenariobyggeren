@@ -1,5 +1,5 @@
 <!--
-	Sidemenyen med alle samtalene, som listen over dialoger i Creator.
+	Sidemenyen med alle samtalene, så forfatteren raskt finner og bytter samtale.
 	Klikk for å åpne en samtale. Tannhjulet har «Lag kopi» og «Slett».
 -->
 <script lang="ts">

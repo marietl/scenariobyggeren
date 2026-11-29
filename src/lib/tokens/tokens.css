@@ -173,7 +173,7 @@
 	--color-background: var(--color-navy-900);
 	--color-border: var(--color-navy-700); /* Kanter */
 	--color-border-strong: var(--color-navy-600);
-	--color-cta: var(--color-teal-400); /* Turkis er hovedfargen, som i Creator */
+	--color-cta: var(--color-teal-400); /* Turkis er hovedfargen: det man kan trykke på */
 	--color-cta-hover: var(--color-teal-300);
 	--color-danger: var(--color-red-400);
 	--color-danger-hover: var(--color-red-300);
@@ -236,7 +236,7 @@
 	--color-background: var(--color-navy-50);
 	--color-border: var(--color-navy-100); /* Kanter */
 	--color-border-strong: var(--color-navy-400);
-	--color-cta: var(--color-teal-700); /* Turkis er hovedfargen, som i Creator */
+	--color-cta: var(--color-teal-700); /* Turkis er hovedfargen: det man kan trykke på */
 	--color-cta-hover: var(--color-navy-800);
 	--color-danger: var(--color-red-600);
 	--color-danger-hover: var(--color-red-700);

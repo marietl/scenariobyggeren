@@ -423,7 +423,7 @@
 				</div>
 			{/key}
 
-			<!-- Nederst: valgene, tilbakemeldingen eller resultatet. Som i spillene til Attensi. -->
+			<!-- Nederst: valgene, tilbakemeldingen eller resultatet. Som i et opplæringsspill. -->
 			<div class="lag-bunn">
 				{#if valgtSvar}
 					<div class="boble ansatt" class:stillhet={forSent} in:fly={{ y: 12, duration: 250 }}>
