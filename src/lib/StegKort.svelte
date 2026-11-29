@@ -320,8 +320,8 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-m);
-		padding-top: var(--space-m);
-		border-top: var(--border-width-thin) solid var(--color-border);
+		/* Luft i stedet for strek: delen skilles fra det over med avstand, ikke en linje */
+		padding-top: var(--space-s);
 	}
 
 	.del-tittel {
@@ -342,8 +342,10 @@
 		flex-direction: column;
 		gap: var(--space-m); /* luft mellom spørsmålene, så hvert felt står med sin egen etikett */
 		padding: var(--space-m);
+		/* Bare bakgrunnsfarge, ingen kant: færre bokser i bokser.
+		   Kanten er gjennomsiktig, så den kommer fram i høy kontrast (se under). */
 		background: var(--color-surface-muted);
-		border: var(--border-width-thin) solid var(--color-border);
+		border: var(--border-width-thin) solid transparent;
 		border-radius: var(--radius-m);
 	}
 
@@ -430,12 +432,18 @@
 		flex-direction: column;
 		align-items: flex-start;
 		gap: var(--space-s);
-		padding-top: var(--space-m);
-		border-top: var(--border-width-thin) dashed var(--color-border-strong);
+		padding-top: var(--space-s);
 	}
 
 	.etterpa-tekst {
 		font-size: var(--font-size-small);
 		color: var(--color-text-muted);
+	}
+
+	/* Høy kontrast (Windows): bakgrunnsfarger forsvinner, så svarene får en synlig kant */
+	@media (forced-colors: active) {
+		.svar {
+			border-color: CanvasText;
+		}
 	}
 </style>
