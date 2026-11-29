@@ -5,6 +5,7 @@
 	import Kart from '#lib/Kart.svelte';
 	import SamtaleListe from '#lib/SamtaleListe.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
+	import Logo from '#lib/ui/Logo.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Forhandsvisning from '#lib/Forhandsvisning.svelte';
 	import Button from '#lib/ui/Button.svelte';
@@ -341,7 +342,7 @@
 	<!-- Verktøylinje øverst -->
 	<header class="topplinje">
 		<div class="sti">
-			<span class="merke" aria-hidden="true"></span>
+			<Logo />
 			<span class="app-navn">{t('appNavn')}</span>
 			<span class="skille" aria-hidden="true">/</span>
 			<span class="tittel">{scenario.tittel || t('utenNavn')}</span>
@@ -544,13 +545,6 @@
 		gap: var(--space-s);
 		min-width: 0;
 		font-size: var(--font-size-small);
-	}
-
-	.merke {
-		width: var(--dimension-20);
-		height: var(--dimension-20);
-		border-radius: var(--radius-s);
-		background: linear-gradient(135deg, var(--color-accent), var(--color-on-accent-surface));
 	}
 
 	.app-navn {
