@@ -15,12 +15,14 @@
 		class="boble"
 		d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1 -3 3h-7l-4.5 3.5v-3.5h-2.5a3 3 0 0 1 -3 -3v-9a3 3 0 0 1 3 -3z"
 	/>
-	<!-- Treet: én replikk øverst som deler seg i to svar -->
-	<path class="grein" d="M12 8.3v2M12 10.3l-3.4 2.4M12 10.3l3.4 2.4" />
+	<!-- Treet: én replikk øverst som deler seg i to svar.
+	     Én sammenhengende strek fra venstre til høyre gjennom midtpunktet, pluss én opp.
+	     Linjene ender midt i prikkene, så endene gjemmes under dem. -->
+	<path class="grein" d="M8 14.2L12 11L16 14.2M12 11V7" />
 	<g class="punkt">
-		<circle cx="12" cy="7.2" r="1.3" />
-		<circle cx="8.3" cy="13.4" r="1.3" />
-		<circle cx="15.7" cy="13.4" r="1.3" />
+		<circle cx="12" cy="7" r="1.5" />
+		<circle cx="8" cy="14.2" r="1.5" />
+		<circle cx="16" cy="14.2" r="1.5" />
 	</g>
 </svg>
 
@@ -38,6 +40,7 @@
 		stroke: var(--color-on-cta);
 		stroke-width: 1.6;
 		stroke-linecap: round;
+		stroke-linejoin: round;
 	}
 	.punkt {
 		fill: var(--color-on-cta);
