@@ -144,10 +144,8 @@
 	.segmented__options--tag .segmented__option:has(.segmented__input:checked) {
 		font-weight: var(--font-weight-button);
 	}
-	/* Valgt tag med tone: tonet, som merkene. Flate i samme farge, kant i fargen, prikken skjules. */
-	.segmented__options--tag .segmented__option[data-tone]:has(.segmented__input:checked)::before {
-		display: none;
-	}
+	/* Valgt tag med tone: tonet, som merkene. Flate i samme farge og kant i fargen.
+	   Prikken blir stående, så valgt og ikke valgt har samme form: ord og prikk. */
 	.segmented__options--tag .segmented__option[data-tone='bra']:has(.segmented__input:checked) {
 		color: var(--color-on-kvalitet-bra-surface);
 	}

@@ -76,5 +76,16 @@
 	.badge--bra    { background: var(--color-kvalitet-bra-surface); }
 	.badge--ok     { background: var(--color-kvalitet-ok-surface); }
 	.badge--darlig { background: var(--color-kvalitet-darlig-surface); }
-	/* Ingen prikk: kanten viser fargen, og ordet sier hva det er */
+	/* Prikk foran, som på taggene: humør og kvalitet har alltid ord og prikk */
+	.badge--bra::before,
+	.badge--ok::before,
+	.badge--darlig::before {
+		content: '';
+		width: var(--dimension-6);
+		height: var(--dimension-6);
+		border-radius: var(--radius-full);
+	}
+	.badge--bra::before    { background: var(--color-kvalitet-bra); }
+	.badge--ok::before     { background: var(--color-kvalitet-ok); }
+	.badge--darlig::before { background: var(--color-kvalitet-darlig); }
 </style>
