@@ -2,7 +2,7 @@
 	Valg mellom noen få alternativer, der ett er valgt om gangen.
 	Oversatt fra SegmentedControl.astro i mitt-designsystem. Bygd som vanlige radioknapper,
 	så det virker med tastatur (piltaster) og skjermleser.
-	Nytt: et alternativ kan ha tone («bra», «ok», «darlig»), så det valgte får kvalitetsfargen.
+	Nytt: et alternativ kan ha tone («bra», «ok», «darlig», «noytral»). Bare det valgte får fargen, de andre er grå.
 	Variant «tag»: hvert valg ser ut som en merkelapp med svak kant, uten felles spor bak.
 	Brukes når valgene beskriver noe (kvalitet, humør). Vanlig variant brukes for å bytte visning.
 	Bruk: <SegmentedControl label="Kvalitet" bind:value={svar.kvalitet} options={[...]} />
@@ -101,15 +101,16 @@
 		border-radius: var(--radius-full);
 		background: var(--color-text-subtle);
 	}
-	.segmented__option[data-tone='bra']::before { background: var(--color-kvalitet-bra); }
-	.segmented__option[data-tone='ok']::before { background: var(--color-kvalitet-ok); }
-	.segmented__option[data-tone='darlig']::before { background: var(--color-kvalitet-darlig); }
-	/* Nøytral (rolig humør): grå, så den ikke ligner et valgt element i verktøyet */
-	.segmented__option[data-tone='noytral']::before { background: var(--color-rolig); }
+	/* Prikken er grå til alternativet er valgt. Da får bare det valgte farge,
+	   og man ser med en gang hva som er valgt, uten at alle fargene konkurrerer. */
+	.segmented__option[data-tone='bra']:has(:checked)::before { background: var(--color-kvalitet-bra); }
+	.segmented__option[data-tone='ok']:has(:checked)::before { background: var(--color-kvalitet-ok); }
+	.segmented__option[data-tone='darlig']:has(:checked)::before { background: var(--color-kvalitet-darlig); }
+	.segmented__option[data-tone='noytral']:has(:checked)::before { background: var(--color-rolig); }
 	.segmented__option[data-tone='bra']:has(:checked) { background: var(--color-kvalitet-bra-surface); border-color: var(--color-kvalitet-bra); }
 	.segmented__option[data-tone='ok']:has(:checked) { background: var(--color-kvalitet-ok-surface); border-color: var(--color-kvalitet-ok); }
 	.segmented__option[data-tone='darlig']:has(:checked) { background: var(--color-kvalitet-darlig-surface); border-color: var(--color-kvalitet-darlig); }
-	.segmented__option[data-tone='noytral']:has(:checked) { background: var(--color-surface-muted); border-color: var(--color-rolig); }
+	.segmented__option[data-tone='noytral']:has(:checked) { background: var(--color-humor-rolig); border-color: var(--color-rolig); }
 
 	/* ─── Tag: merkelapper med svak kant ─── */
 	.segmented__options--tag {
