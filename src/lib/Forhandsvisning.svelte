@@ -366,7 +366,7 @@
 			<div class="pose" in:overgang={{ inn: true }} out:overgang={{ inn: false }}>
 			<div
 				class="person-ramme reaksjon-{sceneHumor}"
-				style="aspect-ratio: {positur.forhold}; --skala: {positur.skala ?? 1}; --bredest: {bredest}; --forhold: {tall(positur.forhold)}; translate: -{positur.hode} var(--ned, 0)"
+				style="aspect-ratio: {positur.forhold}; --skala: {positur.skala ?? 1}; --bredest: {bredest}; translate: -{positur.hode} var(--ned, 0)"
 				aria-hidden="true"
 			>
 				<!-- Bølger som stråler ut fra kunden, bak silhuetten. Én stil per humør. -->
@@ -649,11 +649,10 @@
 		bottom: auto;
 		/* 110 % (av feltet) i stedet for 110cqh: på mobil står feltet i flexbox, og der regner
 		   nettleseren cqh som 0. Prosent virker, fordi .pose har fast størrelse. */
-		/* Alle kundene får samme størrelse (85 % av bredden), uansett hvor bred den bredeste posituren er.
-		   Før krympet en kunde med brede armer (Lise) i alle humør.
-		   Unntak: en positur med armene langt ut krymper akkurat nok til at hendene får plass
-		   (bredden = høyden × forholdet, høyst 90 % av telefonen, så armene har plass til å bevege seg). Da kuttes aldri fingrene. */
-		height: min(calc(min(78%, 85cqw) * var(--skala)), calc(90cqw / var(--forhold)));
+		/* Alle kundene og alle humør får samme høyde (85 % av bredden), som Lise rolig.
+		   Har en positur armene langt ut (Ingrid fornøyd, Nora irritert), kan fingrene gå litt ut over kanten.
+		   Det er valgt med vilje: lik størrelse er viktigere enn at hele hånden synes. */
+		height: calc(min(78%, 85cqw) * var(--skala));
 	}
 	/* Toner mykt ut under hendene og er helt borte nederst, bak det første svarvalget */
 	.scene--mobil .person {
