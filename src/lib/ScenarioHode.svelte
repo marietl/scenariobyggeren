@@ -168,6 +168,8 @@
 			var(--color-surface);
 		border: var(--border-width-thin) solid var(--color-border);
 		border-radius: var(--radius-l);
+		/* Blå strek til venstre, samme som samtalen som er åpen i listen: dette er samtalen du jobber med */
+		box-shadow: inset var(--dimension-3) 0 0 var(--color-accent);
 	}
 
 	.publiser-rad {
