@@ -16,6 +16,7 @@
 	import Menu from '#lib/ui/Menu.svelte';
 	import Icon, { alleIkoner } from '#lib/ui/Icon.svelte';
 	import SaveStatus from '#lib/ui/SaveStatus.svelte';
+	import Logo from '#lib/ui/Logo.svelte';
 	import Forhandsvisning from '#lib/Forhandsvisning.svelte';
 	import StegKort from '#lib/StegKort.svelte';
 	import { sjekk, statusFor, publiser, nyttSteg, fjernSteg, type Funn } from '#lib/scenario.ts';
@@ -461,6 +462,7 @@
 	</header>
 
 	<nav class="innhold" aria-label="Innhold">
+		<a href="#logo">Logo</a>
 		<a href="#regler">Regler</a>
 		<a href="#tokens">Tokens</a>
 		<a href="#farger">Farger</a>
@@ -480,6 +482,26 @@
 		<a href="#mobil">Mobil og skalering</a>
 		<a href="#tastatur">Tastatur og skjermleser</a>
 	</nav>
+
+
+	<!-- ─── LOGO ─── -->
+	<section id="logo" aria-labelledby="logo-tittel">
+		<h2 id="logo-tittel">Logo</h2>
+		<p class="forklaring">
+			Én snakkeboble med et lite tre inni. Boblen er samtalen, treet er forgreiningen: ett svar fører videre til ulike
+			replikker. Følger hovedfargen og temaet.
+		</p>
+		<div class="logo-visning">
+			<div class="logo-stor"><Logo storrelse="96px" /></div>
+			<div class="logo-stor"><Logo storrelse="var(--dimension-48)" /></div>
+			<div class="logo-topp"><Logo /><span>Scenariobyggeren</span></div>
+		</div>
+		{@render a11y([
+			['Skjermleser', 'Logoen er pynt (aria-hidden). Navnet står alltid ved siden av.'],
+			['Kontrast', 'Treet har samme farge som teksten på knappene, så det har like god kontrast mot boblen.'],
+			['Høy kontrast', 'Boblen blir tekstfargen og treet bakgrunnsfargen, så logoen synes.']
+		])}
+	</section>
 
 	<!-- ─── REGLER ─── -->
 	<section id="regler" aria-labelledby="regler-tittel">
@@ -1063,6 +1085,29 @@
 	}
 	.regler em {
 		color: var(--color-text-muted);
+	}
+
+	/* Logo */
+	.logo-visning {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-m);
+	}
+	.logo-stor {
+		display: grid;
+		place-items: center;
+		padding: var(--space-l);
+		background: var(--color-surface);
+		border: var(--border-width-thin) solid var(--color-border);
+		border-radius: var(--radius-m);
+	}
+	.logo-topp {
+		display: flex;
+		align-items: center;
+		gap: var(--space-s);
+		font-size: var(--font-size-small);
+		font-weight: var(--font-weight-button);
 	}
 
 	/* Tokens */

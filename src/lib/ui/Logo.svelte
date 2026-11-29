@@ -1,54 +1,57 @@
 <!--
-	Logoen til Scenariobyggeren: to snakkebobler som overlapper.
-	Boblen bak er kunden, boblen foran er den ansatte som svarer. Det er hele verktøyet: en samtale.
-	Mellomrommet rundt boblen foran er klippet ut av boblen bak (maske), så de skilles
-	på alle bakgrunner uten en kant i bakgrunnsfargen.
+	Logoen til Scenariobyggeren: én snakkeboble med et lite tre inni.
+	Boblen er samtalen, treet er forgreiningen: ett svar fører videre til ulike replikker.
+	Det er det som skiller verktøyet fra en vanlig chat.
 	Logoen er pynt (aria-hidden): navnet «Scenariobyggeren» står alltid ved siden av.
-	Bruk: <Logo />  <Logo storrelse="var(--dimension-32)" />
+	Bruk: <Logo />  <Logo storrelse="var(--dimension-64)" />
 -->
 <script lang="ts">
 	let { storrelse = 'var(--dimension-20)' }: { storrelse?: string } = $props();
-	// Egen id per logo, så flere logoer på samme side ikke deler maske
-	const id = `logo-${Math.random().toString(36).slice(2, 8)}`;
 </script>
 
 <svg class="logo" viewBox="0 0 24 24" style="width: {storrelse}; height: {storrelse}" aria-hidden="true">
-	<defs>
-		<mask id={id}>
-			<rect width="24" height="24" fill="white" />
-			<!-- Boblen foran, litt større (tykk strek), klippes ut av boblen bak -->
-			<path d={FORAN} fill="black" stroke="black" stroke-width="3" stroke-linejoin="round" />
-		</mask>
-	</defs>
-	<!-- Bak: kunden, halen til venstre -->
-	<path class="bak" d={BAK} mask="url(#{id})" />
-	<!-- Foran: den ansatte, halen til høyre -->
-	<path class="foran" d={FORAN} />
+	<!-- Boblen, med halen nede til venstre -->
+	<path
+		class="boble"
+		d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1 -3 3h-7l-4.5 3.5v-3.5h-2.5a3 3 0 0 1 -3 -3v-9a3 3 0 0 1 3 -3z"
+	/>
+	<!-- Treet: én replikk øverst som deler seg i to svar -->
+	<path class="grein" d="M12 8.3v2M12 10.3l-3.4 2.4M12 10.3l3.4 2.4" />
+	<g class="punkt">
+		<circle cx="12" cy="7.2" r="1.3" />
+		<circle cx="8.3" cy="13.4" r="1.3" />
+		<circle cx="15.7" cy="13.4" r="1.3" />
+	</g>
 </svg>
-
-<script lang="ts" module>
-	// Boblene er avrundede rektangler med en hale. Tegnet på et rutenett på 24 × 24, som ikonene.
-	const BAK = 'M5.5 2h8a3.5 3.5 0 0 1 3.5 3.5v4a3.5 3.5 0 0 1 -3.5 3.5h-5.5l-3.5 3v-3.2a3.5 3.5 0 0 1 -2.5 -3.3v-4a3.5 3.5 0 0 1 3.5 -3.5z';
-	const FORAN = 'M10.5 9h8a3.5 3.5 0 0 1 3.5 3.5v4a3.5 3.5 0 0 1 -2.5 3.3v3.2l-3.5 -3h-5.5a3.5 3.5 0 0 1 -3.5 -3.5v-4a3.5 3.5 0 0 1 3.5 -3.5z';
-</script>
 
 <style>
 	.logo {
 		flex-shrink: 0;
 		display: block;
 	}
-	/* Bak: hovedfargen, svakere. Foran: hovedfargen. Virker i både mørkt og lyst tema. */
-	.bak {
-		fill: color-mix(in srgb, var(--color-accent) 50%, transparent);
-	}
-	.foran {
+	/* Boblen i hovedfargen, treet i fargen som står på hovedfargen (som teksten på knappene) */
+	.boble {
 		fill: var(--color-accent);
 	}
-	/* Høy kontrast: begge boblene i tekstfargen, så logoen synes */
+	.grein {
+		fill: none;
+		stroke: var(--color-on-cta);
+		stroke-width: 1.6;
+		stroke-linecap: round;
+	}
+	.punkt {
+		fill: var(--color-on-cta);
+	}
+	/* Høy kontrast: boblen i tekstfargen og treet i bakgrunnsfargen, så logoen synes */
 	@media (forced-colors: active) {
-		.bak,
-		.foran {
+		.boble {
 			fill: CanvasText;
+		}
+		.grein {
+			stroke: Canvas;
+		}
+		.punkt {
+			fill: Canvas;
 		}
 	}
 </style>
