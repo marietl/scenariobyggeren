@@ -5,6 +5,7 @@
 	Trykk «Endre» for å få feltene. Er tittelen tom, starter den rett i redigering.
 -->
 <script lang="ts">
+	import Icon from '#lib/ui/Icon.svelte';
 	import { tick, untrack } from 'svelte';
 	import type { Scenario } from '#lib/types.ts';
 	import TextField from '#lib/ui/TextField.svelte';
@@ -96,11 +97,8 @@
 				<Button variant="secondary" size="s" onclick={ferdig}>{t('ferdig')}</Button>
 			{:else}
 				<Button variant="ghost" size="s" onclick={startRedigering}>
-					<!-- Blyant-ikon (Tabler «pencil», samme ikonsett som mitt-designsystem) -->
-					<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
-						<path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
-						<path d="M13.5 6.5l4 4" />
-					</svg>
+					<!-- Blyant-ikonet fra Icon-komponenten, som alle de andre ikonene -->
+					<Icon name="pencil" size="s" />
 					{t('endre')}
 				</Button>
 			{/if}
@@ -211,16 +209,6 @@
 		letter-spacing: var(--letter-spacing-eyebrow);
 		text-transform: uppercase;
 		color: var(--color-text-muted); /* Etikett, ikke noe å trykke på: grå, ikke blå */
-	}
-
-	.ikon {
-		width: var(--icon-size-s);
-		height: var(--icon-size-s);
-		fill: none;
-		stroke: currentColor;
-		stroke-width: var(--icon-stroke);
-		stroke-linecap: round;
-		stroke-linejoin: round;
 	}
 
 	/* Luften viser hva som hører sammen, som grupper i auto layout:
