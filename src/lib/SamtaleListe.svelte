@@ -364,12 +364,12 @@
 	.rad:hover {
 		background: var(--color-surface-muted);
 	}
-	/* Åpen samtale: samme utseende som det valgte i Skjema/Kart-bryteren (lys flate og lysere kant),
-	   med svak glød i humørfargen. Ikke bare farge på teksten, så det synes for alle. */
+	/* Åpen samtale: egen flate for valgt og en tydeligere kant, med svak glød i humørfargen.
+	   Flaten skiller seg fra listen og fra hover i både mørkt og lyst tema. */
 	.rad.aktiv {
 		background:
 			radial-gradient(120% 160% at 0% 0%, var(--lys, var(--color-surface-muted)), transparent 75%),
-			var(--color-segmented-thumb);
+			var(--color-selected-surface);
 		border-color: var(--color-field-border);
 	}
 

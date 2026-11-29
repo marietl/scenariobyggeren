@@ -1,4 +1,4 @@
-/* Scenariobyggeren designsystem 1.3.0
+/* Scenariobyggeren designsystem 1.4.0
    LAGET AUTOMATISK fra tokens.json. Ikke rediger denne filen:
    endre tokens.json og kjør «npm run tokens». */
 
@@ -214,6 +214,7 @@
 	--color-rolig: var(--color-navy-400); /* prikk, kant og bølger for rolig */
 	--color-segmented-thumb: var(--color-navy-700);
 	--color-segmented-track: var(--color-navy-950);
+	--color-selected-surface: var(--color-navy-700); /* Flaten bak det som er valgt i en liste (åpen samtale). Skiller seg fra listen og fra hover i begge temaene. */
 	--color-status-progress: var(--color-blue-300);
 	--color-success: var(--color-green-400); /* Status */
 	--color-success-surface: var(--color-green-900);
@@ -278,6 +279,7 @@
 	--color-rolig: var(--color-navy-500); /* prikk, kant og bølger for rolig */
 	--color-segmented-thumb: var(--color-white);
 	--color-segmented-track: var(--color-navy-50);
+	--color-selected-surface: var(--color-navy-100); /* Flaten bak det som er valgt i en liste (åpen samtale). Skiller seg fra listen og fra hover i begge temaene. */
 	--color-status-progress: var(--color-blue-700);
 	--color-success: var(--color-green-600); /* Status */
 	--color-success-surface: var(--color-green-100);
