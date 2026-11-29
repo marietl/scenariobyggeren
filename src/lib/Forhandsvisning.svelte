@@ -409,11 +409,12 @@
 
 		{#if aktivtSteg}
 			{#key `${runde}-${aktivtSteg.id}`}
-				<!-- Boblen beholder humøret han hadde da han sa det -->
-				<div class="boble kunde" style="--lys: var(--color-humor-{humor}); --boble: var(--color-humor-boble-{humor})" in:fly={{ y: 12, duration: 250 }}>
+				<!-- Boblen følger humøret kunden har nå, så boblen, lyset og kroppen alltid passer sammen.
+				     Svarer du dårlig eller tiden går ut, blir boblen rød sammen med resten av scenen. -->
+				<div class="boble kunde" style="--lys: var(--color-humor-{sceneHumor}); --boble: var(--color-humor-boble-{sceneHumor})" in:fly={{ y: 12, duration: 250 }}>
 					<span class="hvem">
 						{navn}
-						<span class="humor-merke humor-{humor}">{humorTekst(humor).toLowerCase()}</span>
+						<span class="humor-merke humor-{sceneHumor}">{humorTekst(sceneHumor).toLowerCase()}</span>
 					</span>
 					{#if aktivtSteg.kundeSier.trim()}
 						<p>{aktivtSteg.kundeSier}</p>
@@ -1113,7 +1114,9 @@
 		--boble-flate: color-mix(in srgb, var(--boble) 70%, transparent);
 		position: relative;
 		align-self: flex-start;
-		background: var(--boble-flate);
+		background-color: var(--boble-flate);
+		/* Når humøret endrer seg, glir fargen over i stedet for å hoppe (av med redusert bevegelse, se layout.css) */
+		transition: background-color 400ms ease;
 		border: var(--border-width-thin) solid transparent; /* kanten tegnes av ::before, se under */
 		font-size: var(--font-size-lead);
 		line-height: var(--line-height-snug);
