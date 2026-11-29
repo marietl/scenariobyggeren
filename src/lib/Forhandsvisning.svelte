@@ -645,7 +645,7 @@
 	.scene--mobil .person-ramme {
 		/* Hodet rett under boblen. Hun er 78 % så høy som feltet, så hendene havner over svarvalgene,
 		   og bunnen av henne (som er tonet ut) ligger bak det første valget. */
-		top: 3%;
+		top: 8%; /* litt luft under boblen, så hodet ikke presser mot hakket */
 		bottom: auto;
 		/* 110 % (av feltet) i stedet for 110cqh: på mobil står feltet i flexbox, og der regner
 		   nettleseren cqh som 0. Prosent virker, fordi .pose har fast størrelse. */
