@@ -376,7 +376,8 @@
 				aria-label={tema === 'mork' ? t('temaTilLys') : t('temaTilMork')}
 				onclick={() => settTema(tema === 'mork' ? 'lys' : 'mork')}
 			>
-				<span aria-hidden="true">{tema === 'mork' ? '☀' : '☾'}</span>
+				<!-- Ikonet viser temaet du står i (måne = mørkt, sol = lyst). Navnet sier hva knappen gjør. -->
+				<Icon name={tema === 'mork' ? 'moon' : 'sun'} />
 			</Button>
 		</div>
 	</header>

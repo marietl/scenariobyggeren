@@ -32,6 +32,12 @@
 		refresh: ['M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4', 'M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4'],
 		// NB-ikonet: sirkel med utropstegn, brukes ved feilmeldinger
 		'alert-circle': ['M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0', 'M12 8v4', 'M12 16h.01'],
+		// Temaknappen: sol i lyst tema, måne i mørkt. Ikonet viser temaet du står i.
+		sun: [
+			'M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0',
+			'M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7'
+		],
+		moon: ['M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z'],
 		filter: [
 			'M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0',
 			'M4 6l8 0',
