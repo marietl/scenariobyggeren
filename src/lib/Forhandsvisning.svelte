@@ -20,13 +20,20 @@
 	let {
 		scenario,
 		fokusId = null,
-		kompakt = false
-	}: { scenario: Scenario; fokusId?: string | null; kompakt?: boolean } = $props();
+		kompakt = false,
+		startVisning = 'skjerm'
+	}: {
+		scenario: Scenario;
+		fokusId?: string | null;
+		kompakt?: boolean;
+		/** Hvilken visning som er valgt først. Casen på porteføljen starter på mobil. */
+		startVisning?: 'skjerm' | 'mobil';
+	} = $props();
 
 	let aktivId = $state(untrack(() => scenario.forsteSteg));
 	let valgtSvar = $state<Svar | null>(null); // Svaret den ansatte nettopp valgte
 	let poeng = $state(0);
-	let visning = $state<'skjerm' | 'mobil'>(untrack(() => (kompakt ? 'mobil' : 'skjerm')));
+	let visning = $state<'skjerm' | 'mobil'>(untrack(() => (kompakt ? 'mobil' : startVisning)));
 
 	// ─── Fast størrelse, skalert ned som et bilde ───
 	// Begge visningene bygges i en fast størrelse, som en ramme i Figma, og krymper som et skjermbilde
