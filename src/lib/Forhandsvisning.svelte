@@ -16,12 +16,17 @@
 	import Icon from '#lib/ui/Icon.svelte';
 
 	// fokusId: steget du jobber med i editoren. Telefonen hopper dit.
-	let { scenario, fokusId = null }: { scenario: Scenario; fokusId?: string | null } = $props();
+	// kompakt: bare telefonen, uten Skjerm/Mobil-valget og teksten under. Brukes i galleriet med alle kundene.
+	let {
+		scenario,
+		fokusId = null,
+		kompakt = false
+	}: { scenario: Scenario; fokusId?: string | null; kompakt?: boolean } = $props();
 
 	let aktivId = $state(untrack(() => scenario.forsteSteg));
 	let valgtSvar = $state<Svar | null>(null); // Svaret den ansatte nettopp valgte
 	let poeng = $state(0);
-	let visning = $state<'skjerm' | 'mobil'>('skjerm');
+	let visning = $state<'skjerm' | 'mobil'>(untrack(() => (kompakt ? 'mobil' : 'skjerm')));
 
 	// ─── Fast størrelse, skalert ned som et bilde ───
 	// Begge visningene bygges i en fast størrelse, som en ramme i Figma, og krymper som et skjermbilde
@@ -37,6 +42,11 @@
 		if (!sceneEl?.parentElement) return;
 		if (visning === 'skjerm') {
 			skala = Math.min(1, sceneEl.parentElement.clientWidth / SKJERM_BREDDE);
+			return;
+		}
+		// Kompakt (galleriet): telefonen krymper til bredden den får, så alle kundene får plass ved siden av hverandre
+		if (kompakt) {
+			skala = Math.min(1, sceneEl.parentElement.clientWidth / 360);
 			return;
 		}
 		const panel = sceneEl.closest('aside');
@@ -327,6 +337,7 @@
 </svelte:head>
 
 <div class="ramme">
+	{#if !kompakt}
 	<div class="verktoy">
 		<SegmentedControl
 			label={t('visSom')}
@@ -346,6 +357,7 @@
 			</Button>
 		{/if}
 	</div>
+	{/if}
 
 	<!-- --lys: fargen på lyset i scenen, etter hvordan kunden har det -->
 	<div
@@ -519,7 +531,9 @@
 			</div>
 		{/if}
 	</div>
-	<p class="merknad">{t('kanIkkeEndres')}</p>
+	{#if !kompakt}
+		<p class="merknad">{t('kanIkkeEndres')}</p>
+	{/if}
 </div>
 
 <style>
