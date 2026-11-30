@@ -516,7 +516,10 @@
 		grid-template-columns: var(--dimension-240) minmax(0, 1.25fr) minmax(var(--dimension-360), 1fr);
 	}
 
-	.samtale-liste {
+	.samtale-liste {		/* Skjulte etiketter og radioknapper (position: absolute) holder seg inni panelet.
+		   Uten dette legger de seg etter hele siden, og siden bak kan rulle forbi verktøyet. */
+		position: relative;
+
 		min-height: 0;
 		background: var(--color-sidebar);
 		border-right: var(--border-width-thin) solid var(--color-border);
@@ -569,7 +572,10 @@
 	}
 
 	/* Arbeidsområdet: lysere flate enn telefonen, med skjemaer */
-	.arbeid {
+	.arbeid {		/* Skjulte etiketter og radioknapper (position: absolute) holder seg inni panelet.
+		   Uten dette legger de seg etter hele siden, og siden bak kan rulle forbi verktøyet. */
+		position: relative;
+
 		overflow-y: auto;
 		padding: var(--space-l) var(--space-m);
 		border-right: var(--border-width-thin) solid var(--color-border);
@@ -638,7 +644,10 @@
 	}
 
 	/* Telefonen står stille mens du ruller i arbeidsområdet */
-	.forhandsvisning {
+	.forhandsvisning {		/* Skjulte etiketter og radioknapper (position: absolute) holder seg inni panelet.
+		   Uten dette legger de seg etter hele siden, og siden bak kan rulle forbi verktøyet. */
+		position: relative;
+
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-s);
