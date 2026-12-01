@@ -183,17 +183,21 @@
 	];
 
 	// Delen du leser nå. Den er «her er du» i menyen og får den blå streken.
-	// IntersectionObserver sier fra når en del kommer inn i den øverste delen av vinduet.
+	// Når du ruller: den siste delen som har startet over den øverste tredjedelen av vinduet, er den du leser.
+	// Øverst på siden er det den første.
 	let aktivDel = $state('logo');
 	onMount(() => {
-		const observer = new IntersectionObserver(
-			(oppføringer) => {
-				for (const o of oppføringer) if (o.isIntersecting) aktivDel = o.target.id;
-			},
-			{ rootMargin: '0px 0px -70% 0px' } // teller bare det som er i den øverste tredjedelen
-		);
-		document.querySelectorAll('.seksjoner > section[id]').forEach((del) => observer.observe(del));
-		return () => observer.disconnect();
+		const deler = [...document.querySelectorAll<HTMLElement>('.seksjoner > section[id]')];
+		function finnAktiv() {
+			let aktiv = deler[0]?.id ?? 'logo';
+			for (const del of deler) if (del.getBoundingClientRect().top < innerHeight / 3) aktiv = del.id;
+			// Helt nederst: den siste delen, selv om den er for kort til å nå opp
+			if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) aktiv = deler.at(-1)?.id ?? aktiv;
+			aktivDel = aktiv;
+		}
+		finnAktiv();
+		addEventListener('scroll', finnAktiv, { passive: true });
+		return () => removeEventListener('scroll', finnAktiv);
 	});
 
 	onMount(() => {
