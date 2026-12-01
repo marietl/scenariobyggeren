@@ -389,9 +389,9 @@
 	// Du velger kunde og humør, og ser kroppsspråket, bølgene og boblen som hører til.
 	const kunder: { figur: KundeFigur; navn: string; lag: string }[] = [
 		{ figur: 'mann', navn: 'Jonas', lag: 'Kropp, underarmer og fingre som egne lag' },
-		{ figur: 'kvinne', navn: 'Nora', lag: 'Hele bilder, sint har egne lag for armer og fingre' },
-		{ figur: 'kort', navn: 'Ingrid', lag: 'Peker med en arm som eget lag når hun er sint' },
-		{ figur: 'kroller', navn: 'Yasmin', lag: 'Armene som egne lag i irritert og sint. Fornøyd: hendene bak hodet' },
+		{ figur: 'kvinne', navn: 'Nora', lag: 'Underarmene som egne lag i irritert (løftes oppgitt), armer og fingre i sint' },
+		{ figur: 'kort', navn: 'Ingrid', lag: 'Underarmene som egne lag i irritert (skuldertrekk), peker med en arm når hun er sint' },
+		{ figur: 'kroller', navn: 'Yasmin', lag: 'Armene som egne lag i irritert og sint. Fornøyd: hendene bak hodet, albuene vugger' },
 		{ figur: 'langt', navn: 'Ella', lag: 'Peker når hun er irritert, hendene dirrer når hun er sint' }
 	];
 	let figur = $state<KundeFigur>('mann');

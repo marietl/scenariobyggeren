@@ -135,7 +135,8 @@
 	const poserKvinne: Record<string, Positur> = {
 		rolig: kvinneRolig,
 		fornoyd: kvinneRolig,
-		irritert: { forhold: '1270 / 900', hode: '48.0%', skala: 1.00, kropp: '/bilder/kunde-kvinne-irritert.webp', armer: [] },
+		// Irritert: «hva da?!» – underarmene er egne lag og løftes litt, oppgitt
+		irritert: { forhold: '1270 / 900', hode: '48.0%', skala: 1.00, kropp: '/bilder/kunde-kvinne-irritert-kropp.webp', armer: [{ bilde: '/bilder/kunde-kvinne-irritert-arm-v.webp', side: 'v', pivot: '32.7% 85.0%', bevegelse: 'oppgitt-v' }, { bilde: '/bilder/kunde-kvinne-irritert-arm-h.webp', side: 'h', pivot: '67.3% 85.0%', bevegelse: 'oppgitt-h' }] },
 		// Sint: ditt bilde, delt i lag. Underarm med hånd er egne lag som svinger rundt albuen (pivot).
 		sint: {
 			forhold: '800 / 1013',
@@ -164,7 +165,8 @@
 		kort: {
 			rolig: { forhold: '557 / 900', hode: '50.5%', skala: 1.00, kropp: '/bilder/kunde-kort-rolig.webp', armer: [] },
 			// Irritert: skuldertrekk med håndflatene opp («hva skal jeg gjøre da?»), samme frisyre som resten av serien
-			irritert: { forhold: '1079 / 900', hode: '51.7%', skala: 0.93, kropp: '/bilder/kunde-kort-irritert.webp', armer: [] },
+			// Irritert: skuldertrekk – underarmene er egne lag og vippes opp i små rykk
+			irritert: { forhold: '1079 / 900', hode: '51.7%', skala: 0.93, kropp: '/bilder/kunde-kort-irritert-kropp.webp', armer: [{ bilde: '/bilder/kunde-kort-irritert-arm-v.webp', side: 'v', pivot: '26.9% 77.8%', bevegelse: 'trekk-v' }, { bilde: '/bilder/kunde-kort-irritert-arm-h.webp', side: 'h', pivot: '74.6% 75.6%', bevegelse: 'trekk-h' }] },
 			// Peker: armen er et eget lag som stikker fram, som når man peker hardt på noe
 			sint: {
 				forhold: '875 / 900',
@@ -180,7 +182,8 @@
 			rolig: { forhold: '608 / 900', hode: '40.9%', skala: 1.00, kropp: '/bilder/kunde-kroller-rolig.webp', armer: [] },
 			irritert: { forhold: '1075 / 900', hode: '47.7%', skala: 1.01, kropp: '/bilder/kunde-kroller-irritert-kropp.webp', armer: [{ bilde: '/bilder/kunde-kroller-irritert-arm-v.webp', side: 'v', pivot: '15.8% 67.8%' }, { bilde: '/bilder/kunde-kroller-irritert-arm-h.webp', side: 'h', pivot: '81.9% 67.8%' }] },
 			sint: { forhold: '720 / 900', hode: '51.7%', skala: 1.05, kropp: '/bilder/kunde-kroller-sint-kropp.webp', armer: [{ bilde: '/bilder/kunde-kroller-sint-arm-v.webp', side: 'v', pivot: '8.3% 72.2%' }, { bilde: '/bilder/kunde-kroller-sint-arm-h.webp', side: 'h', pivot: '87.5% 71.1%' }] },
-			fornoyd: { forhold: '847 / 900', hode: '48.4%', skala: 1.03, kropp: '/bilder/kunde-kroller-fornoyd.webp', armer: [] },
+			// Fornøyd: hendene bak hodet. Albuene er egne lag og vugger rolig, avslappet
+			fornoyd: { forhold: '847 / 900', hode: '48.4%', skala: 1.03, kropp: '/bilder/kunde-kroller-fornoyd-kropp.webp', armer: [{ bilde: '/bilder/kunde-kroller-fornoyd-arm-v.webp', side: 'v', pivot: '18.9% 23.9%', bevegelse: 'vugge-v' }, { bilde: '/bilder/kunde-kroller-fornoyd-arm-h.webp', side: 'h', pivot: '81.5% 23.9%', bevegelse: 'vugge-h' }] },
 		},
 		langt: {
 			rolig: { forhold: '647 / 900', hode: '51.4%', skala: 1.00, kropp: '/bilder/kunde-langt-rolig.webp', armer: [] },
@@ -1002,6 +1005,63 @@
 		63% { translate: 0 0; rotate: 0.5deg; }
 		69% { translate: -1.5% 0.3%; rotate: -2deg; }
 		78% { translate: 0 0; rotate: 0deg; }
+	}
+
+	/* Oppgitt (Nora, irritert): «hva da?!» – begge hendene løftes litt, samtidig, og faller tilbake */
+	.arm-oppgitt-v {
+		animation: oppgitt 3s ease-in-out 0.6s infinite;
+	}
+	.arm-oppgitt-h {
+		animation: oppgitt-speil 3s ease-in-out 0.6s infinite;
+	}
+	@keyframes oppgitt {
+		0%, 55%, 100% { rotate: 0deg; }
+		65% { rotate: 4deg; }
+		80% { rotate: 0deg; }
+	}
+	@keyframes oppgitt-speil {
+		0%, 55%, 100% { rotate: 0deg; }
+		65% { rotate: -4deg; }
+		80% { rotate: 0deg; }
+	}
+
+	/* Trekk (Ingrid, irritert): skuldertrekket gjentas med to små rykk, som «jeg vet ikke, jeg!» */
+	.arm-trekk-v {
+		animation: trekk 2.8s ease-in-out 0.5s infinite;
+	}
+	.arm-trekk-h {
+		animation: trekk-speil 2.8s ease-in-out 0.5s infinite;
+	}
+	@keyframes trekk {
+		0%, 60%, 100% { rotate: 0deg; }
+		66% { rotate: 4deg; }
+		72% { rotate: 1deg; }
+		78% { rotate: 3.5deg; }
+		88% { rotate: 0deg; }
+	}
+	@keyframes trekk-speil {
+		0%, 60%, 100% { rotate: 0deg; }
+		66% { rotate: -4deg; }
+		72% { rotate: -1deg; }
+		78% { rotate: -3.5deg; }
+		88% { rotate: 0deg; }
+	}
+
+	/* Vugge (Yasmin, fornøyd): albuene vugger sakte opp og ned, som når man lener seg tilbake.
+	   Liten vinkel (1,5°), så skjøtene ved hodet ikke synes. Ulik takt på hver side. */
+	.arm-vugge-v {
+		animation: vugge 5s ease-in-out infinite;
+	}
+	.arm-vugge-h {
+		animation: vugge-speil 5.6s ease-in-out 0.8s infinite;
+	}
+	@keyframes vugge {
+		0%, 100% { rotate: 0deg; }
+		50% { rotate: 1.5deg; }
+	}
+	@keyframes vugge-speil {
+		0%, 100% { rotate: 0deg; }
+		50% { rotate: -1.5deg; }
 	}
 
 	/* Reaksjoner: én gang, når kunden sier noe nytt */
