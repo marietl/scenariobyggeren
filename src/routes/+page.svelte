@@ -90,10 +90,11 @@
 	let visListe = $state(true);
 
 	// ─── Mobil ───
-	// Smal skjerm (under 768 px): bare én ting om gangen. Som en egen mobilvariant av siden i Figma.
-	// MediaQuery følger med på skjermbredden og oppdaterer seg når den endres.
-	const smal = new MediaQuery('max-width: 767px');
-	// Mellomstor skjerm (iPad på høykant): tre kolonner, men listen starter skjult, så skjemaet får plass
+	// Smal skjerm (under 1024 px: mobil og iPad på høykant): bare én ting om gangen.
+	// Tre kolonner trenger minst rundt 1000 px, ellers blir skjemaet i midten for smalt.
+	// Som en egen variant av siden i Figma. MediaQuery følger med på skjermbredden og oppdaterer seg når den endres.
+	const smal = new MediaQuery('max-width: 1023px');
+	// Litt bredere (1024–1099 px, en liten PC): tre kolonner, men listen starter skjult, så skjemaet får plass
 	const mellom = new MediaQuery('max-width: 1099px');
 	// På mobil velger du om du vil redigere eller se forhåndsvisningen
 	let mobilVisning = $state<'rediger' | 'forhandsvis'>('rediger');
@@ -717,9 +718,9 @@
 		display: none;
 	}
 
-	/* Under 768 px: én kolonne. Som auto layout i Figma som går fra vannrett til loddrett.
+	/* Under 1024 px (mobil og iPad på høykant): én kolonne. Som auto layout i Figma som går fra vannrett til loddrett.
 	   (Tallet står her fordi CSS ikke kan bruke variabler i @media.) */
-	@media (max-width: 767px) {
+	@media (max-width: 1023px) {
 		.app,
 		.app.med-liste {
 			grid-template-columns: minmax(0, 1fr);
