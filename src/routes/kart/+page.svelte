@@ -49,6 +49,8 @@
 
 <main class="side">
 	<h1 class="visuelt-skjult">{scenario.tittel}</h1>
+	<!-- Kartet har h3 på kortene, som i verktøyet der det står under h2 «Samtalen» -->
+	<h2 class="visuelt-skjult">{t('samtalen')}</h2>
 	<div class="topp">
 		<SegmentedControl
 			label={t('visSamtalenSom')}

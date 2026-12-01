@@ -440,6 +440,8 @@
 
 	/* Hoveddelen av kortet er en knapp: klikk for å endre i skjemaet */
 	.node-hoved {
+		/* Minst 40 px høy, så kortet er lett å treffe også når kartet er zoomet ut (WCAG 2.5.8) */
+		min-height: var(--dimension-40);
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-xs);

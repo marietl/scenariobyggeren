@@ -343,7 +343,9 @@
 	<header class="topplinje">
 		<div class="sti">
 			<Logo />
-			<span class="app-navn">{t('appNavn')}</span>
+			<!-- Navnet på verktøyet er sidens h1. Den står først, så skjermlesere får overskriftene i riktig rekkefølge:
+			     h1 Scenariobyggeren, h2 Samtaler, h2 samtalen, h2 Slik ser de ansatte det. -->
+			<h1 class="app-navn">{t('appNavn')}</h1>
 			<span class="skille" aria-hidden="true">/</span>
 			<span class="tittel">{scenario.tittel || t('utenNavn')}</span>
 		</div>
@@ -551,6 +553,9 @@
 	}
 
 	.app-navn {
+		/* Ser ut som før, selv om det er en h1 */
+		margin: 0;
+		font-size: inherit;
 		font-weight: var(--font-weight-button);
 	}
 

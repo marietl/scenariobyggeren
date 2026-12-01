@@ -1024,6 +1024,9 @@
 		gap: var(--space-m);
 	}
 	.tilbake {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--dimension-24);
 		color: var(--color-link);
 		font-size: var(--font-size-small);
 	}
@@ -1066,12 +1069,17 @@
 	.innhold {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-xs) var(--space-m);
-		padding-block: var(--space-s);
+		gap: 0 var(--space-m);
+		padding-block: var(--space-xs);
 		border-block: var(--border-width-thin) solid var(--color-border);
 		font-size: var(--font-size-small);
 	}
+	/* Minst 24 px høye trykkflater (WCAG 2.5.8): luften ligger inni lenken, ikke mellom radene */
 	.innhold a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--dimension-24);
+		padding-block: var(--space-xs);
 		color: var(--color-link);
 	}
 

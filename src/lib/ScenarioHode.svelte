@@ -126,7 +126,8 @@
 			/>
 		</div>
 	{:else}
-		<h1 id="hode-tittel" class="tittel">{scenario.tittel || t('samtaleUtenNavn')}</h1>
+		<!-- h2: verktøyets navn er h1, og navnet på samtalen er en del av siden -->
+		<h2 id="hode-tittel" class="tittel">{scenario.tittel || t('samtaleUtenNavn')}</h2>
 		<div class="kunde">
 			<span class="avatar" aria-hidden="true">{forbokstav}</span>
 			<span>{t('kunde')} <strong>{navn}</strong> · {t('starter', { humor: humorTekst(startHumor).toLowerCase() })}</span>
