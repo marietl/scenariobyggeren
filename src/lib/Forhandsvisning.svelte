@@ -465,7 +465,7 @@
 		</div>
 
 		<!-- Før start: hvor lang tid du får, og en knapp. Ingenting telles ned før du trykker. -->
-		{#if frist && !startet && !kompakt && !ferdig}
+		{#if frist && !startet && !kompakt && !ferdig && !valgtSvar}
 			<div class="tid hud">
 				<div class="tid-rad klar">
 					<span class="tid-tekst"><Icon name="clock" size="s" />{t('tidKlar', { n: frist })}</span>
