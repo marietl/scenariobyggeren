@@ -232,7 +232,9 @@
 	</section>
 	{/each}
 
-	<Button variant="secondary" size="s" onclick={onNy}>
+	<!-- Mobil: listen er en egen skjerm, og «Ny samtale» er det viktigste du kan gjøre der. Da blir den fylt.
+	     På PC er den rolig (secondary), fordi «Publiser» er den viktige knappen på skjermen. -->
+	<Button variant={mobil ? 'primary' : 'secondary'} size={mobil ? 'm' : 's'} onclick={onNy}>
 		<Icon name="plus" size="s" />
 		{t('nySamtale')}
 	</Button>
