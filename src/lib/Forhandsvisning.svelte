@@ -965,12 +965,12 @@
 	.arm-peke-h {
 		animation: peke-h 2.4s cubic-bezier(0.3, 0, 0.2, 1) 0.5s infinite;
 	}
-	/* Bare rotasjon rundt albuen, ingen flytting: da står albuen stille mot genseren, og det blir ingen skjøt */
+	/* Bare rotasjon rundt albuen, og bare oppover: da står albuen stille mot genseren, og armhulen holder seg hel */
 	@keyframes peke-h {
 		0%, 50%, 100% { rotate: 0deg; }
-		56% { rotate: 2deg; }
-		63% { rotate: -0.5deg; }
-		69% { rotate: 2deg; }
+		56% { rotate: -2deg; }
+		63% { rotate: 0deg; }
+		69% { rotate: -2deg; }
 		78% { rotate: 0deg; }
 	}
 
