@@ -530,7 +530,7 @@
 		<h2 id="forhand-tittel" class="seksjon-tittel">{t('slikSerDe')}</h2>
 		{#key scenario.id}
 			<!-- På mobil starter forhåndsvisningen i mobilvisning, så den fyller skjermen -->
-			<Forhandsvisning {scenario} fokusId={valgtId} startVisning={smal.current ? 'mobil' : 'skjerm'} />
+			<Forhandsvisning {scenario} fokusId={valgtId} startVisning={smal.current ? 'mobil' : 'skjerm'} fyll={smal.current} />
 		{/key}
 	</aside>
 
@@ -807,6 +807,16 @@
 		}
 		.forhandsvisning {
 			padding: var(--space-m);
+		}
+		/* Knappen «Forhåndsvis» i verktøylinjen sier allerede hva dette er. Overskriften er der for skjermlesere,
+		   men skjult for øyet, så telefonen får mer plass. (Samme som .visually-hidden.) */
+		.forhandsvisning .seksjon-tittel {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+			white-space: nowrap;
 		}
 
 		/* Tittelen i toppen tar for mye plass på en liten skjerm. Den står også i samtalen. */

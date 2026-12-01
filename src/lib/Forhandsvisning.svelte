@@ -24,11 +24,15 @@
 		scenario,
 		fokusId = null,
 		kompakt = false,
+		fyll = false,
 		startVisning = 'skjerm'
 	}: {
 		scenario: Scenario;
 		fokusId?: string | null;
 		kompakt?: boolean;
+		/** Mobil: verktøyet kjører selv på en telefon. Da vises bare mobilvisningen, og den fyller panelet,
+		 *  som skjermen den ansatte faktisk ser. Laptop-visningen blir for liten til å lese på en telefon. */
+		fyll?: boolean;
 		/** Hvilken visning som er valgt først. Casen på porteføljen starter på mobil. */
 		startVisning?: 'skjerm' | 'mobil';
 	} = $props();
@@ -36,7 +40,11 @@
 	let aktivId = $state(untrack(() => scenario.forsteSteg));
 	let valgtSvar = $state<Svar | null>(null); // Svaret den ansatte nettopp valgte
 	let poeng = $state(0);
-	let visning = $state<'skjerm' | 'mobil'>(untrack(() => (kompakt ? 'mobil' : startVisning)));
+	let visning = $state<'skjerm' | 'mobil'>(untrack(() => (kompakt || fyll ? 'mobil' : startVisning)));
+	// Fyller panelet: bare mobil, uansett hva som var valgt
+	$effect(() => {
+		if (fyll) visning = 'mobil';
+	});
 
 	// ─── Fast størrelse, skalert ned som et bilde ───
 	// Begge visningene bygges i en fast størrelse, som en ramme i Figma, og krymper som et skjermbilde
@@ -47,6 +55,7 @@
 	const TELEFON_HOYDE = 779;
 	let sceneEl = $state<HTMLElement>();
 	let skala = $state(1);
+	let fyllHoyde = $state(0); // høyden telefonen får når den fyller panelet (før den skaleres)
 
 	function malSkala() {
 		if (!sceneEl?.parentElement) return;
@@ -63,6 +72,14 @@
 		const bunn = panel ? panel.getBoundingClientRect().bottom : innerHeight;
 		// Hvor scenen starter, som om panelet ikke var rullet. 48 px til teksten under.
 		const topp = sceneEl.getBoundingClientRect().top + (panel?.scrollTop ?? 0);
+		// Fyll: telefonen er like bred som panelet, og så høy som plassen som er igjen.
+		// Høyden varierer, akkurat som på ekte telefoner. Kunden plasseres i prosent, så hun passer uansett.
+		if (fyll) {
+			skala = Math.min(1.15, sceneEl.parentElement.clientWidth / 360);
+			const ledig = bunn - topp - 24; // luften nederst i panelet
+			fyllHoyde = Math.max(480, ledig / skala); // aldri lavere enn 480, da ruller panelet i stedet
+			return;
+		}
 		skala = Math.min(1, Math.max(0.75, (bunn - topp - 48) / TELEFON_HOYDE));
 	}
 	// Mål på nytt når visningen byttes, og når panelet eller vinduet endrer størrelse
@@ -353,6 +370,7 @@
 <div class="ramme">
 	{#if !kompakt}
 	<div class="verktoy">
+		{#if !fyll}
 		<SegmentedControl
 			label={t('visSom')}
 			hideLabel
@@ -362,6 +380,7 @@
 				{ label: t('mobil'), value: 'mobil' }
 			]}
 		/>
+		{/if}
 		<!-- Spill samtalen fra begynnelsen igjen, så du kan prøve alle veiene før du publiserer.
 		     Vises bare når det er noe å starte på nytt. -->
 		{#if harSpilt}
@@ -376,8 +395,9 @@
 	<!-- --lys: fargen på lyset i scenen, etter hvordan kunden har det -->
 	<div
 		class="scene scene--{visning}"
+		class:scene--fyll={fyll}
 		bind:this={sceneEl}
-		style="--lys: var(--color-humor-{sceneHumor}); --skala-visning: {skala}"
+		style="--lys: var(--color-humor-{sceneHumor}); --skala-visning: {skala}; --fyll-hoyde: {fyllHoyde}px"
 		aria-label={t('forhandsvisningAria')}
 	>
 		<!-- Kunden står i bakgrunnen. Bildet er bare en form; fargen kommer fra tokens.
@@ -545,7 +565,7 @@
 			</div>
 		{/if}
 	</div>
-	{#if !kompakt}
+	{#if !kompakt && !fyll}
 		<p class="merknad">{t('kanIkkeEndres')}</p>
 	{/if}
 </div>
@@ -609,7 +629,14 @@
 		scrollbar-width: thin;
 	}
 
-	/* Personen: silhuetten brukes som maske, og fargen kommer fra temaet.
+	/* Fyll (verktøyet på en telefon): like bred som panelet og så høy som plassen som er igjen */
+	.scene--mobil.scene--fyll {
+		width: var(--dimension-360);
+		aspect-ratio: auto;
+		height: var(--fyll-hoyde);
+	}
+
+		/* Personen: silhuetten brukes som maske, og fargen kommer fra temaet.
 	   Da passer den i både lyst og mørkt tema uten egne bilder. */
 	/* Ytre del: plassering, og reaksjonen når kunden sier noe.
 	   «translate» sentrerer, mens animasjonen bruker «transform». De to virker sammen. */
