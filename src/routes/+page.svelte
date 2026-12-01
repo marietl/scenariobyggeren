@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount, tick, untrack } from 'svelte';
+	import { MediaQuery } from 'svelte/reactivity';
 	import StegKort from '#lib/StegKort.svelte';
 	import ScenarioHode from '#lib/ScenarioHode.svelte';
 	import Kart from '#lib/Kart.svelte';
@@ -87,6 +88,13 @@
 
 	// Sidemenyen med samtalene kan skjules for å få mer plass
 	let visListe = $state(true);
+
+	// ─── Mobil ───
+	// Smal skjerm (under 768 px): bare én ting om gangen. Som en egen mobilvariant av siden i Figma.
+	// MediaQuery følger med på skjermbredden og oppdaterer seg når den endres.
+	const smal = new MediaQuery('max-width: 767px');
+	// På mobil velger du om du vil redigere eller se forhåndsvisningen
+	let mobilVisning = $state<'rediger' | 'forhandsvis'>('rediger');
 
 	// ─── Slett og angre ───
 	// Før noe slettes, tas et øyeblikksbilde, så «Angre» kan sette alt tilbake.
@@ -179,6 +187,8 @@
 
 	// ─── Bytte, lage, kopiere og slette samtaler ───
 	function velgSamtale(id: string) {
+		// På mobil dekker listen hele skjermen. Når du har valgt, går du rett til samtalen.
+		if (smal.current) visListe = false;
 		// Går du fra en samtale der ingenting er skrevet, forsvinner den. Da fylles ikke listen med tomme samtaler.
 		const forrige = scenario;
 		aktivId = id;
@@ -334,14 +344,30 @@
 
 	onMount(() => {
 		if (localStorage.getItem(TEMA_NOKKEL) === 'lys') settTema('lys');
+		// På mobil starter du i samtalen, ikke i listen
+		if (smal.current) visListe = false;
 		sprak.hentLagret();
 	});
 </script>
 
-<div class="app" class:med-liste={visListe}>
+<div class="app" class:med-liste={visListe} class:vis-forhand={mobilVisning === 'forhandsvis'}>
 	<!-- Verktøylinje øverst -->
 	<header class="topplinje">
 		<div class="sti">
+			<!-- Bare på mobil: knapp som åpner listen med samtaler (på PC står listen alltid til venstre) -->
+			<span class="mobil-meny">
+				<Button
+					variant="ghost"
+					size="s"
+					iconOnly
+					aria-label={visListe ? t('skjulSamtaler') : t('visSamtaler')}
+					aria-expanded={visListe}
+					aria-controls="samtale-liste"
+					onclick={() => (visListe = !visListe)}
+				>
+					<Icon name={visListe ? 'x' : 'menu-2'} />
+				</Button>
+			</span>
 			<Logo />
 			<!-- Navnet på verktøyet er sidens h1. Den står først, så skjermlesere får overskriftene i riktig rekkefølge:
 			     h1 Scenariobyggeren, h2 Samtaler, h2 samtalen, h2 Slik ser de ansatte det. -->
@@ -384,6 +410,21 @@
 			</Button>
 		</div>
 	</header>
+
+	<!-- Bare på mobil: velg mellom å redigere og å se det de ansatte ser -->
+	{#if !visListe}
+		<div class="mobil-valg">
+			<SegmentedControl
+				label={t('mobilVisning')}
+				hideLabel
+				bind:value={mobilVisning}
+				options={[
+					{ label: t('rediger'), value: 'rediger' },
+					{ label: t('forhandsvis'), value: 'forhandsvis' }
+				]}
+			/>
+		</div>
+	{/if}
 
 	<!-- Helt til venstre: alle samtalene -->
 	{#if visListe}
@@ -498,7 +539,8 @@
 	<aside class="forhandsvisning" aria-labelledby="forhand-tittel">
 		<h2 id="forhand-tittel" class="seksjon-tittel">{t('slikSerDe')}</h2>
 		{#key scenario.id}
-			<Forhandsvisning {scenario} fokusId={valgtId} />
+			<!-- På mobil starter forhåndsvisningen i mobilvisning, så den fyller skjermen -->
+			<Forhandsvisning {scenario} fokusId={valgtId} startVisning={smal.current ? 'mobil' : 'skjerm'} />
 		{/key}
 	</aside>
 </div>
@@ -668,5 +710,82 @@
 		letter-spacing: var(--letter-spacing-eyebrow);
 		text-transform: uppercase;
 		color: var(--color-text-subtle);
+	}
+
+	/* ─── Mobil ─── På PC er disse skjult. */
+	.mobil-meny,
+	.mobil-valg {
+		display: none;
+	}
+
+	/* Under 768 px: én kolonne. Som auto layout i Figma som går fra vannrett til loddrett.
+	   (Tallet står her fordi CSS ikke kan bruke variabler i @media.) */
+	@media (max-width: 767px) {
+		.app,
+		.app.med-liste {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: auto auto 1fr;
+			height: 100dvh; /* dvh: høyden som faktisk vises, også når adresselinjen på mobilen er synlig */
+		}
+
+		.mobil-meny {
+			display: contents;
+		}
+
+		.mobil-valg {
+			display: flex;
+			justify-content: center;
+			padding: var(--space-s) var(--space-m);
+			background: var(--color-sidebar);
+			border-bottom: var(--border-width-thin) solid var(--color-border);
+		}
+
+		/* Den smale stripen trengs ikke: menyknappen står i toppen */
+		.stripe {
+			display: none;
+		}
+
+		/* Listen er åpen: den fyller skjermen, og resten skjules */
+		.app.med-liste .samtale-liste {
+			grid-row: 2 / -1;
+			border-right: none;
+			overflow-y: auto;
+		}
+		.app.med-liste .arbeid,
+		.app.med-liste .forhandsvisning {
+			display: none;
+		}
+
+		/* Bare én av redigering og forhåndsvisning om gangen */
+		.arbeid {
+			padding: var(--space-m);
+			border-right: none;
+		}
+		.app.vis-forhand .arbeid,
+		.app:not(.vis-forhand) .forhandsvisning {
+			display: none;
+		}
+		.forhandsvisning {
+			padding: var(--space-m);
+		}
+
+		/* Tittelen i toppen tar for mye plass på en liten skjerm. Den står også i samtalen. */
+		.skille,
+		.tittel {
+			display: none;
+		}
+
+		/* Tettere topplinje, så navnet og «Lagret» ikke kolliderer */
+		.topplinje {
+			padding: var(--space-xs) var(--space-s);
+			gap: var(--space-xs);
+		}
+		.sti,
+		.topp-høyre {
+			gap: var(--space-xs);
+		}
+		.app-navn {
+			white-space: nowrap;
+		}
 	}
 </style>
