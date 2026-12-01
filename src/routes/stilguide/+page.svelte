@@ -7,6 +7,7 @@
 	Adresse: /stilguide
 -->
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { onMount, tick } from 'svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
@@ -461,7 +462,7 @@
 				]}
 				bind:value={() => tema, settTema}
 			/>
-			<a class="tilbake" href="/">Til verktøyet</a>
+			<a class="tilbake" href={resolve('/')}>Til verktøyet</a>
 		</div>
 	</header>
 

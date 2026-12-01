@@ -7,6 +7,9 @@
 	import { fly, fade } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import { tick, untrack } from 'svelte';
+	// asset() setter riktig start på bildestien: «/bilder/…» når verktøyet kjører alene,
+	// «/prototyper/scenariobyggeren/bilder/…» når det ligger i porteføljen.
+	import { asset } from '$app/paths';
 	import type { Scenario, Svar } from '#lib/types.ts';
 	import { poengFor } from '#lib/scenario.ts';
 	import { t, humorTekst, kvalitetTekst } from '#lib/i18n.svelte.ts';
@@ -93,67 +96,67 @@
 	// delt på (hodebredde / bildehøyde i denne posituren). Sjekket ved å legge alle ved siden av hverandre.
 
 	const poserMann: Record<string, Positur> = {
-		rolig: { forhold: '579 / 900', hode: '49.0%', skala: 1.00, kropp: '/bilder/kunde-silhuett.webp', armer: [] },
+		rolig: { forhold: '579 / 900', hode: '49.0%', skala: 1.00, kropp: asset('bilder/kunde-silhuett.webp'), armer: [] },
 		irritert: {
 			forhold: '837 / 900',
 			hode: '48.3%', skala: 0.94,
-			kropp: '/bilder/kunde-irritert-kropp.webp',
-			armer: [{ bilde: '/bilder/kunde-irritert-arm-v.webp', side: 'v', pivot: '21.5% 66.7%' }]
+			kropp: asset('bilder/kunde-irritert-kropp.webp'),
+			armer: [{ bilde: asset('bilder/kunde-irritert-arm-v.webp'), side: 'v', pivot: '21.5% 66.7%' }]
 		},
 		sint: {
 			forhold: '761 / 841',
 			hode: '47.0%', skala: 0.99,
-			kropp: '/bilder/kunde-sint-kropp.webp',
+			kropp: asset('bilder/kunde-sint-kropp.webp'),
 			armer: [
 				{
-					bilde: '/bilder/kunde-sint-arm-v.webp',
+					bilde: asset('bilder/kunde-sint-arm-v.webp'),
 					side: 'v',
 					pivot: '19.7% 66.6%',
-					fingre: { bilde: '/bilder/kunde-sint-fingre-v.webp', pivot: '11.2% 60%' }
+					fingre: { bilde: asset('bilder/kunde-sint-fingre-v.webp'), pivot: '11.2% 60%' }
 				},
 				{
-					bilde: '/bilder/kunde-sint-arm-h.webp',
+					bilde: asset('bilder/kunde-sint-arm-h.webp'),
 					side: 'h',
 					pivot: '80.4% 66.6%',
-					fingre: { bilde: '/bilder/kunde-sint-fingre-h.webp', pivot: '92% 59.5%' }
+					fingre: { bilde: asset('bilder/kunde-sint-fingre-h.webp'), pivot: '92% 59.5%' }
 				}
 			]
 		},
 		fornoyd: {
 			forhold: '910 / 863',
 			hode: '49.7%', skala: 1.05,
-			kropp: '/bilder/kunde-vennlig-kropp.webp',
+			kropp: asset('bilder/kunde-vennlig-kropp.webp'),
 			armer: [
-				{ bilde: '/bilder/kunde-vennlig-arm-v.webp', side: 'v', pivot: '23.1% 69.5%' },
-				{ bilde: '/bilder/kunde-vennlig-arm-h.webp', side: 'h', pivot: '76.9% 69.5%' }
+				{ bilde: asset('bilder/kunde-vennlig-arm-v.webp'), side: 'v', pivot: '23.1% 69.5%' },
+				{ bilde: asset('bilder/kunde-vennlig-arm-h.webp'), side: 'h', pivot: '76.9% 69.5%' }
 			]
 		}
 	};
 	// Kvinnen: rolig og irritert er ett helt bilde hver. Sint har armene som egne lag, som mannen.
 	// Fornøyd bruker samme positur som rolig.
-	const kvinneRolig: Positur = { forhold: '581 / 900', hode: '42.1%', skala: 1.00, kropp: '/bilder/kunde-kvinne-rolig.webp', armer: [] };
+	const kvinneRolig: Positur = { forhold: '581 / 900', hode: '42.1%', skala: 1.00, kropp: asset('bilder/kunde-kvinne-rolig.webp'), armer: [] };
 	const poserKvinne: Record<string, Positur> = {
 		rolig: kvinneRolig,
 		fornoyd: kvinneRolig,
 		// Irritert: «hva da?!» – underarmene er egne lag og løftes litt, oppgitt
-		irritert: { forhold: '1270 / 900', hode: '48.0%', skala: 1.00, kropp: '/bilder/kunde-kvinne-irritert-kropp.webp', armer: [{ bilde: '/bilder/kunde-kvinne-irritert-arm-v.webp', side: 'v', pivot: '32.7% 85.0%', bevegelse: 'oppgitt-v' }, { bilde: '/bilder/kunde-kvinne-irritert-arm-h.webp', side: 'h', pivot: '67.3% 85.0%', bevegelse: 'oppgitt-h' }] },
+		irritert: { forhold: '1270 / 900', hode: '48.0%', skala: 1.00, kropp: asset('bilder/kunde-kvinne-irritert-kropp.webp'), armer: [{ bilde: asset('bilder/kunde-kvinne-irritert-arm-v.webp'), side: 'v', pivot: '32.7% 85.0%', bevegelse: 'oppgitt-v' }, { bilde: asset('bilder/kunde-kvinne-irritert-arm-h.webp'), side: 'h', pivot: '67.3% 85.0%', bevegelse: 'oppgitt-h' }] },
 		// Sint: ditt bilde, delt i lag. Underarm med hånd er egne lag som svinger rundt albuen (pivot).
 		sint: {
 			forhold: '800 / 1013',
 			hode: '50.2%', skala: 1.00,
-			kropp: '/bilder/kunde-kvinne-sint-kropp.webp',
+			kropp: asset('bilder/kunde-kvinne-sint-kropp.webp'),
 			armer: [
 				{
-					bilde: '/bilder/kunde-kvinne-sint-arm-v.webp',
+					bilde: asset('bilder/kunde-kvinne-sint-arm-v.webp'),
 					side: 'v',
 					pivot: '20% 83.9%',
-					fingre: { bilde: '/bilder/kunde-kvinne-sint-fingre-v.webp', pivot: '6% 64.2%' }
+					fingre: { bilde: asset('bilder/kunde-kvinne-sint-fingre-v.webp'), pivot: '6% 64.2%' }
 				},
 				{
-					bilde: '/bilder/kunde-kvinne-sint-arm-h.webp',
+					bilde: asset('bilder/kunde-kvinne-sint-arm-h.webp'),
 					side: 'h',
 					pivot: '80.6% 83.9%',
-					fingre: { bilde: '/bilder/kunde-kvinne-sint-fingre-h.webp', pivot: '95.2% 63.2%' }
+					fingre: { bilde: asset('bilder/kunde-kvinne-sint-fingre-h.webp'), pivot: '95.2% 63.2%' }
 				}
 			]
 		}
@@ -163,34 +166,34 @@
 	// Hentet fra arkene med silhuetter. Hver kunde har samme person i alle fire humør.
 	const flereKunder: Record<string, Record<string, Positur>> = {
 		kort: {
-			rolig: { forhold: '557 / 900', hode: '50.5%', skala: 1.00, kropp: '/bilder/kunde-kort-rolig.webp', armer: [] },
+			rolig: { forhold: '557 / 900', hode: '50.5%', skala: 1.00, kropp: asset('bilder/kunde-kort-rolig.webp'), armer: [] },
 			// Irritert: skuldertrekk med håndflatene opp («hva skal jeg gjøre da?»), samme frisyre som resten av serien
 			// Irritert: skuldertrekk – underarmene er egne lag og vippes opp i små rykk
-			irritert: { forhold: '1079 / 900', hode: '51.7%', skala: 0.93, kropp: '/bilder/kunde-kort-irritert-kropp.webp', armer: [{ bilde: '/bilder/kunde-kort-irritert-arm-v.webp', side: 'v', pivot: '26.9% 77.8%', bevegelse: 'trekk-v' }, { bilde: '/bilder/kunde-kort-irritert-arm-h.webp', side: 'h', pivot: '74.6% 75.6%', bevegelse: 'trekk-h' }] },
+			irritert: { forhold: '1079 / 900', hode: '51.7%', skala: 0.93, kropp: asset('bilder/kunde-kort-irritert-kropp.webp'), armer: [{ bilde: asset('bilder/kunde-kort-irritert-arm-v.webp'), side: 'v', pivot: '26.9% 77.8%', bevegelse: 'trekk-v' }, { bilde: asset('bilder/kunde-kort-irritert-arm-h.webp'), side: 'h', pivot: '74.6% 75.6%', bevegelse: 'trekk-h' }] },
 			// Peker: armen er et eget lag som stikker fram, som når man peker hardt på noe
 			sint: {
 				forhold: '875 / 900',
 				hode: '54.3%', skala: 0.90,
-				kropp: '/bilder/kunde-kort-sint-kropp.webp',
-				armer: [{ bilde: '/bilder/kunde-kort-sint-arm.webp', side: 'v', pivot: '28.3% 47.8%', bevegelse: 'peke' }]
+				kropp: asset('bilder/kunde-kort-sint-kropp.webp'),
+				armer: [{ bilde: asset('bilder/kunde-kort-sint-arm.webp'), side: 'v', pivot: '28.3% 47.8%', bevegelse: 'peke' }]
 			},
-			fornoyd: { forhold: '1214 / 900', hode: '48.2%', skala: 0.90, kropp: '/bilder/kunde-kort-fornoyd-kropp.webp', armer: [{ bilde: '/bilder/kunde-kort-fornoyd-arm-v.webp', side: 'v', pivot: '28.8% 41.1%' }, { bilde: '/bilder/kunde-kort-fornoyd-arm-h.webp', side: 'h', pivot: '70.8% 37.8%' }] },
+			fornoyd: { forhold: '1214 / 900', hode: '48.2%', skala: 0.90, kropp: asset('bilder/kunde-kort-fornoyd-kropp.webp'), armer: [{ bilde: asset('bilder/kunde-kort-fornoyd-arm-v.webp'), side: 'v', pivot: '28.8% 41.1%' }, { bilde: asset('bilder/kunde-kort-fornoyd-arm-h.webp'), side: 'h', pivot: '70.8% 37.8%' }] },
 		},
 		// Yasmin: alle fire fra samme ark (store krøller og hettegenser), så hun ser lik ut i alle humør.
 		// Rolig og fornøyd er hele bilder. Fornøyd: hendene bak hodet, avslappet.
 		kroller: {
-			rolig: { forhold: '608 / 900', hode: '40.9%', skala: 1.00, kropp: '/bilder/kunde-kroller-rolig.webp', armer: [] },
-			irritert: { forhold: '1075 / 900', hode: '47.7%', skala: 1.01, kropp: '/bilder/kunde-kroller-irritert-kropp.webp', armer: [{ bilde: '/bilder/kunde-kroller-irritert-arm-v.webp', side: 'v', pivot: '15.8% 67.8%' }, { bilde: '/bilder/kunde-kroller-irritert-arm-h.webp', side: 'h', pivot: '81.9% 67.8%' }] },
-			sint: { forhold: '720 / 900', hode: '51.7%', skala: 1.05, kropp: '/bilder/kunde-kroller-sint-kropp.webp', armer: [{ bilde: '/bilder/kunde-kroller-sint-arm-v.webp', side: 'v', pivot: '8.3% 72.2%' }, { bilde: '/bilder/kunde-kroller-sint-arm-h.webp', side: 'h', pivot: '87.5% 71.1%' }] },
+			rolig: { forhold: '608 / 900', hode: '40.9%', skala: 1.00, kropp: asset('bilder/kunde-kroller-rolig.webp'), armer: [] },
+			irritert: { forhold: '1075 / 900', hode: '47.7%', skala: 1.01, kropp: asset('bilder/kunde-kroller-irritert-kropp.webp'), armer: [{ bilde: asset('bilder/kunde-kroller-irritert-arm-v.webp'), side: 'v', pivot: '15.8% 67.8%' }, { bilde: asset('bilder/kunde-kroller-irritert-arm-h.webp'), side: 'h', pivot: '81.9% 67.8%' }] },
+			sint: { forhold: '720 / 900', hode: '51.7%', skala: 1.05, kropp: asset('bilder/kunde-kroller-sint-kropp.webp'), armer: [{ bilde: asset('bilder/kunde-kroller-sint-arm-v.webp'), side: 'v', pivot: '8.3% 72.2%' }, { bilde: asset('bilder/kunde-kroller-sint-arm-h.webp'), side: 'h', pivot: '87.5% 71.1%' }] },
 			// Fornøyd: hendene bak hodet. Albuene er egne lag og vugger rolig, avslappet
-			fornoyd: { forhold: '847 / 900', hode: '48.4%', skala: 1.03, kropp: '/bilder/kunde-kroller-fornoyd-kropp.webp', armer: [{ bilde: '/bilder/kunde-kroller-fornoyd-arm-v.webp', side: 'v', pivot: '18.9% 23.9%', bevegelse: 'vugge-v' }, { bilde: '/bilder/kunde-kroller-fornoyd-arm-h.webp', side: 'h', pivot: '81.5% 23.9%', bevegelse: 'vugge-h' }] },
+			fornoyd: { forhold: '847 / 900', hode: '48.4%', skala: 1.03, kropp: asset('bilder/kunde-kroller-fornoyd-kropp.webp'), armer: [{ bilde: asset('bilder/kunde-kroller-fornoyd-arm-v.webp'), side: 'v', pivot: '18.9% 23.9%', bevegelse: 'vugge-v' }, { bilde: asset('bilder/kunde-kroller-fornoyd-arm-h.webp'), side: 'h', pivot: '81.5% 23.9%', bevegelse: 'vugge-h' }] },
 		},
 		langt: {
-			rolig: { forhold: '647 / 900', hode: '51.4%', skala: 1.00, kropp: '/bilder/kunde-langt-rolig.webp', armer: [] },
+			rolig: { forhold: '647 / 900', hode: '51.4%', skala: 1.00, kropp: asset('bilder/kunde-langt-rolig.webp'), armer: [] },
 			// Irritert: 16 px ekstra plass til høyre, så fingertuppen ikke kuttes. Kroppen er fylt inn bak albuen, så det ikke blir et hakk i genseren.
-			irritert: { forhold: '739 / 900', hode: '51.7%', skala: 1.00, kropp: '/bilder/kunde-langt-irritert-kropp.webp', armer: [{ bilde: '/bilder/kunde-langt-irritert-arm-h.webp', side: 'h', pivot: '63.6% 68.9%', bevegelse: 'peke-h' }] },
-			sint: { forhold: '709 / 900', hode: '47.2%', skala: 1.07, kropp: '/bilder/kunde-langt-sint-kropp.webp', armer: [{ bilde: '/bilder/kunde-langt-sint-arm-v.webp', side: 'v', pivot: '8.5% 66.7%', bevegelse: 'dirre-v' }, { bilde: '/bilder/kunde-langt-sint-arm-h.webp', side: 'h', pivot: '84.6% 77.8%', bevegelse: 'dirre-h' }] },
-			fornoyd: { forhold: '916 / 900', hode: '45.6%', skala: 1.03, kropp: '/bilder/kunde-langt-fornoyd-kropp.webp', armer: [{ bilde: '/bilder/kunde-langt-fornoyd-arm-v.webp', side: 'v', pivot: '21.8% 60.0%' }, { bilde: '/bilder/kunde-langt-fornoyd-arm-h.webp', side: 'h', pivot: '80.2% 62.2%' }] },
+			irritert: { forhold: '739 / 900', hode: '51.7%', skala: 1.00, kropp: asset('bilder/kunde-langt-irritert-kropp.webp'), armer: [{ bilde: asset('bilder/kunde-langt-irritert-arm-h.webp'), side: 'h', pivot: '63.6% 68.9%', bevegelse: 'peke-h' }] },
+			sint: { forhold: '709 / 900', hode: '47.2%', skala: 1.07, kropp: asset('bilder/kunde-langt-sint-kropp.webp'), armer: [{ bilde: asset('bilder/kunde-langt-sint-arm-v.webp'), side: 'v', pivot: '8.5% 66.7%', bevegelse: 'dirre-v' }, { bilde: asset('bilder/kunde-langt-sint-arm-h.webp'), side: 'h', pivot: '84.6% 77.8%', bevegelse: 'dirre-h' }] },
+			fornoyd: { forhold: '916 / 900', hode: '45.6%', skala: 1.03, kropp: asset('bilder/kunde-langt-fornoyd-kropp.webp'), armer: [{ bilde: asset('bilder/kunde-langt-fornoyd-arm-v.webp'), side: 'v', pivot: '21.8% 60.0%' }, { bilde: asset('bilder/kunde-langt-fornoyd-arm-h.webp'), side: 'h', pivot: '80.2% 62.2%' }] },
 		},
 	};
 
