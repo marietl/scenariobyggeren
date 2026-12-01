@@ -1,7 +1,8 @@
 <!--
 	Kartet: hele samtalen som et tre, ovenfra og ned, slik forfatteren tenker om forgreiningen.
 	Forskjellen: kvaliteten står med ord, humøret vises, og teksten kan leses.
-	- Klikk på et kort for å åpne det i skjemaet.
+	- Klikk på teksten i et kort for å endre den rett i kartet. Du ser treet mens du skriver.
+	- «Åpne i skjema» i ⋯-menyen åpner kortet i skjemaet, for det som ikke står på kortet (som tilbakemeldingen).
 	- ⋯ på hvert kort: endre, betenkningstid, flytt, slett.
 	- «+ Nytt svar» på slutten av hver rad med svar.
 	- Zoom med knappene eller Ctrl/Cmd + rullehjul. Dra i bakgrunnen for å flytte kartet.
@@ -14,6 +15,7 @@
 	import Menu, { type MenyValg } from '#lib/ui/Menu.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
+	import { tick } from 'svelte';
 
 	type Props = {
 		scenario: Scenario;
@@ -65,9 +67,40 @@
 		steg.svar.splice(til, 0, svar);
 	}
 
+	// ─── Endre teksten rett i kartet ───
+	// redigerer = id-en til kortet som er åpent for skriving (et steg eller et svar), eller null.
+	// Som å dobbeltklikke på en tekst i Figma: du skriver der den står, og ser resten mens du skriver.
+	let redigerer = $state<string | null>(null);
+
+	async function startRedigering(id: string) {
+		redigerer = id;
+		await tick(); // vent til tekstfeltet finnes
+		const felt = document.getElementById(`kart-felt-${id}`) as HTMLTextAreaElement | null;
+		felt?.focus();
+		felt?.select();
+	}
+
+	async function ferdig(id: string) {
+		if (redigerer !== id) return;
+		redigerer = null;
+		await tick();
+		// Fokus tilbake til kortet, så tastaturbrukere står der de var
+		document.getElementById(`kart-knapp-${id}`)?.focus();
+	}
+
+	// Enter lagrer (Shift + Enter gir ny linje). Esc lagrer også: teksten er allerede oppdatert mens du skrev.
+	function vedTast(e: KeyboardEvent, id: string) {
+		if ((e.key === 'Enter' && !e.shiftKey) || e.key === 'Escape') {
+			e.preventDefault();
+			e.stopPropagation(); // Esc skal ikke lukke noe annet
+			ferdig(id);
+		}
+	}
+
 	function kundeMeny(steg: Steg): MenyValg[] {
 		const valg: MenyValg[] = [
-			{ label: t('endreTekst'), ikon: 'pencil', onclick: () => onApne(steg.id) },
+			{ label: t('endreTekst'), ikon: 'pencil', onclick: () => startRedigering(steg.id) },
+			{ label: t('apneISkjema'), ikon: 'arrow-right', onclick: () => onApne(steg.id) },
 			{
 				type: 'valg',
 				label: t('betenkningstid'),
@@ -92,7 +125,9 @@
 
 	function svarMeny(steg: Steg, indeks: number): MenyValg[] {
 		const valg: MenyValg[] = [
-			{ label: t('endreTekst'), ikon: 'pencil', onclick: () => onApne(steg.id, steg.svar[indeks].id) }
+			{ label: t('endreTekst'), ikon: 'pencil', onclick: () => startRedigering(steg.svar[indeks].id) },
+			// Tilbakemeldingen og «hvor godt er svaret» står ikke på kortet. De endres i skjemaet.
+			{ label: t('apneISkjema'), ikon: 'arrow-right', onclick: () => onApne(steg.id, steg.svar[indeks].id) }
 		];
 		if (indeks > 0)
 			valg.push({ label: t('flyttVenstre'), ikon: 'arrow-left', onclick: () => flyttSvar(steg, indeks, indeks - 1) });
@@ -161,14 +196,29 @@
 				<Menu label={t('valgForSteg', { n: node.nummer })} items={kundeMeny(node.steg)} />
 			</span>
 		</div>
-		<button class="node-hoved" onclick={() => onApne(node.steg.id)}>
-			{#if node.steg.kundeSier.trim()}
-				<span class="humor">{navn} · {humorTekst(node.steg.humor).toLowerCase()}</span>
-				<span class="node-tekst">{node.steg.kundeSier}</span>
-			{:else}
-				<span class="node-tekst mangler">{t('tomtSteg')}</span>
-			{/if}
-		</button>
+		{#if redigerer === node.steg.id}
+			<!-- Skriver: et tekstfelt der teksten sto. Endringen vises i forhåndsvisningen med en gang. -->
+			<span class="humor">{navn} · {humorTekst(node.steg.humor).toLowerCase()}</span>
+			<textarea
+				id="kart-felt-{node.steg.id}"
+				class="kart-felt"
+				aria-label={t('sier', { navn })}
+				aria-describedby="kart-hjelp"
+				placeholder={t('tomtSteg')}
+				bind:value={node.steg.kundeSier}
+				onkeydown={(e) => vedTast(e, node.steg.id)}
+				onblur={() => ferdig(node.steg.id)}
+			></textarea>
+		{:else}
+			<button id="kart-knapp-{node.steg.id}" class="node-hoved" onclick={() => startRedigering(node.steg.id)}>
+				{#if node.steg.kundeSier.trim()}
+					<span class="humor">{navn} · {humorTekst(node.steg.humor).toLowerCase()}</span>
+					<span class="node-tekst">{node.steg.kundeSier}</span>
+				{:else}
+					<span class="node-tekst mangler">{t('tomtSteg')}</span>
+				{/if}
+			</button>
+		{/if}
 	</div>
 {/snippet}
 
@@ -178,9 +228,22 @@
 			<span class="merke">{kvalitetTekst(g.svar.kvalitet)}</span>
 			<Menu label={t('valgForSvar', { n: g.indeks + 1, m: node.nummer })} items={svarMeny(node.steg, g.indeks)} />
 		</div>
-		<button class="node-hoved" onclick={() => onApne(node.steg.id, g.svar.id)}>
-			<span class="node-tekst" class:mangler={!g.svar.tekst.trim()}>{g.svar.tekst.trim() || t('tomtSvar')}</span>
-		</button>
+		{#if redigerer === g.svar.id}
+			<textarea
+				id="kart-felt-{g.svar.id}"
+				class="kart-felt"
+				aria-label={t('svaret')}
+				aria-describedby="kart-hjelp"
+				placeholder={t('tomtSvar')}
+				bind:value={g.svar.tekst}
+				onkeydown={(e) => vedTast(e, g.svar.id)}
+				onblur={() => ferdig(g.svar.id)}
+			></textarea>
+		{:else}
+			<button id="kart-knapp-{g.svar.id}" class="node-hoved" onclick={() => startRedigering(g.svar.id)}>
+				<span class="node-tekst" class:mangler={!g.svar.tekst.trim()}>{g.svar.tekst.trim() || t('tomtSvar')}</span>
+			</button>
+		{/if}
 	</div>
 {/snippet}
 
@@ -217,6 +280,8 @@
 <div class="kart-ramme">
 	<div class="verktoy">
 		<p class="hjelp">{t('kartHjelp')}</p>
+		<!-- Leses opp av skjermlesere når du står i et tekstfelt i kartet -->
+		<p id="kart-hjelp" class="visually-hidden">{t('ferdigRedigert')}</p>
 		<div class="zoom">
 			<Button variant="ghost" size="s" iconOnly aria-label={t('zoomUt')} title={t('zoomUt')} onclick={() => (zoom = begrens(zoom - 0.1))} disabled={zoom <= MIN}>
 				<Icon name="minus" />
@@ -438,7 +503,25 @@
 		color: var(--color-text-muted);
 	}
 
-	/* Hoveddelen av kortet er en knapp: klikk for å endre i skjemaet */
+	/* Tekstfeltet når du skriver rett i kartet: samme skrift og plass som teksten, så kortet ikke hopper.
+	   Vokser med teksten (field-sizing), som tekstfeltene i skjemaet. */
+	.kart-felt {
+		box-sizing: border-box;
+		width: 100%;
+		min-height: var(--button-height);
+		field-sizing: content;
+		resize: none;
+		padding: var(--space-xs);
+		font: inherit;
+		font-size: var(--font-size-small);
+		line-height: var(--line-height-body);
+		color: var(--color-text);
+		background: var(--color-field-surface);
+		border: var(--border-width-thin) solid var(--color-field-border);
+		border-radius: var(--radius-s);
+	}
+
+	/* Hoveddelen av kortet er en knapp: klikk for å skrive rett i kartet */
 	.node-hoved {
 		/* Minst 40 px høy, så kortet er lett å treffe også når kartet er zoomet ut (WCAG 2.5.8) */
 		min-height: var(--button-height); /* 40 px med mus, 44 px med finger */
