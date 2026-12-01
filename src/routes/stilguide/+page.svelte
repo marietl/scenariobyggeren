@@ -150,6 +150,52 @@
 		kontraster = ut;
 	}
 
+	// ─── Sidemenyen ───
+	// Delene av stilguiden i grupper. Menyen lages fra denne listen, så den er lett å holde oppdatert.
+	const menyGrupper: { navn: string; lenker: [id: string, tekst: string][] }[] = [
+		{
+			navn: 'Grunnlag',
+			lenker: [
+				['logo', 'Logo'],
+				['regler', 'Regler'],
+				['tokens', 'Tokens'],
+				['farger', 'Farger'],
+				['typografi', 'Typografi'],
+				['avstander', 'Avstander og hjørner'],
+				['ikoner', 'Ikoner']
+			]
+		},
+		{
+			navn: 'Komponenter',
+			lenker: [
+				['knapp', 'Knapp'],
+				['merke', 'Merke'],
+				['tekstfelt', 'Tekstfelt'],
+				['bryter', 'Bryter'],
+				['meny', 'Meny'],
+				['kort', 'Kort'],
+				['stegkort', 'Stegkort'],
+				['lagret', 'Lagret-status']
+			]
+		},
+		{ navn: 'Kunden', lenker: [['karakterer', 'Karakterer'], ['humor', 'Humør og bevegelse']] },
+		{ navn: 'Tilpasning', lenker: [['mobil', 'Mobil og skalering'], ['tastatur', 'Tastatur og skjermleser']] }
+	];
+
+	// Delen du leser nå. Den er «her er du» i menyen og får den blå streken.
+	// IntersectionObserver sier fra når en del kommer inn i den øverste delen av vinduet.
+	let aktivDel = $state('logo');
+	onMount(() => {
+		const observer = new IntersectionObserver(
+			(oppføringer) => {
+				for (const o of oppføringer) if (o.isIntersecting) aktivDel = o.target.id;
+			},
+			{ rootMargin: '0px 0px -70% 0px' } // teller bare det som er i den øverste tredjedelen
+		);
+		document.querySelectorAll('.seksjoner > section[id]').forEach((del) => observer.observe(del));
+		return () => observer.disconnect();
+	});
+
 	onMount(() => {
 		if (localStorage.getItem(TEMA_NOKKEL) === 'lys') settTema('lys');
 		malKontrast();
@@ -448,9 +494,18 @@
 			<p class="eyebrow">{tokens.$navn} · versjon {tokens.$versjon}</p>
 			<h1>Stilguide</h1>
 			<p class="ingress">
-				Scenariobyggerens eget designsystem: tokens, komponenter og karakterer, i mørkt og lyst tema. Rolig verktøy rundt
-				en scene med spillfølelse.
+				Dette er designsystemet til Scenariobyggeren. Det består av tokens, komponenter og kundene. Sammen gjør de
+				verktøyet:
 			</p>
+			<!-- Stikkord: det systemet sørger for. Bare det som faktisk stemmer i koden. -->
+			<ul class="egenskaper">
+				<li><strong>Tilgjengelig.</strong> Følger WCAG 2.2 AA: kontrast, synlig fokus, tastatur og skjermleser.</li>
+				<li><strong>Tilpasset mobil og iPad.</strong> Én kolonne under 1024 px, verktøylinje nederst og 44 px trykkflater med finger.</li>
+				<li><strong>Lett og energisparende.</strong> Egne fonter uten kall til Google, bilder i WebP og ingen ekstra biblioteker. Bevegelsen stopper når «redusert bevegelse» er på.</li>
+				<li><strong>Mørkt og lyst tema.</strong> Fargene er sjekket for kontrast i begge.</li>
+				<li><strong>Norsk og engelsk.</strong> All tekst i verktøyet finnes på begge språk.</li>
+				<li><strong>Ett sted å endre.</strong> Farger, avstander og størrelser ligger i <code>tokens.json</code>.</li>
+			</ul>
 		</div>
 		<div class="topp-valg">
 			<SegmentedControl
@@ -466,27 +521,20 @@
 		</div>
 	</header>
 
+	<div class="oppsett">
+	<!-- Sidemeny: står fast til venstre mens du ruller. På smal skjerm står lenkene over innholdet. -->
 	<nav class="innhold" aria-label="Innhold">
-		<a href="#logo">Logo</a>
-		<a href="#regler">Regler</a>
-		<a href="#tokens">Tokens</a>
-		<a href="#farger">Farger</a>
-		<a href="#typografi">Typografi</a>
-		<a href="#avstander">Avstander og hjørner</a>
-		<a href="#ikoner">Ikoner</a>
-		<a href="#knapp">Knapp</a>
-		<a href="#merke">Merke</a>
-		<a href="#tekstfelt">Tekstfelt</a>
-		<a href="#bryter">Bryter</a>
-		<a href="#meny">Meny</a>
-		<a href="#kort">Kort</a>
-		<a href="#stegkort">Stegkort</a>
-		<a href="#lagret">Lagret-status</a>
-		<a href="#karakterer">Karakterer</a>
-		<a href="#humor">Humør og bevegelse</a>
-		<a href="#mobil">Mobil og skalering</a>
-		<a href="#tastatur">Tastatur og skjermleser</a>
+		{#each menyGrupper as gruppe (gruppe.navn)}
+			<p class="meny-gruppe">{gruppe.navn}</p>
+			<ul>
+				{#each gruppe.lenker as [id, tekst] (id)}
+					<!-- aria-current: skjermlesere hører hvilken del du er i -->
+					<li><a href="#{id}" aria-current={aktivDel === id ? 'location' : undefined}>{tekst}</a></li>
+				{/each}
+			</ul>
+		{/each}
 	</nav>
+	<div class="seksjoner">
 
 
 	<!-- ─── LOGO ─── -->
@@ -1016,12 +1064,15 @@
 			<li><strong>Riktig språk på tekst:</strong> <code>lang</code> på «English» i språkvalget. <em>Da uttaler skjermleseren ordet riktig.</em></li>
 		</ul>
 	</section>
+	</div>
+	</div>
 </div>
 
 <style>
 	.side {
 		box-sizing: border-box;
-		max-width: var(--dimension-1120);
+		/* Plass til sidemenyen og innholdet ved siden av hverandre */
+		max-width: calc(var(--layout-max-width) + var(--layout-menu-min) + var(--space-2xl));
 		margin-inline: auto;
 		padding: var(--space-xl) var(--space-l) var(--space-3xl);
 		display: flex;
@@ -1032,7 +1083,7 @@
 	.topp {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: flex-end;
+		align-items: flex-start; /* temavalget står øverst, ved tittelen */
 		justify-content: space-between;
 		gap: var(--space-l);
 	}
@@ -1084,21 +1135,110 @@
 		font-size: var(--font-size-caption);
 	}
 
-	.innhold {
+	/* Stikkordene øverst: hva systemet sørger for */
+	.egenskaper {
+		margin: 0;
+		padding-left: var(--space-m);
+		max-width: 65ch;
 		display: flex;
-		flex-wrap: wrap;
-		gap: 0 var(--space-m);
-		padding-block: var(--space-xs);
-		border-block: var(--border-width-thin) solid var(--color-border);
+		flex-direction: column;
+		gap: var(--space-xs);
+		color: var(--color-text-muted);
+	}
+	.egenskaper strong {
+		color: var(--color-text);
+	}
+
+	/* Sidemeny til venstre, innholdet til høyre. Som to kolonner med auto layout i Figma. */
+	.oppsett {
+		display: grid;
+		grid-template-columns: var(--layout-menu-min) minmax(0, 1fr);
+		gap: var(--space-2xl);
+		align-items: start;
+	}
+	.seksjoner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2xl);
+		min-width: 0;
+	}
+	/* Menyen står fast mens du ruller, og ruller selv hvis vinduet er lavt */
+	.innhold {
+		position: sticky;
+		top: var(--space-l);
+		max-height: calc(100vh - 2 * var(--space-l));
+		overflow-y: auto;
 		font-size: var(--font-size-small);
+	}
+	.innhold ul {
+		list-style: none;
+		margin: 0 0 var(--space-m);
+		padding: 0;
+	}
+	.meny-gruppe {
+		margin: 0 0 var(--space-xs);
+		padding-left: var(--space-s);
+		font-size: var(--font-size-caption);
+		font-weight: var(--font-weight-button);
+		letter-spacing: var(--letter-spacing-eyebrow);
+		text-transform: uppercase;
+		color: var(--color-text-subtle);
 	}
 	/* Minst 24 px høye trykkflater (WCAG 2.5.8): luften ligger inni lenken, ikke mellom radene */
 	.innhold a {
-		display: inline-flex;
+		display: flex;
 		align-items: center;
 		min-height: var(--dimension-24);
-		padding-block: var(--space-xs);
-		color: var(--color-link);
+		padding: var(--space-xs) var(--space-s);
+		border-radius: var(--radius-s);
+		color: var(--color-text-muted);
+		text-decoration: none;
+	}
+	.innhold a:hover {
+		color: var(--color-text);
+		background: var(--color-surface-muted);
+	}
+	/* Delen du leser: «her er du», samme look som den åpne samtalen i verktøyet */
+	.innhold a[aria-current] {
+		color: var(--color-text);
+		font-weight: var(--font-weight-button);
+		background: var(--color-selected-surface);
+		box-shadow: inset var(--dimension-3) 0 0 var(--color-accent);
+	}
+	@media (forced-colors: active) {
+		.innhold a[aria-current] {
+			border-left: var(--dimension-3) solid Highlight;
+		}
+	}
+
+	/* Smalere skjerm: menyen står over innholdet som en rad med lenker */
+	@media (max-width: 56rem) {
+		.oppsett {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.innhold {
+			position: static;
+			max-height: none;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0 var(--space-m);
+			padding-block: var(--space-xs);
+			border-block: var(--border-width-thin) solid var(--color-border);
+		}
+		.meny-gruppe {
+			display: none;
+		}
+		.innhold ul {
+			display: contents;
+		}
+		.innhold a {
+			padding-inline: 0;
+			color: var(--color-link);
+		}
+		.innhold a[aria-current] {
+			background: none;
+			box-shadow: none;
+		}
 	}
 
 	section {
