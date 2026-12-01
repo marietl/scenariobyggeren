@@ -25,6 +25,7 @@
 		fokusId = null,
 		kompakt = false,
 		fyll = false,
+		aktiv = true,
 		startVisning = 'skjerm'
 	}: {
 		scenario: Scenario;
@@ -33,6 +34,8 @@
 		/** Mobil: verktøyet kjører selv på en telefon. Da vises bare mobilvisningen, og den fyller panelet,
 		 *  som skjermen den ansatte faktisk ser. Laptop-visningen blir for liten til å lese på en telefon. */
 		fyll?: boolean;
+		/** Synes forhåndsvisningen nå? På mobil er den skjult mens du redigerer. Da står klokka stille. */
+		aktiv?: boolean;
 		/** Hvilken visning som er valgt først. Casen på porteføljen starter på mobil. */
 		startVisning?: 'skjerm' | 'mobil';
 	} = $props();
@@ -287,14 +290,23 @@
 	// Brukes i {#key} og i klokka, så alt starter helt på nytt, også når du allerede står på første steg.
 	let runde = $state(0);
 
-	// Betenkningstid: telles ned mens den ansatte ikke har svart ennå
+	// Betenkningstid: telles ned mens den ansatte ikke har svart ennå.
+	// Klokka starter ikke av seg selv: du trykker «Start» først. En klokke som går uten at du har bedt om det,
+	// stresser, særlig på mobil, og WCAG 2.2.1 sier at man skal ha kontroll over tidsfrister.
+	// I galleriet med alle kundene (kompakt) er det ingen klokke.
+	let startet = $state(false);
+	// Skjules forhåndsvisningen (du går til «Rediger» på mobil), stopper klokka.
+	// Kommer du tilbake, trykker du «Start» igjen, så tiden aldri renner ut mens du ikke ser.
+	$effect(() => {
+		if (!aktiv) startet = false;
+	});
 	let tidIgjen = $state<number | null>(null);
 	const frist = $derived(aktivtSteg?.tidsfrist ?? null);
 
 	$effect(() => {
 		void runde; // ny runde = klokka starter på nytt
 		const venter = !valgtSvar && !ferdig;
-		if (!frist || !venter) {
+		if (!frist || !venter || !startet || kompakt) {
 			tidIgjen = null;
 			return;
 		}
@@ -353,6 +365,7 @@
 		forSent = false;
 		poeng = 0;
 		runde++;
+		startet = true; // du ba selv om å starte, så klokka går med en gang
 		// Knappen forsvinner når alt er nullstilt. Flytt fokus til første svarvalg,
 		// så tastaturbrukere ikke havner øverst på siden.
 		await tick();
@@ -450,6 +463,16 @@
 			</div>
 		{/key}
 		</div>
+
+		<!-- Før start: hvor lang tid du får, og en knapp. Ingenting telles ned før du trykker. -->
+		{#if frist && !startet && !kompakt && !ferdig}
+			<div class="tid hud">
+				<div class="tid-rad klar">
+					<span class="tid-tekst"><Icon name="clock" size="s" />{t('tidKlar', { n: frist })}</span>
+					<Button variant="primary" size="s" onclick={() => (startet = true)}>{t('startTiden')}</Button>
+				</div>
+			</div>
+		{/if}
 
 		<!-- Betenkningstid: helt øverst, fordi den er det viktigste å se når tiden går -->
 		{#if frist && tidIgjen !== null && !forSent}
@@ -1445,6 +1468,12 @@
 	.tid-rad {
 		display: flex;
 		justify-content: flex-end;
+	}
+	/* Før start: teksten til venstre, knappen til høyre */
+	.tid-rad.klar {
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-s);
 	}
 	.tid-tekst {
 		display: inline-flex;

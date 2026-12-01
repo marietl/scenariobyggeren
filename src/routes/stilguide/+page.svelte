@@ -1066,6 +1066,7 @@
 			<li><strong>Synlig fokus på alt,</strong> i <code>--color-focus</code> med minst 3 : 1 mot bakgrunnen. <em>De som bruker tastatur må se hvor de er.</em></li>
 			<li><strong>Fokus flyttes med vilje:</strong> «Publiser» med feil hopper til oppsummeringen, «Start på nytt» til første svar. <em>Ellers blir man stående igjen et sted som ikke lenger betyr noe.</em></li>
 			<li><strong>Endringer leses opp</strong> med <code>role="status"</code> og <code>aria-live</code>: lagret, poeng, publisert. <em>Det som skjer på skjermen, skal også høres.</em></li>
+			<li><strong>Klokka starter når du trykker «Start»,</strong> og stopper når forhåndsvisningen skjules. <em>En tidsfrist du ikke har bedt om, stresser, og WCAG 2.2.1 krever at man har kontroll over tid.</em></li>
 			<li><strong>Riktig språk på tekst:</strong> <code>lang</code> på «English» i språkvalget. <em>Da uttaler skjermleseren ordet riktig.</em></li>
 		</ul>
 	</section>

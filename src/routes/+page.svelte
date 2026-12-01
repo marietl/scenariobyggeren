@@ -538,7 +538,7 @@
 		<h2 id="forhand-tittel" class="seksjon-tittel">{t('slikSerDe')}</h2>
 		{#key scenario.id}
 			<!-- På mobil starter forhåndsvisningen i mobilvisning, så den fyller skjermen -->
-			<Forhandsvisning {scenario} fokusId={valgtId} startVisning={smal.current ? 'mobil' : 'skjerm'} fyll={smal.current} />
+			<Forhandsvisning {scenario} fokusId={valgtId} startVisning={smal.current ? 'mobil' : 'skjerm'} fyll={smal.current} aktiv={!smal.current || (mobilVisning === 'forhandsvis' && !visListe)} />
 		{/key}
 	</aside>
 
