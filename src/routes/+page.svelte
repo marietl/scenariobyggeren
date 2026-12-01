@@ -93,6 +93,8 @@
 	// Smal skjerm (under 768 px): bare én ting om gangen. Som en egen mobilvariant av siden i Figma.
 	// MediaQuery følger med på skjermbredden og oppdaterer seg når den endres.
 	const smal = new MediaQuery('max-width: 767px');
+	// Mellomstor skjerm (iPad på høykant): tre kolonner, men listen starter skjult, så skjemaet får plass
+	const mellom = new MediaQuery('max-width: 1099px');
 	// På mobil velger du om du vil redigere eller se forhåndsvisningen
 	let mobilVisning = $state<'rediger' | 'forhandsvis'>('rediger');
 
@@ -359,8 +361,8 @@
 
 	onMount(() => {
 		if (localStorage.getItem(TEMA_NOKKEL) === 'lys') settTema('lys');
-		// På mobil starter du i samtalen, ikke i listen
-		if (smal.current) visListe = false;
+		// På mobil og iPad starter du i samtalen, ikke i listen
+		if (mellom.current) visListe = false;
 		sprak.hentLagret();
 	});
 </script>
