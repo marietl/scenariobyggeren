@@ -235,6 +235,8 @@
 					label={t('svaret')}
 					hideLabel
 					bind:value={steg.svar[j].tekst}
+					multiline
+					rows={1}
 					placeholder={t('svaretPlaceholder')}
 					error={svarMangler(svar.id, 'svarUtenTekst') ? t('feil_svarUtenTekst') : undefined}
 				/>
@@ -244,6 +246,8 @@
 				<TextField
 					label={t('tilbakemelding')}
 					bind:value={steg.svar[j].tilbakemelding}
+					multiline
+					rows={1}
 					placeholder={t(hvorforTekst[svar.kvalitet])}
 					error={svarMangler(svar.id, 'svarUtenTilbakemelding')
 						? t('feil_svarUtenTilbakemelding')

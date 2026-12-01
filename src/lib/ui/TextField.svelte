@@ -36,6 +36,20 @@
 
 	// $props.id() gir en unik id, så etiketten blir koblet til riktig felt
 	const id = $props.id();
+
+	// ─── Feltet vokser med teksten ───
+	// Hele teksten skal kunne leses uten å rulle inni feltet.
+	// Nye nettlesere gjør det selv med CSS (field-sizing: content, se stilen under).
+	// Eldre nettlesere: vi måler teksten og setter høyden selv hver gang den endres.
+	let felt = $state<HTMLTextAreaElement>();
+	const cssVokser = typeof CSS !== 'undefined' && CSS.supports('field-sizing', 'content');
+	$effect(() => {
+		if (!felt || cssVokser) return;
+		value; // leses her, så dette kjører på nytt når teksten endres
+		felt.style.height = 'auto';
+		// scrollHeight = høyden på all teksten. Kanten legges til, fordi den ikke er med.
+		felt.style.height = `${felt.scrollHeight + felt.offsetHeight - felt.clientHeight}px`;
+	});
 </script>
 
 <div class="field" class:field--error={!!error} class:field--quiet={quiet} class:field--large={size === 'l'}>
@@ -47,7 +61,9 @@
 	{#if multiline}
 		<textarea
 			{id}
+			bind:this={felt}
 			class="field__control field__control--multiline"
+			style="--rader: {rows}"
 			{rows}
 			{placeholder}
 			bind:value
@@ -110,8 +126,13 @@
 		font-style: italic;
 		opacity: 1;
 	}
+	/* Flerlinjefelt vokser med teksten, så du ser alt du har skrevet.
+	   Minst så mange linjer som «rows» sier. 1lh = én tekstlinje. */
 	.field__control--multiline {
-		resize: vertical;
+		field-sizing: content;
+		min-height: max(var(--field-height), calc(var(--rader) * 1lh + 2 * var(--field-padding-y) + 2 * var(--border-width-thin)));
+		resize: none; /* trengs ikke: feltet blir så høyt som teksten */
+		overflow: hidden;
 	}
 	.field__control:hover {
 		border-color: var(--color-field-border-hover);
