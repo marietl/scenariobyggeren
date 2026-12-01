@@ -758,15 +758,28 @@
 			font: inherit;
 			font-size: var(--font-size-caption);
 			cursor: pointer;
-			transition: color 120ms ease; /* samme tid som knappene */
+			transition: color 120ms ease, background-color 120ms ease; /* samme tid som knappene */
 		}
 		.fane:hover {
 			color: var(--color-text);
+			background: var(--color-surface-muted); /* samme hover som radene i samtalelisten */
 		}
-		/* Den valgte er «her er du»: da får den blåfargen */
+		/* Den valgte er «her er du»: samme look som den åpne samtalen i listen,
+		   egen flate og blå strek. Her ligger streken øverst, mot innholdet den viser. */
 		.fane[aria-pressed='true'] {
-			color: var(--color-accent);
+			color: var(--color-text);
 			font-weight: var(--font-weight-button);
+			background: var(--color-selected-surface);
+			box-shadow: inset 0 var(--dimension-3) 0 var(--color-accent);
+		}
+		.fane[aria-pressed='true'] :global(svg) {
+			color: var(--color-accent);
+		}
+		/* Høy kontrast i Windows: skygger vises ikke, så streken blir en ekte kant */
+		@media (forced-colors: active) {
+			.fane[aria-pressed='true'] {
+				border-top: var(--dimension-3) solid Highlight;
+			}
 		}
 		.fane:focus-visible {
 			outline-offset: calc(-2 * var(--border-width-focus)); /* ringen innenfor knappen, så den ikke kuttes i kanten */
