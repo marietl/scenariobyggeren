@@ -5,7 +5,7 @@
 	import ScenarioHode from '#lib/ScenarioHode.svelte';
 	import Kart from '#lib/Kart.svelte';
 	import SamtaleListe from '#lib/SamtaleListe.svelte';
-	import Icon from '#lib/ui/Icon.svelte';
+	import Icon, { type IkonNavn } from '#lib/ui/Icon.svelte';
 	import Logo from '#lib/ui/Logo.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Forhandsvisning from '#lib/Forhandsvisning.svelte';
@@ -95,6 +95,27 @@
 	const smal = new MediaQuery('max-width: 767px');
 	// På mobil velger du om du vil redigere eller se forhåndsvisningen
 	let mobilVisning = $state<'rediger' | 'forhandsvis'>('rediger');
+
+	// Verktøylinjen nederst på mobil: fire knapper, og én er valgt.
+	// Hvilken som er valgt, regnes ut fra det som allerede finnes ($derived), så vi slipper å holde styr på det to steder.
+	type Fane = 'samtaler' | 'rediger' | 'kart' | 'forhandsvis';
+	const aktivFane: Fane = $derived(
+		visListe ? 'samtaler' : mobilVisning === 'forhandsvis' ? 'forhandsvis' : samtaleVisning === 'kart' ? 'kart' : 'rediger'
+	);
+	const faner: { id: Fane; ikon: IkonNavn; tekst: () => string }[] = [
+		{ id: 'samtaler', ikon: 'list', tekst: () => t('samtaler') },
+		{ id: 'rediger', ikon: 'pencil', tekst: () => t('skjemaVisning') },
+		{ id: 'kart', ikon: 'sitemap', tekst: () => t('kartVisning') },
+		{ id: 'forhandsvis', ikon: 'device-mobile', tekst: () => t('forhandsvis') }
+	];
+	function velgFane(fane: Fane) {
+		visListe = fane === 'samtaler';
+		if (fane === 'forhandsvis') mobilVisning = 'forhandsvis';
+		if (fane === 'rediger' || fane === 'kart') {
+			mobilVisning = 'rediger';
+			samtaleVisning = fane === 'kart' ? 'kart' : 'skjema';
+		}
+	}
 
 	// ─── Slett og angre ───
 	// Før noe slettes, tas et øyeblikksbilde, så «Angre» kan sette alt tilbake.
@@ -354,20 +375,6 @@
 	<!-- Verktøylinje øverst -->
 	<header class="topplinje">
 		<div class="sti">
-			<!-- Bare på mobil: knapp som åpner listen med samtaler (på PC står listen alltid til venstre) -->
-			<span class="mobil-meny">
-				<Button
-					variant="ghost"
-					size="s"
-					iconOnly
-					aria-label={visListe ? t('skjulSamtaler') : t('visSamtaler')}
-					aria-expanded={visListe}
-					aria-controls="samtale-liste"
-					onclick={() => (visListe = !visListe)}
-				>
-					<Icon name={visListe ? 'x' : 'menu-2'} />
-				</Button>
-			</span>
 			<Logo />
 			<!-- Navnet på verktøyet er sidens h1. Den står først, så skjermlesere får overskriftene i riktig rekkefølge:
 			     h1 Scenariobyggeren, h2 Samtaler, h2 samtalen, h2 Slik ser de ansatte det. -->
@@ -410,21 +417,6 @@
 			</Button>
 		</div>
 	</header>
-
-	<!-- Bare på mobil: velg mellom å redigere og å se det de ansatte ser -->
-	{#if !visListe}
-		<div class="mobil-valg">
-			<SegmentedControl
-				label={t('mobilVisning')}
-				hideLabel
-				bind:value={mobilVisning}
-				options={[
-					{ label: t('rediger'), value: 'rediger' },
-					{ label: t('forhandsvis'), value: 'forhandsvis' }
-				]}
-			/>
-		</div>
-	{/if}
 
 	<!-- Helt til venstre: alle samtalene -->
 	{#if visListe}
@@ -488,6 +480,8 @@
 			<section aria-labelledby="samtale-tittel">
 				<div class="seksjon-topp">
 					<h2 id="samtale-tittel" class="seksjon-tittel">{t('samtalen')}</h2>
+					<!-- På mobil gjør verktøylinjen nederst denne jobben, så valget skjules der -->
+					<span class="visning-valg">
 					<SegmentedControl
 						label={t('visSamtalenSom')}
 						hideLabel
@@ -497,6 +491,7 @@
 							{ label: t('kartVisning'), value: 'kart' }
 						]}
 					/>
+					</span>
 				</div>
 				{#if angre}
 					<!-- Står til du lukker den. Meldinger som forsvinner av seg selv rekker ikke alle å lese. -->
@@ -543,6 +538,18 @@
 			<Forhandsvisning {scenario} fokusId={valgtId} startVisning={smal.current ? 'mobil' : 'skjerm'} />
 		{/key}
 	</aside>
+
+	<!-- Bare på mobil: verktøylinje nederst, der tommelen når. Som en tab bar i en app.
+	     Hver knapp har både ikon og tekst: ikoner alene er vanskelige å gjette. -->
+	<nav class="verktoylinje" aria-label={t('mobilVisning')}>
+		{#each faner as fane (fane.id)}
+			<!-- aria-pressed sier til skjermlesere hvilken knapp som er valgt -->
+			<button type="button" class="fane" aria-pressed={aktivFane === fane.id} onclick={() => velgFane(fane.id)}>
+				<Icon name={fane.ikon} />
+				<span>{fane.tekst()}</span>
+			</button>
+		{/each}
+	</nav>
 </div>
 
 <style>
@@ -712,9 +719,8 @@
 		color: var(--color-text-subtle);
 	}
 
-	/* ─── Mobil ─── På PC er disse skjult. */
-	.mobil-meny,
-	.mobil-valg {
+	/* ─── Mobil ─── På PC er verktøylinjen skjult. */
+	.verktoylinje {
 		display: none;
 	}
 
@@ -724,30 +730,60 @@
 		.app,
 		.app.med-liste {
 			grid-template-columns: minmax(0, 1fr);
-			grid-template-rows: auto auto 1fr;
+			grid-template-rows: auto 1fr auto; /* topplinje, innhold, verktøylinje */
 			height: 100dvh; /* dvh: høyden som faktisk vises, også når adresselinjen på mobilen er synlig */
 		}
 
-		.mobil-meny {
-			display: contents;
-		}
-
-		.mobil-valg {
-			display: flex;
-			justify-content: center;
-			padding: var(--space-s) var(--space-m);
+		/* Verktøylinjen: fire like brede knapper i bunnen */
+		.verktoylinje {
+			grid-row: 3;
+			grid-column: 1;
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
 			background: var(--color-sidebar);
-			border-bottom: var(--border-width-thin) solid var(--color-border);
+			border-top: var(--border-width-thin) solid var(--color-border);
+			/* Luft under på telefoner med hjem-strek nederst */
+			padding-bottom: env(safe-area-inset-bottom);
+		}
+		.fane {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: var(--space-xs);
+			min-height: var(--dimension-56);
+			background: none;
+			border: none;
+			color: var(--color-text-muted);
+			font: inherit;
+			font-size: var(--font-size-caption);
+			cursor: pointer;
+			transition: color 120ms ease; /* samme tid som knappene */
+		}
+		.fane:hover {
+			color: var(--color-text);
+		}
+		/* Den valgte er «her er du»: da får den blåfargen */
+		.fane[aria-pressed='true'] {
+			color: var(--color-accent);
+			font-weight: var(--font-weight-button);
+		}
+		.fane:focus-visible {
+			outline-offset: calc(-2 * var(--border-width-focus)); /* ringen innenfor knappen, så den ikke kuttes i kanten */
 		}
 
-		/* Den smale stripen trengs ikke: menyknappen står i toppen */
+		/* Skjema/Kart-valget og den smale stripen trengs ikke: verktøylinjen gjør jobben */
+		.visning-valg {
+			display: none;
+		}
 		.stripe {
 			display: none;
 		}
 
 		/* Listen er åpen: den fyller skjermen, og resten skjules */
 		.app.med-liste .samtale-liste {
-			grid-row: 2 / -1;
+			grid-row: 2;
+			grid-column: 1;
 			border-right: none;
 			overflow-y: auto;
 		}

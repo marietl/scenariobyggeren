@@ -28,9 +28,16 @@
 			'M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1'
 		],
 		'chevron-down': ['M6 9l6 6l6 -6'],
-		// Tabler menu-2 og x: åpne og lukke listen på mobil
-		'menu-2': ['M4 6l16 0', 'M4 12l16 0', 'M4 18l16 0'],
-		x: ['M18 6l-12 12', 'M6 6l12 12'],
+		// Tabler-ikoner til verktøylinjen på mobil
+		list: ['M9 6l11 0', 'M9 12l11 0', 'M9 18l11 0', 'M5 6l0 .01', 'M5 12l0 .01', 'M5 18l0 .01'],
+		sitemap: [
+			'M3 17a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z',
+			'M15 17a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z',
+			'M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z',
+			'M6 15v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1',
+			'M12 9l0 3'
+		],
+		'device-mobile': ['M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14z', 'M11 4h2', 'M12 17v.01'],
 		check: ['M5 12l5 5l10 -10'],
 		refresh: ['M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4', 'M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4'],
 		// NB-ikonet: sirkel med utropstegn, brukes ved feilmeldinger
