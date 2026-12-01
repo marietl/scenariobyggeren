@@ -864,6 +864,9 @@
 	}
 	.aura-irritert .ring {
 		border-style: dashed;
+		/* Ujevn form som står stille. Bølgen vrir seg i stedet for å endre form:
+		   å vri (rotate) er billig for skjermkortet, å endre hjørnene (border-radius) må tegnes på nytt hver gang. */
+		border-radius: 48% 52% 45% 55%;
 		animation-name: bolge-irritert;
 	}
 	.aura-irritert .ring:nth-child(2) {
@@ -873,9 +876,8 @@
 		animation-duration: 2.1s;
 	}
 	@keyframes bolge-irritert {
-		0% { scale: 0.45; opacity: 0.6; border-radius: 48% 52% 45% 55%; }
-		50% { border-radius: 55% 45% 52% 48%; }
-		100% { scale: 1.12; opacity: 0; border-radius: 45% 55% 50% 50%; }
+		0% { scale: 0.45; rotate: 0deg; opacity: 0.6; }
+		100% { scale: 1.12; rotate: -18deg; opacity: 0; }
 	}
 
 	/* ─── Sinne-symbolet ved hodet ─── */
@@ -1208,14 +1210,14 @@
 		line-height: var(--line-height-body);
 	}
 
-	/* Når poengene øker: en kort sprett og et lys rundt telleren */
+	/* Når poengene øker: en kort sprett. Bare scale, så skjermkortet gjør jobben uten å tegne på nytt. */
 	.poeng.okt {
 		animation: poeng-opp 600ms ease-out;
 	}
 	@keyframes poeng-opp {
-		0% { scale: 1; box-shadow: 0 0 0 0 var(--color-field-border); }
-		30% { scale: 1.2; box-shadow: 0 0 0 var(--dimension-4) var(--color-surface-muted); }
-		100% { scale: 1; box-shadow: 0 0 0 0 transparent; }
+		0% { scale: 1; }
+		30% { scale: 1.2; }
+		100% { scale: 1; }
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.poeng.okt {

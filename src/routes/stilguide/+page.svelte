@@ -505,7 +505,8 @@
 			<ul class="egenskaper">
 				<li><strong>Tilgjengelig.</strong> Følger WCAG 2.2 AA: kontrast, synlig fokus, tastatur og skjermleser.</li>
 				<li><strong>Tilpasset mobil og iPad.</strong> Én kolonne under 1024 px, verktøylinje nederst og 44 px trykkflater med finger.</li>
-				<li><strong>Lett og energisparende.</strong> Egne fonter uten kall til Google, bilder i WebP og ingen ekstra biblioteker. Bevegelsen stopper når «redusert bevegelse» er på.</li>
+				<li><strong>Lett og energisparende.</strong> Egne fonter uten kall til Google, bilder i WebP og ingen ekstra biblioteker.</li>
+				<li><strong>Animasjoner som sparer strøm.</strong> Kundene er flate bilder i lag, ikke video, 3D eller Lottie. Armene vris, og alt som beveger seg bruker bare <code>transform</code> og <code>opacity</code>, som skjermkortet tar seg av uten å tegne siden på nytt. Alt står stille når «redusert bevegelse» er på.</li>
 				<li><strong>Mørkt og lyst tema.</strong> Fargene er sjekket for kontrast i begge.</li>
 				<li><strong>Norsk og engelsk.</strong> All tekst i verktøyet finnes på begge språk.</li>
 				<li><strong>Ett sted å endre.</strong> Farger, avstander og størrelser ligger i <code>tokens.json</code>.</li>
