@@ -184,7 +184,8 @@
 		},
 		langt: {
 			rolig: { forhold: '647 / 900', hode: '51.4%', skala: 1.00, kropp: '/bilder/kunde-langt-rolig.webp', armer: [] },
-			irritert: { forhold: '723 / 900', hode: '52.8%', skala: 1.00, kropp: '/bilder/kunde-langt-irritert-kropp.webp', armer: [{ bilde: '/bilder/kunde-langt-irritert-arm-h.webp', side: 'h', pivot: '65.0% 68.9%', bevegelse: 'peke-h' }] },
+			// Irritert: 16 px ekstra plass til høyre, så fingertuppen ikke kuttes. Kroppen er fylt inn bak albuen, så det ikke blir et hakk i genseren.
+			irritert: { forhold: '739 / 900', hode: '51.7%', skala: 1.00, kropp: '/bilder/kunde-langt-irritert-kropp.webp', armer: [{ bilde: '/bilder/kunde-langt-irritert-arm-h.webp', side: 'h', pivot: '63.6% 68.9%', bevegelse: 'peke-h' }] },
 			sint: { forhold: '709 / 900', hode: '47.2%', skala: 1.07, kropp: '/bilder/kunde-langt-sint-kropp.webp', armer: [{ bilde: '/bilder/kunde-langt-sint-arm-v.webp', side: 'v', pivot: '8.5% 66.7%', bevegelse: 'dirre-v' }, { bilde: '/bilder/kunde-langt-sint-arm-h.webp', side: 'h', pivot: '84.6% 77.8%', bevegelse: 'dirre-h' }] },
 			fornoyd: { forhold: '916 / 900', hode: '45.6%', skala: 1.03, kropp: '/bilder/kunde-langt-fornoyd-kropp.webp', armer: [{ bilde: '/bilder/kunde-langt-fornoyd-arm-v.webp', side: 'v', pivot: '21.8% 60.0%' }, { bilde: '/bilder/kunde-langt-fornoyd-arm-h.webp', side: 'h', pivot: '80.2% 62.2%' }] },
 		},
@@ -964,12 +965,13 @@
 	.arm-peke-h {
 		animation: peke-h 2.4s cubic-bezier(0.3, 0, 0.2, 1) 0.5s infinite;
 	}
+	/* Bare rotasjon rundt albuen, ingen flytting: da står albuen stille mot genseren, og det blir ingen skjøt */
 	@keyframes peke-h {
-		0%, 50%, 100% { translate: 0 0; rotate: 0deg; }
-		56% { translate: 1.5% 0.3%; rotate: 2deg; }
-		63% { translate: 0 0; rotate: -0.5deg; }
-		69% { translate: 1.5% 0.3%; rotate: 2deg; }
-		78% { translate: 0 0; rotate: 0deg; }
+		0%, 50%, 100% { rotate: 0deg; }
+		56% { rotate: 2deg; }
+		63% { rotate: -0.5deg; }
+		69% { rotate: 2deg; }
+		78% { rotate: 0deg; }
 	}
 
 	/* Dirre: knyttnevene skjelver litt innimellom, som når man holder sinnet tilbake.
