@@ -96,25 +96,19 @@
 	// På mobil velger du om du vil redigere eller se forhåndsvisningen
 	let mobilVisning = $state<'rediger' | 'forhandsvis'>('rediger');
 
-	// Verktøylinjen nederst på mobil: fire knapper, og én er valgt.
+	// Verktøylinjen nederst på mobil: tre steder, og ett er valgt.
+	// Skjema og kart er to måter å se samme samtale på, så de er ikke egne steder. Det valget står i samtalen, som på PC.
 	// Hvilken som er valgt, regnes ut fra det som allerede finnes ($derived), så vi slipper å holde styr på det to steder.
-	type Fane = 'samtaler' | 'rediger' | 'kart' | 'forhandsvis';
-	const aktivFane: Fane = $derived(
-		visListe ? 'samtaler' : mobilVisning === 'forhandsvis' ? 'forhandsvis' : samtaleVisning === 'kart' ? 'kart' : 'rediger'
-	);
+	type Fane = 'samtaler' | 'rediger' | 'forhandsvis';
+	const aktivFane: Fane = $derived(visListe ? 'samtaler' : mobilVisning === 'forhandsvis' ? 'forhandsvis' : 'rediger');
 	const faner: { id: Fane; ikon: IkonNavn; tekst: () => string }[] = [
 		{ id: 'samtaler', ikon: 'list', tekst: () => t('samtaler') },
-		{ id: 'rediger', ikon: 'pencil', tekst: () => t('skjemaVisning') },
-		{ id: 'kart', ikon: 'sitemap', tekst: () => t('kartVisning') },
+		{ id: 'rediger', ikon: 'pencil', tekst: () => t('rediger') },
 		{ id: 'forhandsvis', ikon: 'device-mobile', tekst: () => t('forhandsvis') }
 	];
 	function velgFane(fane: Fane) {
 		visListe = fane === 'samtaler';
-		if (fane === 'forhandsvis') mobilVisning = 'forhandsvis';
-		if (fane === 'rediger' || fane === 'kart') {
-			mobilVisning = 'rediger';
-			samtaleVisning = fane === 'kart' ? 'kart' : 'skjema';
-		}
+		if (fane !== 'samtaler') mobilVisning = fane;
 	}
 
 	// ─── Slett og angre ───
@@ -480,8 +474,6 @@
 			<section aria-labelledby="samtale-tittel">
 				<div class="seksjon-topp">
 					<h2 id="samtale-tittel" class="seksjon-tittel">{t('samtalen')}</h2>
-					<!-- På mobil gjør verktøylinjen nederst denne jobben, så valget skjules der -->
-					<span class="visning-valg">
 					<SegmentedControl
 						label={t('visSamtalenSom')}
 						hideLabel
@@ -491,7 +483,6 @@
 							{ label: t('kartVisning'), value: 'kart' }
 						]}
 					/>
-					</span>
 				</div>
 				{#if angre}
 					<!-- Står til du lukker den. Meldinger som forsvinner av seg selv rekker ikke alle å lese. -->
@@ -739,7 +730,7 @@
 			grid-row: 3;
 			grid-column: 1;
 			display: grid;
-			grid-template-columns: repeat(4, 1fr);
+			grid-template-columns: repeat(3, 1fr);
 			background: var(--color-sidebar);
 			border-top: var(--border-width-thin) solid var(--color-border);
 			/* Luft under på telefoner med hjem-strek nederst */
@@ -785,11 +776,7 @@
 			outline-offset: calc(-2 * var(--border-width-focus)); /* ringen innenfor knappen, så den ikke kuttes i kanten */
 		}
 
-		/* Skjema/Kart-valget og den smale stripen trengs ikke: verktøylinjen gjør jobben */
-		.visning-valg {
-			display: none;
-		}
-		.stripe {
+		/* Den smale stripen trengs ikke: verktøylinjen gjør jobben */		.stripe {
 			display: none;
 		}
 
