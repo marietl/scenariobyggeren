@@ -23,6 +23,15 @@ const no = {
 	skjulSamtaler: 'Skjul samtalene',
 	visSamtalenSom: 'Vis samtalen som',
 	mobilVisning: 'Verktøylinje',
+	omvisning: 'Omvisning',
+	omvisningSteg: '{n} av {antall}',
+	lukkOmvisning: 'Lukk omvisningen',
+	neste: 'Neste',
+	omvisning1: 'Her er samtalene. Velg en, eller lag en ny.',
+	omvisning2: 'Bytt mellom lyst og mørkt tema.',
+	omvisning3: 'Lag samtalen her. Skriv hva kunden sier, og hva den ansatte kan svare.',
+	omvisning4: 'Se samtalen som et tre. Hvert svar fører videre til et nytt steg.',
+	omvisning5: 'Se det de ansatte ser, på PC eller mobil. Prøv å svare.',
 	rediger: 'Rediger',
 	forhandsvis: 'Forhåndsvis',
 	skjemaVisning: 'Skjema',
@@ -185,7 +194,7 @@ const no = {
 	kvalitet_darlig: 'Dårlig'
 };
 
-type Nokkel = keyof typeof no;
+export type Nokkel = keyof typeof no;
 
 // TypeScript passer på at engelsk har nøyaktig de samme nøklene som norsk
 const en: Record<Nokkel, string> = {
@@ -207,6 +216,15 @@ const en: Record<Nokkel, string> = {
 	skjulSamtaler: 'Hide conversations',
 	visSamtalenSom: 'Show conversation as',
 	mobilVisning: 'Toolbar',
+	omvisning: 'Tour',
+	omvisningSteg: '{n} of {antall}',
+	lukkOmvisning: 'Close the tour',
+	neste: 'Next',
+	omvisning1: 'Here are the conversations. Pick one, or make a new one.',
+	omvisning2: 'Switch between light and dark theme.',
+	omvisning3: 'Build the conversation here. Write what the customer says, and how the employee can answer.',
+	omvisning4: 'See the conversation as a tree. Each answer leads to a new step.',
+	omvisning5: 'See what employees see, on desktop or mobile. Try answering.',
 	rediger: 'Edit',
 	forhandsvis: 'Preview',
 	skjemaVisning: 'Form',

@@ -9,6 +9,7 @@
 	import Logo from '#lib/ui/Logo.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Forhandsvisning from '#lib/Forhandsvisning.svelte';
+	import Omvisning from '#lib/Omvisning.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import SaveStatus from '#lib/ui/SaveStatus.svelte';
 	import type { Scenario, Svar } from '#lib/types.ts';
@@ -96,6 +97,9 @@
 	const smal = new MediaQuery('max-width: 1023px');
 	// Litt bredere (1024–1099 px, en liten PC): tre kolonner, men listen starter skjult, så skjemaet får plass
 	const mellom = new MediaQuery('max-width: 1099px');
+	// Omvisning: porteføljen åpner verktøyet med ?omvisning=1. Da viser en boble med pil hoveddelene.
+	let visOmvisning = $state(false);
+
 	// På mobil velger du om du vil redigere eller se forhåndsvisningen
 	let mobilVisning = $state<'rediger' | 'forhandsvis'>('rediger');
 
@@ -364,6 +368,10 @@
 		if (localStorage.getItem(TEMA_NOKKEL) === 'lys') settTema('lys');
 		// På mobil og iPad starter du i samtalen, ikke i listen
 		if (mellom.current) visListe = false;
+		// Omvisningen trenger alle tre kolonnene, så den vises bare på brede skjermer
+		if (new URLSearchParams(location.search).has('omvisning') && !mellom.current) {
+			setTimeout(() => (visOmvisning = true), 600); // litt etter, så verktøyet står ferdig først
+		}
 		sprak.hentLagret();
 	});
 </script>
@@ -533,6 +541,10 @@
 			<Forhandsvisning {scenario} fokusId={valgtId} startVisning={smal.current ? 'mobil' : 'skjerm'} fyll={smal.current} />
 		{/key}
 	</aside>
+
+	{#if visOmvisning}
+		<Omvisning onLukk={() => (visOmvisning = false)} />
+	{/if}
 
 	<!-- Bare på mobil: verktøylinje nederst, der tommelen når. Som en tab bar i en app.
 	     Hver knapp har både ikon og tekst: ikoner alene er vanskelige å gjette. -->
