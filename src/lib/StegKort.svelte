@@ -57,6 +57,15 @@
 		onEndret
 	}: Props = $props();
 
+	// Hvor «Lagret» skal stå: i svaret du skrev i, eller øverst i steget hvis du endret noe annet.
+	// Da står den nær feltet, også når steget er høyt og toppen er rullet ut av syne.
+	let sistFelt = $state<string>('steg');
+	function vedEndring(e: Event) {
+		const svarBoks = (e.target as HTMLElement).closest<HTMLElement>('[id^="svar-"]');
+		sistFelt = svarBoks ? svarBoks.id.slice('svar-'.length) : 'steg';
+		onEndret?.();
+	}
+
 	// Navnet i starten av en etikett («Kunden sier») og midt i en setning («Hvordan har kunden det?»)
 	const navn = $derived(kundeNavn.trim() || t('kunden'));
 	const navnISetning = $derived(kundeNavn.trim() || t('kundenLiten'));
@@ -167,14 +176,14 @@
 
 </script>
 
-<Card id="steg-{steg.id}" {selected} onfocusin={onvelg} onclick={onvelg} oninput={onEndret}>
+<Card id="steg-{steg.id}" {selected} onfocusin={onvelg} onclick={onvelg} oninput={vedEndring}>
 	<header class="topp">
 		<span class="nummer">{t('steg', { n: nummer })}</span>
 		<span class="hjorne">
 			<!-- «Lagret» der du skriver: du ser at endringen er tatt vare på uten å se opp i hjørnet.
 			     Står til du endrer et annet kort, så den ikke forsvinner før du har rukket å se den.
 			     Leses ikke opp her, fordi statusen øverst allerede gjør det. -->
-			{#if lagreStatus}
+			{#if lagreStatus && sistFelt === 'steg'}
 				<SaveStatus state={lagreStatus} savedLabel={t('lagret')} savingLabel={t('lagrer')} annonser={false} />
 			{/if}
 			{#if steg.tidsfrist}
@@ -240,8 +249,14 @@
 						</button>
 						<span class="svar-nummer">{t('svarN', { n: j + 1 })}</span>
 					</span>
-					<!-- Tannhjul med innstillinger for svaret: flytt og slett -->
-					<Menu label={t('valgForSvar', { n: j + 1, m: nummer })} items={svarMeny(j)} />
+					<span class="svar-hjorne">
+						<!-- «Lagret» i svaret du skrev i -->
+						{#if lagreStatus && sistFelt === svar.id}
+							<SaveStatus state={lagreStatus} savedLabel={t('lagret')} savingLabel={t('lagrer')} annonser={false} />
+						{/if}
+						<!-- Tannhjul med innstillinger for svaret: flytt og slett -->
+						<Menu label={t('valgForSvar', { n: j + 1, m: nummer })} items={svarMeny(j)} />
+					</span>
 				</div>
 
 				<TextField
@@ -396,6 +411,11 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+	}
+	.svar-hjorne {
+		display: flex;
+		align-items: center;
+		gap: var(--space-xs);
 	}
 
 	.svar-tittel {
