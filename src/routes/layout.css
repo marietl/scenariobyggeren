@@ -16,6 +16,31 @@ body {
 	line-height: var(--line-height-body);
 }
 
+/* ─── Berøring: en egen modus for størrelsene ───
+   Med finger (berøringsskjerm) blir alt man kan trykke på minst 44 × 44 px (--size-target),
+   som Apple anbefaler og WCAG 2.5.5 krever. Med mus er alt som før.
+   Som en variabelmodus i Figma: komponentene er de samme, bare målene byttes.
+   pointer: coarse = hovedpekeren er en finger. data-beroring = porteføljen viser verktøyet som iPad eller iPhone. */
+:root {
+	--trykkflate: 0px; /* hvor stor flaten man trykker på minst skal være (0 = ingen ekstra krav) */
+}
+@media (pointer: coarse) {
+	:root {
+		--trykkflate: var(--size-target);
+		--button-height: var(--size-target);
+		--button-height-s: var(--size-target);
+		--field-height: var(--size-target);
+		--size-target-s: var(--size-target);
+	}
+}
+:root[data-beroring] {
+	--trykkflate: var(--size-target);
+	--button-height: var(--size-target);
+	--button-height-s: var(--size-target);
+	--field-height: var(--size-target);
+	--size-target-s: var(--size-target);
+}
+
 /* Synlig fokus på alt man kan trykke på, i temaets fokusfarge */
 :focus-visible {
 	outline: var(--border-width-focus) solid var(--color-focus);

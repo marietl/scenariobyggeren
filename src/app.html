@@ -4,6 +4,10 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
+		<script>
+			// Porteføljen viser verktøyet som iPad eller iPhone med ?beroring=1. Da brukes de store trykkflatene, også med mus.
+			if (new URLSearchParams(location.search).has('beroring')) document.documentElement.dataset.beroring = '';
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

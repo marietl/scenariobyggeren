@@ -62,6 +62,8 @@
 		align-items: center;
 		gap: var(--space-xs);
 		min-height: calc(var(--button-height) - 2 * var(--space-xs));
+		min-width: var(--trykkflate); /* med finger: også korte ord som «OK» blir minst 44 px brede */
+		justify-content: center;
 		padding: var(--space-xs) var(--button-padding-x-s);
 		color: var(--color-on-segmented-track);
 		border: var(--border-width-thin) solid transparent;
@@ -80,6 +82,9 @@
 	.segmented__input {
 		position: absolute;
 		inset: 0;
+		/* Berøring: radioknappen rekker ut over og under, så flaten du trykker på er minst --trykkflate høy,
+		   selv om merket ser lite ut. Som Material: ikonet er 24 px, men trykkflaten 48. Med mus er dette 0. */
+		inset-block: min(0px, calc((100% - var(--trykkflate)) / 2));
 		margin: 0;
 		opacity: 0;
 		cursor: pointer;
@@ -122,6 +127,8 @@
 	   Minst 25 px høye, så de er lette å treffe (WCAG 2.2 krever minst 24 px). */
 	.segmented__options--tag {
 		gap: var(--space-xs);
+		/* Med finger: nok luft mellom radene, så de store trykkflatene ikke overlapper hverandre */
+		row-gap: max(var(--space-xs), calc(var(--trykkflate) - var(--button-height-xs)));
 	}
 	/* Vanlig skrift og 6 px hjørner, som merkene og tekstfeltene */
 	.segmented__options--tag .segmented__option {

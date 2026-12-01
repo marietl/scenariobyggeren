@@ -655,7 +655,7 @@
 		{@render a11y([
 			['Tastatur', 'Tab går til knappen, Enter og mellomrom trykker.'],
 			['Skjermleser', 'Leses med teksten. Knapper med bare ikon må ha aria-label.'],
-			['Størrelse', 'Minst 24 × 24 px å treffe (WCAG 2.5.8).']
+			['Størrelse', 'Minst 24 × 24 px med mus (WCAG 2.5.8). Med finger minst 44 × 44 px (WCAG 2.5.5, Apple).']
 		])}
 	</section>
 
@@ -986,7 +986,7 @@
 			<li><strong>På mobil står kunden bak det første svarvalget</strong> og toner ut nedover. <em>Det er lite plass, og teksten er viktigst.</em></li>
 			<li><strong>Tekst brytes, aldri forminskes.</strong> Bobler og svar blir høyere når teksten er lang. <em>Ingen skal måtte zoome for å lese.</em></li>
 			<li><strong>Zoom til 200 % og 320 px bredde</strong> uten at noe forsvinner eller må rulles to veier (WCAG 1.4.4 og 1.4.10). <em>Mange forstørrer skjermen.</em></li>
-			<li><strong>Trykkflater minst 24 × 24 px.</strong> <em>Fingre treffer dårligere enn en mus.</em></li>
+			<li><strong>Trykkflater minst 24 × 24 px med mus, og 44 × 44 px med finger.</strong> På berøringsskjerm (<code>pointer: coarse</code>) byttes målene til <code>--size-target</code>, som en variabelmodus. Små merker ser like ut, men flaten du trykker på rekker ut over og under. <em>Fingre treffer dårligere enn en mus.</em></li>
 		</ul>
 	</section>
 
