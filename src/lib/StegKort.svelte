@@ -12,6 +12,7 @@
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
+	import SaveStatus from '#lib/ui/SaveStatus.svelte';
 	import Menu, { type MenyValg } from '#lib/ui/Menu.svelte';
 	import { t, humorTekst, kvalitetTekst } from '#lib/i18n.svelte.ts';
 
@@ -33,6 +34,10 @@
 		feil?: Funn[];
 		onSlettSteg: (steg: Steg) => void;
 		onSlettSvar: (steg: Steg, indeks: number) => void;
+		/** Lagringsstatus vist i kortet du sist endret. null i de andre kortene. */
+		lagreStatus?: 'saved' | 'saving' | null;
+		/** Sier fra når du skriver eller velger noe i kortet */
+		onEndret?: () => void;
 	};
 
 	let {
@@ -47,7 +52,9 @@
 		erForste,
 		feil = [],
 		onSlettSteg,
-		onSlettSvar
+		onSlettSvar,
+		lagreStatus = null,
+		onEndret
 	}: Props = $props();
 
 	// Navnet i starten av en etikett («Kunden sier») og midt i en setning («Hvordan har kunden det?»)
@@ -160,10 +167,16 @@
 
 </script>
 
-<Card id="steg-{steg.id}" {selected} onfocusin={onvelg} onclick={onvelg}>
+<Card id="steg-{steg.id}" {selected} onfocusin={onvelg} onclick={onvelg} oninput={onEndret}>
 	<header class="topp">
 		<span class="nummer">{t('steg', { n: nummer })}</span>
 		<span class="hjorne">
+			<!-- «Lagret» der du skriver: du ser at endringen er tatt vare på uten å se opp i hjørnet.
+			     Står til du endrer et annet kort, så den ikke forsvinner før du har rukket å se den.
+			     Leses ikke opp her, fordi statusen øverst allerede gjør det. -->
+			{#if lagreStatus}
+				<SaveStatus state={lagreStatus} savedLabel={t('lagret')} savingLabel={t('lagrer')} annonser={false} />
+			{/if}
 			{#if steg.tidsfrist}
 				<span class="tid"><Icon name="clock" size="s" />{t('sekunder', { n: steg.tidsfrist })}</span>
 			{/if}

@@ -10,16 +10,19 @@
 		savedLabel?: string;
 		savingLabel?: string;
 		errorLabel?: string;
+		/** false: vises bare for øyet. Brukes når samme status allerede leses opp et annet sted, så den ikke leses to ganger. */
+		annonser?: boolean;
 	};
 	let {
 		state,
 		savedLabel = 'Lagret',
 		savingLabel = 'Lagrer …',
-		errorLabel = 'Kunne ikke lagre'
+		errorLabel = 'Kunne ikke lagre',
+		annonser = true
 	}: Props = $props();
 </script>
 
-<p class="save save--{state}" role="status">
+<p class="save save--{state}" role={annonser ? 'status' : undefined}>
 	<span class="save__dot" aria-hidden="true"></span>
 	{state === 'saved' ? savedLabel : state === 'saving' ? savingLabel : errorLabel}
 </p>

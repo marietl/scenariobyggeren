@@ -79,6 +79,8 @@
 	const scenario = $derived(samtaler[aktivIndeks]);
 
 	let lagretStatus = $state<'saved' | 'saving'>('saved');
+	// Kortet du sist skrev i. Der vises «Lagret» også, rett over feltene.
+	let sistEndret = $state<string | null>(null);
 	let lagringsTimer: ReturnType<typeof setTimeout>;
 
 	// Hvilket steg du jobber med nå. Editoren og forhåndsvisningen deler denne.
@@ -525,6 +527,8 @@
 							feil={feilFor(steg.id)}
 							onSlettSteg={slettSteg}
 							onSlettSvar={slettSvar}
+							lagreStatus={sistEndret === steg.id ? lagretStatus : null}
+							onEndret={() => (sistEndret = steg.id)}
 						/>
 					{/each}
 				</div>
