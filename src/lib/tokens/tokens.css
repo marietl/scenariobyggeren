@@ -1,4 +1,4 @@
-/* Scenariobyggeren designsystem 1.9.1
+/* Scenariobyggeren designsystem 1.10.0
    LAGET AUTOMATISK fra tokens.json. Ikke rediger denne filen:
    endre tokens.json og kjør «npm run tokens». */
 
@@ -239,6 +239,8 @@
 	--color-sidebar: var(--color-navy-850); /* Menyen med samtaler til venstre */
 	--color-preview-panel: var(--color-navy-900); /* Panelet bak forhåndsvisningen: samme som bakgrunnen, som i lyst tema */
 	--color-figur: var(--color-navy-500); /* Kunden i forhåndsvisningen: lys nok til å synes mot den mørke scenen (minst 3 : 1) */
+	--color-omvisning-surface: var(--color-navy-50); /* Omvisningen: motsatt av temaet, så boblen skiller seg fra verktøyet bak */
+	--color-on-omvisning: var(--color-navy-950);
 }
 
 /* Lyst tema: <html data-theme="light"> */
@@ -308,4 +310,6 @@
 	--color-sidebar: var(--color-navy-100); /* Menyen med samtaler til venstre: ikke det lyseste i bildet */
 	--color-preview-panel: var(--color-navy-150); /* Panelet bak forhåndsvisningen */
 	--color-figur: var(--color-navy-500); /* Kunden i forhåndsvisningen: mørk nok til å synes godt mot den lyse scenen */
+	--color-omvisning-surface: var(--color-navy-900); /* Omvisningen: motsatt av temaet, så boblen skiller seg fra verktøyet bak */
+	--color-on-omvisning: var(--color-navy-50);
 }

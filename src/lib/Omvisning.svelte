@@ -99,9 +99,15 @@
 		box-sizing: border-box;
 		width: var(--dimension-240);
 		padding: var(--space-s) var(--space-m) var(--space-m);
-		background: var(--color-surface);
-		color: var(--color-text);
-		border: var(--border-width-thin) solid var(--color-accent);
+		/* Motsatt farge av temaet (mørk boble i lyst tema, lys i mørkt), så den skiller seg fra verktøyet bak.
+		   Fargene inni settes på nytt her, så krysset, teksten og fokusringen passer på den nye flaten. */
+		--color-text: var(--color-on-omvisning);
+		--color-text-muted: var(--color-on-omvisning);
+		--color-focus: var(--color-on-omvisning);
+		--color-hover-wash: color-mix(in srgb, var(--color-on-omvisning) 12%, transparent);
+		background: var(--color-omvisning-surface);
+		color: var(--color-on-omvisning);
+		border: var(--border-width-thin) solid var(--color-omvisning-surface);
 		border-radius: var(--radius-m);
 		box-shadow: 0 var(--dimension-8) var(--dimension-24) var(--color-shadow);
 		opacity: 0;
@@ -122,9 +128,7 @@
 		top: calc(-1 * var(--dimension-6) - var(--border-width-thin));
 		width: var(--dimension-12);
 		height: var(--dimension-12);
-		background: var(--color-surface);
-		border-top: var(--border-width-thin) solid var(--color-accent);
-		border-left: var(--border-width-thin) solid var(--color-accent);
+		background: var(--color-omvisning-surface);
 		rotate: 45deg;
 	}
 	/* Boblen står over målet: pila peker ned */
@@ -140,6 +144,7 @@
 		justify-content: space-between;
 	}
 	.teller {
+		opacity: 0.8; /* litt svakere enn teksten, men fortsatt god kontrast */
 		font-size: var(--font-size-caption);
 		font-weight: var(--font-weight-button);
 		letter-spacing: var(--letter-spacing-eyebrow);
@@ -164,8 +169,7 @@
 	}
 	/* Høy kontrast i Windows: skyggen vises ikke, kanten gjør jobben */
 	@media (forced-colors: active) {
-		.omvisning,
-		.omvisning::before {
+		.omvisning {
 			border-color: Highlight;
 		}
 	}
