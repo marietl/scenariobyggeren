@@ -20,8 +20,11 @@
 		onSlett: (samtale: Scenario) => void;
 		onSkjul: () => void;
 		onFavoritt: (samtale: Scenario) => void;
+		// Mobil: listen fyller skjermen og vises med verktøylinjen. Da trengs ikke skjul-knappen,
+		// og filteret står øverst ved tittelen, fordi det gjelder hele listen.
+		mobil?: boolean;
 	};
-	let { samtaler, aktivId, onVelg, onNy, onDupliser, onSlett, onSkjul, onFavoritt }: Props = $props();
+	let { samtaler, aktivId, onVelg, onNy, onDupliser, onSlett, onSkjul, onFavoritt, mobil = false }: Props = $props();
 
 	const tittel = (s: Scenario) => s.tittel.trim() || t('utenNavn');
 
@@ -139,9 +142,12 @@
 		/>
 {/snippet}
 
-<div class="liste">
+<div class="liste" class:mobil>
 	<div class="topp">
 		<h2 class="tittel">{t('samtaler')}</h2>
+		{#if mobil}
+			{@render filterMeny()}
+		{:else}
 		<!-- Skjul menyen. Samme knapp står i den smale stripen når menyen er skjult. -->
 		<Button
 			variant="ghost"
@@ -155,12 +161,13 @@
 		>
 			<Icon name="sidebar" />
 		</Button>
+		{/if}
 	</div>
 
 
 	{#each grupper as g, gi (g.nokkel)}
 	<section class="uke" aria-label={g.navn || t('sortBruk')}>
-		{#if g.navn || gi === 0}
+		{#if g.navn || (gi === 0 && !mobil)}
 			<div class="gruppe-topp">
 				{#if g.navn}
 					<h3 class="uke-navn">
@@ -171,7 +178,7 @@
 				{:else}
 					<span></span>
 				{/if}
-				{#if gi === 0}{@render filterMeny()}{/if}
+				{#if gi === 0 && !mobil}{@render filterMeny()}{/if}
 			</div>
 		{/if}
 		{#if gi === 0 && sortering === 'bruk'}
@@ -247,6 +254,10 @@
 		align-items: center;
 		justify-content: space-between;
 		padding-left: var(--space-xs);
+	}
+	/* Mobil: listen er hele skjermen, så den trenger mindre luft øverst og litt mer på sidene */
+	.liste.mobil {
+		padding: var(--space-m);
 	}
 
 	/* Tittelen på hele sidemenyen: større og tydeligere enn gruppeoverskriftene under */

@@ -427,6 +427,7 @@
 				onSlett={slettSamtale}
 				onSkjul={() => (visListe = false)}
 				onFavoritt={(s) => (s.favoritt = !s.favoritt)}
+				mobil={smal.current}
 			/>
 		</nav>
 	{:else}
