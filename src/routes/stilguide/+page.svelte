@@ -431,9 +431,9 @@
 	// Hva hvert humør gjør med scenen. Farge er aldri alene: ordet står i scenen, og bevegelsen er ulik.
 	const humorer: { humor: Humor; navn: string; bolger: string; kropp: string; hender: string; reaksjon: string }[] = [
 		{ humor: 'rolig', navn: 'Rolig', bolger: 'To myke, blågrønne bølger, 7 s', kropp: 'Rolig pust, 6 s', hender: 'Står stille', reaksjon: 'Nikker' },
-		{ humor: 'irritert', navn: 'Irritert', bolger: 'Stiplede bølger i ujevn takt', kropp: 'Litt raskere pust', hender: 'Peker med små stikk', reaksjon: 'Sukker' },
+		{ humor: 'irritert', navn: 'Irritert', bolger: 'Stiplede bølger i ujevn takt', kropp: 'Litt raskere pust', hender: 'Peker med små stikk, løfter hendene oppgitt eller trekker på skuldrene', reaksjon: 'Sukker' },
 		{ humor: 'sint', navn: 'Sint', bolger: 'Taggete røde bølger, raske', kropp: 'Rask pust og et lite skjelv, sinne-tegn ved hodet', hender: 'Knyttes, fingrene krølles og dirrer', reaksjon: 'Rister' },
-		{ humor: 'fornoyd', navn: 'Fornøyd', bolger: 'Myke grønne bølger, som en glød', kropp: 'Rolig pust', hender: 'Åpne bevegelser, som når man forklarer', reaksjon: 'Et lite hopp' }
+		{ humor: 'fornoyd', navn: 'Fornøyd', bolger: 'Myke grønne bølger, som en glød', kropp: 'Rolig pust', hender: 'Åpne bevegelser, som når man forklarer, eller albuene vugger med hendene bak hodet', reaksjon: 'Et lite hopp' }
 	];
 </script>
 
@@ -512,7 +512,9 @@
 		<h2 id="regler-tittel">Regler</h2>
 		<ul class="regler">
 			<li><strong>Bare tokens.</strong> Alle farger, avstander og skrifter kommer fra tokens. <em>Da følger alt med når designet endres.</em></li>
-			<li><strong>Blått betyr «trykk her».</strong> Etiketter, pynt og status er grå. Valgt og fokus er grått. <em>Da forstår man med en gang hva som er en knapp.</em></li>
+			<li><strong>Blått betyr «trykk her».</strong> Etiketter, pynt, status og fokus er grå. Unntak: «her er du» (samtalen som er åpen) får en smal blå strek til venstre. <em>Da forstår man med en gang hva som er en knapp.</em></li>
+			<li><strong>Bare det valgte får farge.</strong> Tagger for humør og kvalitet er grå til de er valgt. <em>Da ser man med en gang hva som er valgt, og fargene konkurrerer ikke.</em></li>
+			<li><strong>Hvert humør har sin farge:</strong> rolig blågrønn, irritert gul, sint rød, fornøyd grønn. Rolig er ikke blå. <em>Blått er allerede «trykk her».</em></li>
 			<li><strong>Samtale og system ser ulike ut.</strong> Snakkebobler er runde, systemfelt er firkantede med etiketter i store bokstaver. <em>Da blandes ikke det kunden sier med info fra spillet.</em></li>
 			<li><strong>Aldri bare farge.</strong> Humør og kvalitet har alltid ord og prikk. <em>Farge alene ser ikke alle.</em></li>
 			<li><strong>Feil vises når du prøver å publisere,</strong> ved feltet, med NB-ikon og hvordan det rettes. <em>Da blir du ikke rettet på før du er ferdig.</em></li>
@@ -800,6 +802,12 @@
 			['Høy kontrast', 'Kortet har alltid en synlig kant.']
 		])}
 
+		<h3>Her er du</h3>
+		<p class="forklaring">Samtalen som er åpen i listen, og toppen av den samme samtalen, får en smal blå strek til venstre. Det er det eneste unntaket fra «blått betyr trykk her».</p>
+		<div class="proveflate">
+			<div class="her-er-du">Bensinpumpen virker ikke</div>
+		</div>
+
 	</section>
 
 	<!-- ─── STEGKORT ─── -->
@@ -852,6 +860,13 @@
 			<SaveStatus state="saving" />
 			<SaveStatus state="error" />
 		</div>
+		<h3>Status i samtalelisten</h3>
+		<p class="forklaring">En liten prikk og ordet, i samme grå som resten av linjen. Titlene får oppmerksomheten, statusen kommer i andre rekke.</p>
+		<div class="proveflate">
+			<span class="status status-publisert">Publisert</span>
+			<span class="status status-endret">Endret</span>
+			<span class="status">Utkast</span>
+		</div>
 		{@render a11y([
 			['Skjermleser', 'role="status": endringer leses opp uten å avbryte.'],
 			['Farge', 'Prikk og ord sammen. Prikken pulserer ikke med redusert bevegelse.']
@@ -898,8 +913,10 @@
 			<li><strong>Samme person i alle fire humør,</strong> med samme hår og klær. <em>Ellers ser det ut som en ny kunde kommer inn.</em></li>
 			<li><strong>Samme utsnitt:</strong> fra hodet til litt under hoftene, rett forfra. <em>Da står hodet på samme sted når kunden bytter positur.</em></li>
 			<li><strong>Hodet er like stort i alle positurer.</strong> Bredden på hodet bestemmer «skala». <em>En kunde som krymper når hun blir sint, ser feil ut.</em></li>
-			<li><strong>Bare formen, ingen farge i bildet.</strong> Fargen kommer fra <code>--color-border-strong</code>. <em>Da følger kunden temaet og høy kontrast av seg selv.</em></li>
+			<li><strong>Bare formen, ingen farge i bildet.</strong> Fargen kommer fra <code>--color-figur</code>. <em>Da følger kunden temaet og høy kontrast av seg selv.</em></li>
 			<li><strong>Armer som skal bevege seg, er egne lag</strong> med et dreiepunkt ved albuen (og knokene for fingrene). <em>Da kan hånden bevege seg uten at kroppen gjør det.</em></li>
+			<li><strong>Ingen hakk ved albuen:</strong> armen tones mykt inn mot kroppen, kroppen beholder en bit bak albuen, og armen roterer bare rundt albuen, ikke sidelengs. <em>Da synes aldri skjøten, selv når armen beveger seg.</em></li>
+			<li><strong>Luft rundt fingrene:</strong> bildet går litt forbi fingertuppen. <em>Ellers kuttes fingeren flatt når armen beveger seg.</em></li>
 			<li><strong>Hendene skal synes.</strong> Kunden toner ut nederst, så hendene må stå over uttoningen. <em>Kroppsspråket er halve følelsen.</em></li>
 		</ul>
 		{@render a11y([
@@ -1391,6 +1408,36 @@
 
 	.kort-rad {
 		align-items: stretch;
+	}
+	/* Eksempel: «her er du», samme strek som den åpne samtalen i listen */
+	.her-er-du {
+		padding: var(--space-s) var(--space-m);
+		background: var(--color-selected-surface);
+		border: var(--border-width-thin) solid var(--color-field-border);
+		border-radius: var(--radius-m);
+		box-shadow: inset var(--dimension-3) 0 0 var(--color-accent);
+		font-weight: var(--font-weight-button);
+	}
+	/* Eksempel: status som prikk og ord, som i samtalelisten */
+	.status {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-xs);
+		font-size: var(--font-size-caption);
+		color: var(--color-text-muted);
+	}
+	.status::before {
+		content: '';
+		width: var(--dimension-6);
+		height: var(--dimension-6);
+		border-radius: var(--radius-full);
+		background: var(--color-text-subtle);
+	}
+	.status-publisert::before { background: var(--color-kvalitet-bra); }
+	.status-endret::before { background: var(--color-kvalitet-ok); }
+	@media (forced-colors: active) {
+		.status::before { background: CanvasText; }
+		.her-er-du { border-left: var(--dimension-3) solid Highlight; }
 	}
 	.kort-rad > :global(*) {
 		flex: 1 1 var(--dimension-160);
