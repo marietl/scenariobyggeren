@@ -1315,8 +1315,9 @@
 	/* ─── Kunden: til venstre, med et svakt skjær av humørfargen ─── */
 	.kunde {
 		/* Boblens farge kommer fra --boble (satt i markupen): en mettet humørfarge, så den skiller seg fra dine svar.
-		   70 % dekkende, så scenen skinner litt gjennom. Teksten er sjekket mot kontrastkravet (minst 4,5:1). */
-		--boble-flate: color-mix(in srgb, var(--boble) 70%, transparent);
+		   Helt dekkende, men blandet med scenefargen, så den ser ut som før (70 % humørfarge).
+		   Gjennomsiktige bobler ga en hårfin stripe der hakket møter boblen. Teksten er sjekket mot kontrastkravet (minst 4,5:1). */
+		--boble-flate: color-mix(in srgb, var(--boble) 70%, var(--color-surface-sunken));
 		position: relative;
 		align-self: flex-start;
 		background-color: var(--boble-flate);
@@ -1364,7 +1365,7 @@
 	/* Du: til høyre, med hakk nede til høyre som peker mot deg */
 	/* Dine svar: nøytral mørk flate, 70 % dekkende. Rolig, så kundens farge får oppmerksomheten. */
 	.ansatt {
-		--ansatt-flate: color-mix(in srgb, var(--color-surface-sunken) 70%, transparent);
+		--ansatt-flate: var(--color-surface-sunken); /* helt dekkende, av samme grunn som kundens boble */
 		position: relative;
 		align-self: flex-end;
 		background: var(--ansatt-flate);
@@ -1429,9 +1430,11 @@
 	/* Boblen har ingen egen kant, så hakket kan måles rett fra ytterkanten.
 	   Det er viktig når forhåndsvisningen er skalert: da tegnes kanter som en halv piksel,
 	   og et hakk som regner med kantbredden ville bommet og laget en tynn skjøt. */
+	/* Hakket går én kantbredde inn i boblen. Flatene er helt dekkende og har samme farge, så overlappen synes ikke,
+	   og det kan aldri bli en glipe mellom dem, uansett hvordan forhåndsvisningen er skalert. */
 	.scene--mobil .kunde .hakk,
 	.ansatt .hakk {
-		top: 100%;
+		top: calc(100% - var(--kant));
 		left: calc(var(--hakk-midt) - var(--hakk-halv));
 	}
 	.scene--mobil .kunde::before,
@@ -1450,7 +1453,7 @@
 	   Samme trekant, snudd en kvart runde. --hakk-bunn er avstanden fra bunnen av boblen til hakket. */
 	.scene--skjerm .kunde { --hakk-bunn: var(--space-l); }
 	.scene--skjerm .kunde .hakk {
-		left: 100%;
+		left: calc(100% - var(--kant));
 		top: calc(100% - var(--hakk-bunn));
 		transform-origin: 0 0;
 		transform: rotate(-90deg);
