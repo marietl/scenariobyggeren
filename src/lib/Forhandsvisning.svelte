@@ -526,6 +526,7 @@
 				<!-- Boblen følger humøret kunden har nå, så boblen, lyset og kroppen alltid passer sammen.
 				     Svarer du dårlig eller tiden går ut, blir boblen rød sammen med resten av scenen. -->
 				<div class="boble kunde" style="--lys: var(--color-humor-{sceneHumor}); --boble: var(--color-humor-boble-{sceneHumor})" in:fly={{ y: 12, duration: 250 }}>
+					<span class="hakk" aria-hidden="true"><span class="hakk-fyll"></span><svg viewBox="0 0 24 12" focusable="false"><path class="hakk-kant" d="M0 0 L12 12 L24 0" /></svg></span>
 					<span class="hvem">
 						{navn}
 						<span class="humor-merke humor-{sceneHumor}">{humorTekst(sceneHumor).toLowerCase()}</span>
@@ -544,6 +545,7 @@
 					<!-- Gikk tiden ut, står det i tilbakemeldingen. Da trengs ingen egen boble for stillheten. -->
 					{#if !forSent}
 					<div class="boble ansatt" in:fly={{ y: 12, duration: 250 }}>
+						<span class="hakk" aria-hidden="true"><span class="hakk-fyll"></span><svg viewBox="0 0 24 12" focusable="false"><path class="hakk-kant" d="M0 0 L12 12 L24 0" /></svg></span>
 						<span class="hvem">{t('du')}</span>
 						<p>{valgtSvar.tekst}</p>
 					</div>
@@ -1320,7 +1322,7 @@
 		background-color: var(--boble-flate);
 		/* Når humøret endrer seg, glir fargen over i stedet for å hoppe (av med redusert bevegelse, se layout.css) */
 		transition: background-color 400ms ease;
-		border: var(--border-width-thin) solid transparent; /* kanten tegnes av ::before, se under */
+		/* Ingen egen kant: den tegnes av ::before, se «Hakket og kanten rundt boblene» */
 		font-size: var(--font-size-lead);
 		line-height: var(--line-height-snug);
 	}
@@ -1353,37 +1355,6 @@
 	.humor-merke.humor-sint::before { background: var(--color-kvalitet-darlig); }
 	.humor-merke.humor-fornoyd::before { background: var(--color-kvalitet-bra); }
 
-	/* Hakket på boblen peker mot kunden, så du ser hvem som snakker.
-	   Et lite kvadrat vridd 45 grader, med kant på de to sidene som stikker ut. */
-	.kunde::after {
-		content: '';
-		position: absolute;
-		width: var(--dimension-16);
-		height: var(--dimension-16);
-		background: var(--boble-flate);
-		border: var(--border-width-thin) solid transparent;
-	}
-	/* Skjerm: kunden står til høyre, så hakket peker mot høyre, ned mot hodet */
-	.scene--skjerm .kunde::after {
-		/* Midten av hakket ligger på ytterkanten av boblen (kanten er 1 px bred). Ellers overlapper
-		   hakket og boblen med 1 px, og de to halvgjennomsiktige flatene blir en tynn strek. */
-		right: calc((var(--dimension-8) + var(--border-width-thin)) * -1);
-		bottom: var(--space-l);
-		transform: rotate(45deg);
-		/* Bare trekanten utenfor boblen, så to halvgjennomsiktige flater ikke ligger oppå hverandre */
-		clip-path: polygon(0 0, 100% 0, 100% 100%);
-		border-top-color: var(--color-border-strong);
-		border-right-color: var(--color-border-strong);
-	}
-	/* Mobil: kunden står under boblen, så hakket peker ned mot henne */
-	.scene--mobil .kunde::after {
-		bottom: calc((var(--dimension-8) + var(--border-width-thin)) * -1);
-		left: 50%;
-		transform: rotate(45deg);
-		clip-path: polygon(100% 0, 100% 100%, 0 100%);
-		border-bottom-color: var(--color-border-strong);
-		border-right-color: var(--color-border-strong);
-	}
 	.scene--skjerm .kunde {
 		max-width: 50%;
 	}
@@ -1397,62 +1368,101 @@
 		position: relative;
 		align-self: flex-end;
 		background: var(--ansatt-flate);
-		border: var(--border-width-thin) solid transparent; /* kanten tegnes av ::before, se under */
+		/* Ingen egen kant: den tegnes av ::before, se «Hakket og kanten rundt boblene» */
 	}
-	.ansatt::after {
-		content: '';
+	/* ─── Hakket og kanten rundt boblene ───
+	   Boblene er halvgjennomsiktige, så to flater kan ikke ligge oppå hverandre: da blir overlappen en mørk stripe.
+	   Hakket er en trekant (svg) som starter nøyaktig på ytterkanten av boblen, uten overlapp.
+	   Kanten tegnes som et eget lag (::before), og klippes bort akkurat der hakket sitter.
+	   Hakket og åpningen i kanten regnes ut fra de samme målene (--hakk-bredde og --hakk-midt),
+	   så de kan ikke gli fra hverandre når noe annet endres. */
+	.boble {
+		--kant: var(--border-width-thin);
+		--hakk-bredde: var(--dimension-24);
+		--hakk-halv: calc(var(--hakk-bredde) / 2);
+	}
+	.kunde { --flate: var(--boble-flate); }
+	.ansatt { --flate: var(--ansatt-flate); }
+	/* Hakket er to lag i en felles boks: flaten (en vanlig boks klippet til en trekant) og streken (svg).
+	   Flaten er ikke svg, fordi svg-bilder rundes av til hele piksler, mens boblen ikke gjør det.
+	   Da ble det en tynn skjøt. En vanlig boks rundes av på samme måte som boblen, så de møtes nøyaktig. */
+	.hakk {
 		position: absolute;
-		right: var(--space-l);
-		bottom: calc((var(--dimension-8) + var(--border-width-thin)) * -1);
-		width: var(--dimension-16);
-		height: var(--dimension-16);
-		background: var(--ansatt-flate);
-		border: var(--border-width-thin) solid transparent;
-		border-bottom-color: var(--color-border-strong);
-		border-right-color: var(--color-border-strong);
-		transform: rotate(45deg);
-		/* Bare trekanten utenfor boblen vises. Ellers ligger to halvgjennomsiktige flater oppå hverandre og blir mørkere. */
-		clip-path: polygon(100% 0, 100% 100%, 0 100%);
+		width: var(--hakk-bredde);
+		height: var(--hakk-halv);
+		pointer-events: none;
 	}
-
-	/* ─── Kanten rundt boblene ───
-	   Boblene er halvgjennomsiktige. Da kan ikke hakket dekke kanten der det sitter fast,
-	   og kanten synes som en strek tvers over hakket. Derfor tegnes kanten som et eget lag (::before),
-	   og clip-path klipper bort den lille biten av kanten der hakket sitter. */
+	.hakk-fyll {
+		position: absolute;
+		inset: 0;
+		background: var(--flate);
+		clip-path: polygon(0 0, 100% 0, 50% 100%);
+		transition: background-color 400ms ease; /* følger boblens farge når humøret endrer seg */
+	}
+	.hakk svg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+	.hakk-kant {
+		fill: none;
+		stroke: var(--color-border-strong);
+		stroke-width: var(--kant);
+	}
 	.kunde::before,
 	.ansatt::before {
 		content: '';
 		position: absolute;
-		inset: calc(var(--border-width-thin) * -1);
-		border: var(--border-width-thin) solid var(--color-border-strong);
+		inset: 0;
+		border: var(--kant) solid var(--color-border-strong);
 		border-radius: inherit;
 		pointer-events: none;
 	}
-	/* Skjerm: hakket sitter på høyre kant av kundens boble */
-	.scene--skjerm .kunde::before {
-		clip-path: polygon(
-			0 0, 100% 0,
-			100% calc(100% - var(--space-l) - 18.5px), calc(100% - 2px) calc(100% - var(--space-l) - 18.5px),
-			calc(100% - 2px) calc(100% - var(--space-l) + 2.5px), 100% calc(100% - var(--space-l) + 2.5px),
-			100% 100%, 0 100%
-		);
+
+	/* Mobil: hakket midt på nederste kant, og peker ned mot kunden.
+	   --hakk-midt måles fra venstre ytterkant av boblen. */
+	.scene--mobil .kunde { --hakk-midt: 50%; }
+	/* Dine svar: hakket nede til høyre, og peker ned mot deg */
+	.ansatt { --hakk-midt: calc(100% - var(--space-l)); }
+	/* Boblen har ingen egen kant, så hakket kan måles rett fra ytterkanten.
+	   Det er viktig når forhåndsvisningen er skalert: da tegnes kanter som en halv piksel,
+	   og et hakk som regner med kantbredden ville bommet og laget en tynn skjøt. */
+	.scene--mobil .kunde .hakk,
+	.ansatt .hakk {
+		top: 100%;
+		left: calc(var(--hakk-midt) - var(--hakk-halv));
 	}
-	/* Mobil: hakket sitter på nederste kant, på midten */
-	.scene--mobil .kunde::before {
-		clip-path: polygon(
-			0 0, 100% 0, 100% 100%,
-			calc(50% + 18.5px) 100%, calc(50% + 18.5px) calc(100% - 2px),
-			calc(50% - 2.5px) calc(100% - 2px), calc(50% - 2.5px) 100%,
-			0 100%
-		);
-	}
-	/* Dine svar: hakket sitter nede til høyre */
+	.scene--mobil .kunde::before,
 	.ansatt::before {
 		clip-path: polygon(
 			0 0, 100% 0, 100% 100%,
-			calc(100% - var(--space-l) + 2.5px) 100%, calc(100% - var(--space-l) + 2.5px) calc(100% - 2px),
-			calc(100% - var(--space-l) - 18.5px) calc(100% - 2px), calc(100% - var(--space-l) - 18.5px) 100%,
+			calc(var(--hakk-midt) + var(--hakk-halv) - var(--kant)) 100%,
+			calc(var(--hakk-midt) + var(--hakk-halv) - var(--kant)) calc(100% - var(--kant) * 2),
+			calc(var(--hakk-midt) - var(--hakk-halv) + var(--kant)) calc(100% - var(--kant) * 2),
+			calc(var(--hakk-midt) - var(--hakk-halv) + var(--kant)) 100%,
 			0 100%
+		);
+	}
+
+	/* Skjerm: kunden står til høyre, så hakket sitter på høyre kant og peker mot henne.
+	   Samme trekant, snudd en kvart runde. --hakk-bunn er avstanden fra bunnen av boblen til hakket. */
+	.scene--skjerm .kunde { --hakk-bunn: var(--space-l); }
+	.scene--skjerm .kunde .hakk {
+		left: 100%;
+		top: calc(100% - var(--hakk-bunn));
+		transform-origin: 0 0;
+		transform: rotate(-90deg);
+	}
+	.scene--skjerm .kunde::before {
+		clip-path: polygon(
+			0 0, 100% 0,
+			100% calc(100% - var(--hakk-bunn) - var(--hakk-bredde) + var(--kant)),
+			calc(100% - var(--kant) * 2) calc(100% - var(--hakk-bunn) - var(--hakk-bredde) + var(--kant)),
+			calc(100% - var(--kant) * 2) calc(100% - var(--hakk-bunn) - var(--kant)),
+			100% calc(100% - var(--hakk-bunn) - var(--kant)),
+			100% 100%, 0 100%
 		);
 	}
 
