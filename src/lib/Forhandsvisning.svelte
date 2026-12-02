@@ -103,6 +103,11 @@
 	});
 
 	const aktivtSteg = $derived(scenario.steg.find((s) => s.id === aktivId));
+	// Steget som kunden snakker fra. Når du har svart, svarer kunden med en gang med neste replikk,
+	// så du ser hvordan svaret ditt virket. «Fortsett» viser så valgene for det nye steget.
+	const replikkSteg = $derived(
+		(valgtSvar?.nesteSteg && scenario.steg.find((s) => s.id === valgtSvar!.nesteSteg)) || aktivtSteg
+	);
 	const navn = $derived(scenario.kundeNavn.trim() || t('kunden'));
 	const humor = $derived(aktivtSteg?.humor ?? 'rolig');
 
@@ -517,7 +522,7 @@
 		</div>
 
 		{#if aktivtSteg}
-			{#key `${runde}-${aktivtSteg.id}`}
+			{#key `${runde}-${replikkSteg?.id}`}
 				<!-- Boblen følger humøret kunden har nå, så boblen, lyset og kroppen alltid passer sammen.
 				     Svarer du dårlig eller tiden går ut, blir boblen rød sammen med resten av scenen. -->
 				<div class="boble kunde" style="--lys: var(--color-humor-{sceneHumor}); --boble: var(--color-humor-boble-{sceneHumor})" in:fly={{ y: 12, duration: 250 }}>
@@ -525,8 +530,8 @@
 						{navn}
 						<span class="humor-merke humor-{sceneHumor}">{humorTekst(sceneHumor).toLowerCase()}</span>
 					</span>
-					{#if aktivtSteg.kundeSier.trim()}
-						<p>{aktivtSteg.kundeSier}</p>
+					{#if replikkSteg?.kundeSier.trim()}
+						<p>{replikkSteg.kundeSier}</p>
 					{:else}
 						<p class="mangler">{t('sierIngenting', { navn })}</p>
 					{/if}
