@@ -1,7 +1,7 @@
 <!--
 	Samtalen alene: «Bensinpumpen virker ikke», med valget Skjema / Kart øverst, som i verktøyet.
 	Brukes i casen på porteføljen. Samme komponenter som verktøyet: StegKort for skjemaet, Kart for kartet.
-	Endringer lagres ikke: siden starter med eksempelet hver gang.
+	Endringer lagres i nettleseren, som i verktøyet, og «Lagret» vises ved feltet du endret.
 -->
 <script lang="ts">
 	import { tick } from 'svelte';
@@ -12,8 +12,16 @@
 	import { t } from '#lib/i18n.svelte.ts';
 	import type { Scenario, Steg, Svar } from '#lib/types.ts';
 
-	const eksempel = lagEksempler().find((s) => s.tittel === 'Bensinpumpen virker ikke')!;
-	let scenario = $state<Scenario>(eksempel);
+	// Egen lagringsplass, så eksempelet i casen ikke blandes med samtalene dine i verktøyet
+	const LAGRING_NOKKEL = 'scenariobyggeren-kart';
+	function last(): Scenario {
+		try {
+			const lagret = localStorage.getItem(LAGRING_NOKKEL);
+			if (lagret) return JSON.parse(lagret);
+		} catch {}
+		return lagEksempler().find((s) => s.tittel === 'Bensinpumpen virker ikke')!;
+	}
+	let scenario = $state<Scenario>(last());
 	let valgtId = $state<string | null>(null);
 	// Kartet først: det er det som viser forgreiningen best
 	let visning = $state<'skjema' | 'kart'>('kart');
@@ -34,6 +42,23 @@
 		felt?.scrollIntoView({ block: 'center', behavior: rolig ? 'auto' : 'smooth' });
 		felt?.focus({ preventScroll: true });
 	}
+
+	// Lagring: samme oppskrift som i verktøyet. Venter 0,8 sekunder etter siste endring.
+	// sistEndret husker hvilket steg du skrev i, så «Lagret» vises ved akkurat det feltet.
+	let lagretStatus = $state<'saved' | 'saving'>('saved');
+	let sistEndret = $state<string | null>(null);
+	let lagringsTimer: ReturnType<typeof setTimeout>;
+	$effect(() => {
+		const data = JSON.stringify(scenario);
+		lagretStatus = 'saving';
+		clearTimeout(lagringsTimer);
+		lagringsTimer = setTimeout(() => {
+			try {
+				localStorage.setItem(LAGRING_NOKKEL, data);
+			} catch {}
+			lagretStatus = 'saved';
+		}, 800);
+	});
 
 	async function leggTilReaksjon(svar: Svar) {
 		const nytt = nyttSteg();
@@ -80,6 +105,8 @@
 					erForste={steg.id === scenario.forsteSteg}
 					onSlettSteg={slettSteg}
 					onSlettSvar={slettSvar}
+					lagreStatus={sistEndret === steg.id ? lagretStatus : null}
+					onEndret={() => (sistEndret = steg.id)}
 				/>
 			{/each}
 		</div>
