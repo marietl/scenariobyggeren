@@ -15,7 +15,7 @@
 	import Menu, { type MenyValg } from '#lib/ui/Menu.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
-	import { tick } from 'svelte';
+	import { tick, onMount } from 'svelte';
 
 	type Props = {
 		scenario: Scenario;
@@ -150,6 +150,15 @@
 		const naturligBredde = innhold.getBoundingClientRect().width / zoom;
 		zoom = begrens(Math.min(1, (kart.clientWidth * 0.95) / naturligBredde));
 	}
+
+	// På en smal skjerm (mobil) starter kartet litt mindre (80 %) og midt på, så man ser hele toppen av treet.
+	// onMount kjører én gang når kartet er på plass, som «On load» i en Figma-prototype.
+	onMount(async () => {
+		if (kart.clientWidth >= 600) return;
+		zoom = 0.8;
+		await tick(); // vent til den nye størrelsen er tegnet
+		kart.scrollLeft = (kart.scrollWidth - kart.clientWidth) / 2;
+	});
 
 	function vedHjul(e: WheelEvent) {
 		if (!(e.ctrlKey || e.metaKey)) return; // vanlig rulling får være i fred
