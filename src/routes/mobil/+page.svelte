@@ -1,6 +1,6 @@
 <!--
-	Forhåndsvisningen alene, slik den står i verktøyet: starter på mobil, med skygge,
-	Skjerm/Mobil og «Start på nytt». Mørkt/Lyst øverst bytter tema.
+	Forhåndsvisningen alene, slik den står i verktøyet: viser bare mobilen, med skygge
+	og «Start på nytt». Mørkt/Lyst øverst bytter tema. Skjerm/Mobil er skjult, siden siden heter «Mobilvisning».
 	Brukes i casen på porteføljen. Samtalen er eksempelet «Kaffen er for kald».
 -->
 <script lang="ts">
@@ -35,7 +35,7 @@
 			]}
 		/>
 	</div>
-	<Forhandsvisning scenario={eksempelScenario} startVisning="mobil" />
+	<Forhandsvisning scenario={eksempelScenario} startVisning="mobil" utenValg />
 </main>
 
 <style>
@@ -51,9 +51,10 @@
 		background: var(--color-preview-panel);
 		color: var(--color-text);
 	}
+	/* Midt over telefonen, på linje med den */
 	.tema {
 		display: flex;
-		justify-content: flex-end;
+		justify-content: center;
 	}
 	.visuelt-skjult {
 		position: absolute;

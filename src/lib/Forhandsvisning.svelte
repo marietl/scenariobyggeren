@@ -26,7 +26,8 @@
 		kompakt = false,
 		fyll = false,
 		aktiv = true,
-		startVisning = 'skjerm'
+		startVisning = 'skjerm',
+		utenValg = false
 	}: {
 		scenario: Scenario;
 		fokusId?: string | null;
@@ -38,6 +39,8 @@
 		aktiv?: boolean;
 		/** Hvilken visning som er valgt først. Casen på porteføljen starter på mobil. */
 		startVisning?: 'skjerm' | 'mobil';
+		/** Skjul Skjerm/Mobil-valget. Mobilsiden i casen viser bare mobilen, så valget ville bare forvirre. */
+		utenValg?: boolean;
 	} = $props();
 
 	let aktivId = $state(untrack(() => scenario.forsteSteg));
@@ -383,7 +386,7 @@
 <div class="ramme">
 	{#if !kompakt}
 	<div class="verktoy">
-		{#if !fyll}
+		{#if !fyll && !utenValg}
 		<SegmentedControl
 			label={t('visSom')}
 			hideLabel
