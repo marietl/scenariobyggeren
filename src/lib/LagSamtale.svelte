@@ -23,10 +23,14 @@
 	let beskrivelse = $state('');
 	let feil = $state('');
 	let lager = $state(false);
+	let skjema = $state<HTMLFormElement>();
 
 	async function lagMedKi() {
 		if (!beskrivelse.trim()) {
+			// Som resten av verktøyet: kort feil under feltet, og markøren flyttes dit,
+			// så skjermleseren leser feilen (feltet er koblet til den med aria-describedby)
 			feil = t('kiMangler');
+			skjema?.querySelector('textarea')?.focus();
 			return;
 		}
 		feil = '';
@@ -67,6 +71,7 @@
 
 	{#if maate === 'ki'}
 		<form
+			bind:this={skjema}
 			class="ki"
 			onsubmit={(e) => {
 				e.preventDefault();
@@ -82,9 +87,10 @@
 				error={feil}
 			/>
 			<div class="ki-bunn">
+				<!-- Blå knapp: i Scenariobyggeren betyr blått «trykk her». -->
 				<!-- Ærlig om at dette er en demo, så ingen tror prototypen snakker med en KI -->
 				<p class="demo">{t('kiDemo')}</p>
-				<Button type="submit" variant="secondary" size="s" disabled={lager}>
+				<Button type="submit" size="s" disabled={lager}>
 					<Icon name="sparkles" size="s" />
 					{lager ? t('lagerSamtale') : t('lagSamtale')}
 				</Button>
