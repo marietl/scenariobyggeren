@@ -10,6 +10,7 @@
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Forhandsvisning from '#lib/Forhandsvisning.svelte';
 	import Omvisning from '#lib/Omvisning.svelte';
+	import LagSamtale from '#lib/LagSamtale.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import SaveStatus from '#lib/ui/SaveStatus.svelte';
 	import type { Scenario, Svar } from '#lib/types.ts';
@@ -21,7 +22,6 @@
 		lagId,
 		erTom,
 		lagEksempler,
-		genererEksempel,
 		sjekk,
 		statusFor,
 		publiser,
@@ -30,7 +30,7 @@
 	import type { Steg } from '#lib/types.ts';
 	import { t, sprak } from '#lib/i18n.svelte.ts';
 	import Menu from '#lib/ui/Menu.svelte';
-	import { oversettEksempler, oversettTekst } from '#lib/eksempelOversettelse.ts';
+	import { oversettEksempler } from '#lib/eksempelOversettelse.ts';
 
 	// ─── Alle samtalene ───
 	// Lagres som én samling: listen med samtaler og hvilken som er åpen.
@@ -272,11 +272,10 @@
 		}
 	}
 
-	// «Generer et eksempel»: fyll den tomme samtalen med et ferdig eksempel.
+	// «Lag med KI» eller «Fra samtalebanken»: fyll den tomme samtalen med samtalen du fikk.
 	// Samme id, så den blir værende på samme plass i listen.
-	function fyllMedEksempel() {
-		// Eksemplene er skrevet på norsk. Titlene sammenlignes på norsk, og eksempelet oversettes til språket du har valgt.
-		const eksempel = genererEksempel(samtaler.map((s) => oversettTekst(s.tittel, 'no')));
+	function fyllMed(eksempel: Scenario) {
+		// Eksemplene er skrevet på norsk, og oversettes til språket du har valgt.
 		oversettEksempler([eksempel], sprak.kode);
 		samtaler[aktivIndeks] = { ...eksempel, id: scenario.id, opprettet: scenario.opprettet };
 		valgtId = null;
@@ -463,13 +462,7 @@
 		<div class="arbeid-innhold">
 			<!-- Tom samtale: tilby et eksempel å starte fra -->
 			{#if erTom(scenario)}
-				<div class="generer">
-					<p>{t('usikker')}</p>
-					<Button variant="secondary" size="s" onclick={fyllMedEksempel}>
-						<Icon name="sparkles" size="s" />
-						{t('generer')}
-					</Button>
-				</div>
+				<LagSamtale onLag={fyllMed} />
 			{/if}
 
 			<!-- {#key}: når du bytter samtale, starter disse på nytt med den nye samtalen -->
@@ -659,23 +652,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-s);
-	}
-
-	.generer {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-s);
-		padding: var(--space-s) var(--space-m);
-		/* Boksen kan ikke trykkes, bare knappen inni: grå, ikke blå */
-		background: var(--color-surface-muted);
-		border: var(--border-width-thin) dashed var(--color-border-strong);
-		border-radius: var(--radius-m);
-	}
-	.generer p {
-		margin: 0;
-		font-size: var(--font-size-small);
 	}
 
 	.angre {

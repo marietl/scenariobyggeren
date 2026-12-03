@@ -335,17 +335,57 @@ export function lagEksempler(): Scenario[] {
 	];
 }
 
-// «Generer et eksempel»: velg et eksempel du ikke allerede har, og gi det nye id-er.
-// Eksemplene er skrevet på forhånd. Senere kan dette byttes ut med et kall til Claude.
+// ─── Lag en samtale fra et eksempel ───
+// Eksemplene er skrevet på forhånd. I et ferdig produkt kan «Lag med KI» bytte finnEksempel ut med et kall til Claude.
+
+// Gjør et eksempel til din egen samtale: ingen forfatter, ikke brukt og ikke publisert ennå
+function somDin(eksempel: Scenario): Scenario {
+	delete eksempel.forfatter;
+	eksempel.brukt = 0;
+	eksempel.publisert = null;
+	return eksempel;
+}
+
+// Titlene i samtalebanken, i samme rekkefølge som eksemplene
+export const eksempelTitler = (): string[] => lagEksempler().map((e) => e.tittel);
+
+// «Fra samtalebanken»: hent eksemplet med denne tittelen
+export function eksempelFor(tittel: string): Scenario {
+	const alle = lagEksempler();
+	return somDin(alle.find((e) => e.tittel === tittel) ?? alle[0]);
+}
+
+// «Lag med KI» (demo): finn eksemplet som passer best til det du skrev.
+// Teller hvor mange ord fra beskrivelsen som finnes i tittelen, situasjonen og replikkene.
+// Ord på under fire bokstaver («en», «som», «vil») teller ikke, de finnes i alt.
+export function finnEksempel(beskrivelse: string): Scenario {
+	const ord = (tekst: string) => tekst.toLowerCase().match(/[a-zæøå]{4,}/g) ?? [];
+	const sokeord = ord(beskrivelse);
+	let best: Scenario | null = null;
+	let bestPoeng = 0;
+	for (const e of lagEksempler()) {
+		const innhold = [e.tittel, e.situasjon, ...e.steg.flatMap((s) => [s.kundeSier, ...s.svar.map((v) => v.tekst)])].join(' ');
+		const tekst = ord(innhold).join(' ');
+		// Et ord teller også om det bare starter likt («kaffe» treffer «kaffen»)
+		const poeng = sokeord.filter((o) => tekst.includes(o.slice(0, 5))).length;
+		if (poeng > bestPoeng) {
+			best = e;
+			bestPoeng = poeng;
+		}
+	}
+	if (!best) {
+		const alle = lagEksempler();
+		best = alle[Math.floor(Math.random() * alle.length)]; // ingen treff: et tilfeldig eksempel
+	}
+	return somDin(best);
+}
+
+// Brukes ikke lenger av verktøyet, men beholdt for eldre kode: et tilfeldig eksempel du ikke har fra før
 export function genererEksempel(eksisterendeTitler: string[]): Scenario {
 	const alle = lagEksempler();
 	const nye = alle.filter((e) => !eksisterendeTitler.includes(e.tittel));
 	const utvalg = nye.length ? nye : alle;
-	const valgt = utvalg[Math.floor(Math.random() * utvalg.length)];
-	delete valgt.forfatter; // det er din samtale nå
-	valgt.brukt = 0;
-	valgt.publisert = null; // din kopi er ikke publisert ennå
-	return valgt;
+	return somDin(utvalg[Math.floor(Math.random() * utvalg.length)]);
 }
 
 // ─── Uker ───
