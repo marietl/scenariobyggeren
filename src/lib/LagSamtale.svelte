@@ -93,18 +93,28 @@
 			<span class="visuelt-skjult" role="status">{lager ? t('lagerSamtale') : ''}</span>
 		</form>
 	{:else}
-		<!-- Hvert kort er én knapp: trykk, så brukes eksemplet. Ingen egen «Bruk»-knapp å lete etter. -->
+		<!-- En liste der hver rad kan åpnes med pila. Lukket: tittel, kunde og humør.
+		     Åpen: situasjonen og en knapp som bruker eksemplet. Bygget på <details>, så den virker
+		     med tastatur og skjermleser uten ekstra kode, og åpnes som et trekkspill. -->
 		<ul class="bank" aria-label={t('velgEksempel')}>
 			{#each kort as k (k.tittel)}
 				<li>
-					<button type="button" class="eksempel" onclick={() => onLag(eksempelFor(k.tittel))}>
-						<span class="eksempel-tittel">{pa(k.tittel)}</span>
-						<span class="eksempel-situasjon">{pa(k.situasjon)}</span>
-						<span class="eksempel-meta">
-							<span class="prikk humor-{k.humor}" aria-hidden="true"></span>
-							{k.kunde} · {humorTekst(k.humor).toLowerCase()}
-						</span>
-					</button>
+					<details class="eksempel">
+						<summary>
+							<span class="eksempel-tittel">{pa(k.tittel)}</span>
+							<span class="eksempel-meta">
+								<span class="prikk humor-{k.humor}" aria-hidden="true"></span>
+								{k.kunde} · {humorTekst(k.humor).toLowerCase()}
+							</span>
+							<span class="pil" aria-hidden="true"><Icon name="chevron-down" size="s" /></span>
+						</summary>
+						<div class="eksempel-innhold">
+							<p class="eksempel-situasjon">{pa(k.situasjon)}</p>
+							<Button variant="secondary" size="s" onclick={() => onLag(eksempelFor(k.tittel))}>
+								{t('brukEksempel')}
+							</Button>
+						</div>
+					</details>
 				</li>
 			{/each}
 		</ul>
@@ -161,58 +171,67 @@
 	}
 
 	/* ─── Fra samtalebanken ─── */
+	/* En liste med tynne skillelinjer, som en meny. Kompakt, så boksen ikke vokser. */
 	.bank {
-		display: grid;
-		/* Så mange kolonner som får plass, minst 14rem brede */
-		grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-		gap: var(--space-s);
 		margin: 0;
 		padding: 0;
 		list-style: none;
+		border-top: var(--border-width-thin) solid var(--color-border);
 	}
-	.eksempel {
+	.bank li {
+		border-bottom: var(--border-width-thin) solid var(--color-border);
+	}
+	summary {
 		display: flex;
-		flex-direction: column;
-		gap: var(--space-xs);
-		width: 100%;
-		height: 100%;
-		padding: var(--space-m);
-		text-align: left;
-		font: inherit;
-		color: var(--color-text);
-		background: var(--color-surface);
-		border: var(--border-width-thin) solid var(--color-border);
-		border-radius: var(--radius-m);
+		align-items: center;
+		gap: var(--space-s);
+		/* Hele raden kan trykkes, og den er minst like høy som en knapp (trykkflaten) */
+		min-height: max(var(--size-target), var(--trykkflate));
+		padding: 0 var(--space-xs);
 		cursor: pointer;
-		transition:
-			border-color 150ms ease,
-			translate 150ms ease;
+		list-style: none; /* fjern nettleserens egen trekant */
+		border-radius: var(--radius-s);
 	}
-	/* Hover: kanten blir tydeligere og kortet løfter seg litt, så du ser at det kan trykkes */
-	.eksempel:hover {
-		border-color: var(--color-border-strong);
-		translate: 0 -2px;
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	summary:hover {
+		background: color-mix(in srgb, var(--color-text) 6%, transparent);
 	}
 	.eksempel-tittel {
+		flex: 1;
 		font-weight: var(--font-weight-medium);
-	}
-	.eksempel-situasjon {
-		font-size: var(--font-size-small);
-		color: var(--color-text-muted);
-		/* Høyst to linjer, så kortene blir like høye */
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		line-clamp: 2;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
 	}
 	.eksempel-meta {
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-xs);
-		margin-top: auto;
 		font-size: var(--font-size-small);
 		color: var(--color-text-subtle);
+		white-space: nowrap;
+	}
+	/* Pila peker ned når raden er lukket, og opp når den er åpen */
+	.pil {
+		display: inline-flex;
+		color: var(--color-text-muted);
+		transition: rotate 200ms ease;
+	}
+	.eksempel[open] .pil {
+		rotate: 180deg;
+	}
+	.eksempel-innhold {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-s);
+		padding: 0 var(--space-xs) var(--space-m);
+	}
+	.eksempel-situasjon {
+		flex: 1 1 16rem;
+		margin: 0;
+		font-size: var(--font-size-small);
+		color: var(--color-text-muted);
 	}
 	/* Humøret som prikk og ord, samme farger som i resten av verktøyet */
 	.prikk {
@@ -234,7 +253,6 @@
 		white-space: nowrap;
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.eksempel { transition: none; }
-		.eksempel:hover { translate: none; }
+		.pil { transition: none; }
 	}
 </style>
