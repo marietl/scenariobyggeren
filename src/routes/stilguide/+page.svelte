@@ -572,6 +572,7 @@
 			<li><strong>Samtale og system ser ulike ut.</strong> Snakkebobler er runde, systemfelt er firkantede med etiketter i store bokstaver. <em>Da blandes ikke det kunden sier med info fra spillet.</em></li>
 			<li><strong>Aldri bare farge.</strong> Humør og kvalitet har alltid ord og prikk. <em>Farge alene ser ikke alle.</em></li>
 			<li><strong>Feil vises når du prøver å publisere,</strong> ved feltet, med NB-ikon og hvordan det rettes. <em>Da blir du ikke rettet på før du er ferdig.</em></li>
+			<li><strong>Bare felt som må fylles ut kan få feil.</strong> Kan du gå videre uten feltet, er det valgfritt og får aldri en feilmelding. Verktøyet gjør noe fornuftig i stedet, som «Lag med KI» med tomt felt, som lager et tilfeldig eksempel. <em>En feil skal hjelpe deg videre, ikke stoppe deg unødvendig.</em></li>
 			<li><strong>Feilen står der noe mangler,</strong> rett under feltet eller i steget det gjelder, og bare der. Ingen merker eller lister andre steder som gjentar den. <em>Da ser du med en gang hvor feilen er.</em></li>
 			<li><strong>Redusert bevegelse</strong> stopper alle animasjoner. <em>Bevegelse kan gi noen svimmelhet.</em></li>
 		</ul>
@@ -782,6 +783,7 @@
 		{@render a11y([
 			['Etikett', 'Alltid synlig over feltet. Plassholderen er kursiv og lysere, så den ikke ser ut som ekte tekst.'],
 			['Når', 'Feilen vises først når du prøver å gå videre (publisere). Ikke mens du skriver, og ikke på felt du ikke har kommet til.'],
+			['Hvilke felt', 'Bare felt som må fylles ut før du kan gå videre. Valgfrie felt får aldri feil.'],
 			['Tekst', 'Tomt felt: «Fyll inn» og navnet på feltet, for eksempel «Fyll inn tilbakemelding.». Kort og vanlig, så den leses på et øyeblikk.'],
 			['Feil', 'NB-ikon og tekst under feltet, koblet til feltet med aria-describedby. Fokus flyttes til feltet, så skjermleseren leser feilen.'],
 			['Tastatur', 'Tab inn i feltet. Grå fokusring.']

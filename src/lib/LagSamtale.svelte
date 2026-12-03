@@ -21,30 +21,17 @@
 
 	// ─── Lag med KI ───
 	let beskrivelse = $state('');
-	let feil = $state('');
 	let lager = $state(false);
-	let skjema = $state<HTMLFormElement>();
 
+	// Beskrivelsen er valgfri. Er feltet tomt, lages en tilfeldig samtale.
+	// Derfor ingen feilmelding: designsystemet viser bare feil når noe må fylles ut før du kan gå videre.
 	async function lagMedKi() {
-		if (!beskrivelse.trim()) {
-			// Som resten av verktøyet: kort feil under feltet, og markøren flyttes dit,
-			// så skjermleseren leser feilen (feltet er koblet til den med aria-describedby)
-			feil = t('kiMangler');
-			skjema?.querySelector('textarea')?.focus();
-			return;
-		}
-		feil = '';
 		lager = true;
 		// En kort pause, så det føles som at noe lages. Et ekte kall til Claude tar også litt tid.
 		await new Promise((ferdig) => setTimeout(ferdig, 900));
 		lager = false;
 		onLag(finnEksempel(beskrivelse));
 	}
-
-	// Feilmeldingen forsvinner så snart du begynner å skrive
-	$effect(() => {
-		if (beskrivelse.trim()) feil = '';
-	});
 
 	// ─── Fra samtalebanken ───
 	// Kortene vises på språket du har valgt, men eksemplet hentes med den norske tittelen
@@ -71,7 +58,6 @@
 
 	{#if maate === 'ki'}
 		<form
-			bind:this={skjema}
 			class="ki"
 			onsubmit={(e) => {
 				e.preventDefault();
@@ -84,7 +70,6 @@
 				multiline
 				rows={2}
 				placeholder={t('kiPlassholder')}
-				error={feil}
 			/>
 			<div class="ki-bunn">
 				<!-- Blå knapp: i Scenariobyggeren betyr blått «trykk her». -->
