@@ -349,6 +349,15 @@ function somDin(eksempel: Scenario): Scenario {
 // Titlene i samtalebanken, i samme rekkefølge som eksemplene
 export const eksempelTitler = (): string[] => lagEksempler().map((e) => e.tittel);
 
+// Det som vises på kortene i samtalebanken: tittel, situasjon, kunde og humøret samtalen starter med
+export const eksempelKort = () =>
+	lagEksempler().map((e) => ({
+		tittel: e.tittel,
+		situasjon: e.situasjon,
+		kunde: e.kundeNavn,
+		humor: e.steg.find((s) => s.id === e.forsteSteg)?.humor ?? 'rolig'
+	}));
+
 // «Fra samtalebanken»: hent eksemplet med denne tittelen
 export function eksempelFor(tittel: string): Scenario {
 	const alle = lagEksempler();
