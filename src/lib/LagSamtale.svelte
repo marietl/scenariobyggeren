@@ -93,28 +93,18 @@
 			<span class="visuelt-skjult" role="status">{lager ? t('lagerSamtale') : ''}</span>
 		</form>
 	{:else}
-		<!-- En liste der hver rad kan åpnes med pila. Lukket: tittel, kunde og humør.
-		     Åpen: situasjonen og en knapp som bruker eksemplet. Bygget på <details>, så den virker
-		     med tastatur og skjermleser uten ekstra kode, og åpnes som et trekkspill. -->
+		<!-- En liste der hver rad er én knapp: trykk, så brukes eksemplet. Pila viser at raden kan trykkes. -->
 		<ul class="bank" aria-label={t('velgEksempel')}>
 			{#each kort as k (k.tittel)}
 				<li>
-					<details class="eksempel">
-						<summary>
-							<span class="eksempel-tittel">{pa(k.tittel)}</span>
-							<span class="eksempel-meta">
-								<span class="prikk humor-{k.humor}" aria-hidden="true"></span>
-								{k.kunde} · {humorTekst(k.humor).toLowerCase()}
-							</span>
-							<span class="pil" aria-hidden="true"><Icon name="chevron-down" size="s" /></span>
-						</summary>
-						<div class="eksempel-innhold">
-							<p class="eksempel-situasjon">{pa(k.situasjon)}</p>
-							<Button variant="secondary" size="s" onclick={() => onLag(eksempelFor(k.tittel))}>
-								{t('brukEksempel')}
-							</Button>
-						</div>
-					</details>
+					<button type="button" class="eksempel" onclick={() => onLag(eksempelFor(k.tittel))}>
+						<span class="eksempel-tittel">{pa(k.tittel)}</span>
+						<span class="eksempel-meta">
+							<span class="prikk humor-{k.humor}" aria-hidden="true"></span>
+							{k.kunde} · {humorTekst(k.humor).toLowerCase()}
+						</span>
+						<span class="pil" aria-hidden="true"><Icon name="arrow-right" size="s" /></span>
+					</button>
 				</li>
 			{/each}
 		</ul>
@@ -181,21 +171,23 @@
 	.bank li {
 		border-bottom: var(--border-width-thin) solid var(--color-border);
 	}
-	summary {
+	.eksempel {
 		display: flex;
+		width: 100%;
+		font: inherit;
+		color: var(--color-text);
+		text-align: left;
+		background: none;
+		border: none;
 		align-items: center;
 		gap: var(--space-s);
 		/* Hele raden kan trykkes, og den er minst like høy som en knapp (trykkflaten) */
 		min-height: max(var(--size-target), var(--trykkflate));
 		padding: 0 var(--space-xs);
 		cursor: pointer;
-		list-style: none; /* fjern nettleserens egen trekant */
 		border-radius: var(--radius-s);
 	}
-	summary::-webkit-details-marker {
-		display: none;
-	}
-	summary:hover {
+	.eksempel:hover {
 		background: color-mix(in srgb, var(--color-text) 6%, transparent);
 	}
 	.eksempel-tittel {
@@ -210,28 +202,14 @@
 		color: var(--color-text-subtle);
 		white-space: nowrap;
 	}
-	/* Pila peker ned når raden er lukket, og opp når den er åpen */
+	/* Pila glir litt mot høyre når du holder over raden, som et lite «gå videre» */
 	.pil {
 		display: inline-flex;
 		color: var(--color-text-muted);
-		transition: rotate 200ms ease;
+		transition: translate 150ms ease;
 	}
-	.eksempel[open] .pil {
-		rotate: 180deg;
-	}
-	.eksempel-innhold {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-s);
-		padding: 0 var(--space-xs) var(--space-m);
-	}
-	.eksempel-situasjon {
-		flex: 1 1 16rem;
-		margin: 0;
-		font-size: var(--font-size-small);
-		color: var(--color-text-muted);
+	.eksempel:hover .pil {
+		translate: var(--space-xs) 0;
 	}
 	/* Humøret som prikk og ord, samme farger som i resten av verktøyet */
 	.prikk {
@@ -254,5 +232,6 @@
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.pil { transition: none; }
+		.eksempel:hover .pil { translate: none; }
 	}
 </style>
